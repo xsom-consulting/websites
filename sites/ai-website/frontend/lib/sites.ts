@@ -2,7 +2,7 @@
  * Un seul déploiement, trois adresses publiques. Chaque adresse montre son site :
  * - `ai.xsom.fr` : la division IA de xSOM (prestations, produits, menaces) ;
  * - `fleet.xsom.fr` : xSOM Fleet, la plateforme et ses trois modules ;
- * - `guard.xsom.fr` : Secret Guard, la protection des secrets face aux assistants d'IA,
+ * - `aparte.xsom.fr` : Secret Guard, la protection des secrets face aux assistants d'IA,
  *   gratuite jusqu'à 3 Postes (inscription sur `plateforme.xsom.fr`).
  *
  * Le site de conseil de xSOM Consulting reste `www.xsom.fr` (autre dépôt, autre
@@ -19,7 +19,7 @@ export const SITES: readonly Site[] = ["ai", "fleet", "guard"];
 export const SITE_ORIGINS: Record<Site, string> = {
   ai: "https://ai.xsom.fr",
   fleet: "https://fleet.xsom.fr",
-  guard: "https://guard.xsom.fr",
+  guard: "https://aparte.xsom.fr",
 };
 
 /** Le site de conseil de xSOM Consulting. */
@@ -77,7 +77,7 @@ const under = (path: string, prefixes: readonly string[]) =>
 /** Le site d'une adresse (en-tête `Host`, port éventuel compris), ou `null`. */
 export function siteForHost(hostname: string): Site | null {
   const host = hostname.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
-  return SITES.find((s) => host === `${s}.xsom.fr`) ?? null;
+  return SITES.find((s) => SITE_ORIGINS[s] === `https://${host}`) ?? null;
 }
 
 /** Le site qui possède une page publique, ou `null` si la page est commune. */

@@ -2,7 +2,7 @@
   "name": "xsom-guard-films",
   "private": true,
   "type": "module",
-  "description": "Remotion films of ai.xsom.fr, fleet.xsom.fr and guard.xsom.fr, cut from licensed stock footage.",
+  "description": "Remotion films of ai.xsom.fr, fleet.xsom.fr and aparte.xsom.fr, cut from licensed stock footage.",
   "scripts": {
     "footage": "node scripts/fetch-footage.mjs",
     "studio": "remotion studio",

@@ -1,7 +1,7 @@
 import { SECRET_GUARD_REPOSITORY } from "@/lib/sites";
 
 /**
- * guard.xsom.fr : Secret Guard en libre-service, pour un développeur ou un indépendant.
+ * aparte.xsom.fr : Secret Guard en libre-service, pour un développeur ou un indépendant.
  *
  * Ce que la page dit : avant l'envoi, le Client Fleet installé sur le Poste analyse le
  * prompt et les fichiers lus, localement, sans réseau ni modèle de langage ; il bloque
@@ -14,7 +14,7 @@ import { SECRET_GUARD_REPOSITORY } from "@/lib/sites";
  * en charge (mention de marques en tête de page).
  */
 
-export const SECRET_GUARD_ORIGIN = "https://guard.xsom.fr";
+export const SECRET_GUARD_ORIGIN = "https://aparte.xsom.fr";
 
 /** La vidéo d'ambiance de la page ; son affiche tient lieu d'image fixe. */
 export const SECRET_GUARD_HERO_MEDIA = {
