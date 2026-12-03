@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server";
 
-import { routeForSite, siteForHost } from "@/lib/sites";
+import { legacyHostRedirect, routeForSite, siteForHost } from "@/lib/sites";
 
 /**
  * Chaque adresse publique montre son site (voir `lib/sites.ts`), avant tout le reste.
@@ -9,8 +9,10 @@ import { routeForSite, siteForHost } from "@/lib/sites";
  */
 export function proxy(request: NextRequest) {
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "";
+  const legacy = legacyHostRedirect(host, request.nextUrl.pathname, request.nextUrl.search);
+  if (legacy !== null) return NextResponse.redirect(legacy, 308);
   const route = routeForSite(siteForHost(host), request.nextUrl.pathname, request.nextUrl.search);
-  // `route.url` est relatif hors des trois adresses : il reste dans le déploiement courant.
+  // `route.url` est relatif hors des deux adresses : il reste dans le déploiement courant.
   if (route.kind === "redirect") return NextResponse.redirect(new URL(route.url, request.url), 308);
   if (route.kind === "rewrite") {
     const target = request.nextUrl.clone();

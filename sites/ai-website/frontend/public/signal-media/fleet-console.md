@@ -1,4 +1,4 @@
-# Captures de la console xSOM Fleet (page fleet.xsom.fr, chapitre FinOps)
+# Captures de la console xSOM Fleet (page ai.xsom.fr/fleet, chapitre FinOps)
 
 - Source : console xSOM Fleet (`plateforme.xsom.fr`), Groupe de démonstration créé par
   `fleet-ops demo-data generate` sur une base jetable ; septembre 2026. Données

@@ -1,4 +1,4 @@
-# Relevé ccusage de septembre 2026 (tuile Coût de fleet.xsom.fr)
+# Relevé ccusage de septembre 2026 (tuile Coût de ai.xsom.fr/fleet)
 
 - Source : sortie de l’outil libre [ccusage](https://github.com/ryoppippi/ccusage), commande
   `ccusage monthly --since 20260901 --until 20260930`, lancée sur le poste de travail de

@@ -10,7 +10,7 @@ import { AiProducts } from "./AiProducts";
 import { AiServices, REQUEST_ANCHOR } from "./AiServices";
 
 /**
- * La page d'accueil de la division IA (`ai.xsom.fr`), dans la charte de fleet.xsom.fr
+ * La page d'accueil de la division IA (`ai.xsom.fr`), dans la charte de ai.xsom.fr/fleet
  * (`.xp`, `app/pitch.css`) : qui nous sommes, nos produits (xSOM Fleet en vedette, puis
  * Secret Guard), nos prestations de conseil IA en quelques lignes, le contact. La
  * couverture reprend celle de www.xsom.fr : un film plein cadre et ses deux portes,

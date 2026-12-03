@@ -16,7 +16,7 @@ export async function requestHost(): Promise<string> {
   return list.get("x-forwarded-host") ?? list.get("host") ?? "";
 }
 
-/** Le site de l'adresse demandée, ou `null` hors des trois adresses publiques. */
+/** Le site de l'adresse demandée, ou `null` hors des deux adresses publiques. */
 export async function getHostSite(): Promise<Site | null> {
   return siteForHost(await requestHost());
 }

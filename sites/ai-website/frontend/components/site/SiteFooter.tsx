@@ -14,7 +14,7 @@ import "@/app/guard-footer.css";
 /**
  * Le pied de page d'un site, harmonisé avec celui de www.xsom.fr : son identité, ses
  * rubriques, les sites xSOM, puis « Nous joindre » (le formulaire de demande, LinkedIn
- * et les pages légales, communes aux trois adresses). Aucune adresse email affichée :
+ * et les pages légales, communes aux deux adresses). Aucune adresse email affichée :
  * le formulaire de ai.xsom.fr en tient lieu.
  */
 export function SiteFooter({ site }: { site: Site }) {

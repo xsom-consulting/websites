@@ -9,7 +9,7 @@ const HostSiteContext = createContext<Site | null>(null);
 /**
  * Dit aux composants clients sur quelle adresse publique ils sont rendus. Le serveur
  * la lit dans l'en-tête `Host` (voir `lib/site-host.ts`) ; `null` veut dire
- * « ni l'une des trois adresses » (localhost, prévisualisation).
+ * « ni l'une des deux adresses » (localhost, prévisualisation).
  */
 export function SiteProvider({ hostSite, children }: { hostSite: Site | null; children: React.ReactNode }) {
   return <HostSiteContext.Provider value={hostSite}>{children}</HostSiteContext.Provider>;

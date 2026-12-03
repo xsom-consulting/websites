@@ -8,7 +8,7 @@ import "@/app/guard-home.css";
 import "@/app/guard-footer.css";
 
 /**
- * Les pages légales, communes aux trois adresses (ai.xsom.fr, fleet.xsom.fr,
+ * Les pages légales, communes aux deux adresses (ai.xsom.fr,
  * aparte.xsom.fr) : le texte est le même, l'en-tête et le pied de page prennent la
  * marque de l'adresse demandée. Documents en français.
  */
@@ -16,7 +16,7 @@ const documents = {
   "mentions-legales": {
     title: "Mentions légales",
     sections: [
-      ["Éditeur", "Les sites ai.xsom.fr, fleet.xsom.fr et aparte.xsom.fr sont édités par XSOM CONSULTING, société par actions simplifiée au capital de 6 000 €. Siège social : 2 allée Pierre Latécoère, 33120 Arcachon, France. SIREN : 498 029 289. SIRET : 498 029 289 00036. RCS Bordeaux : 498 029 289. TVA intracommunautaire : FR80 498 029 289."],
+      ["Éditeur", "Les sites ai.xsom.fr et aparte.xsom.fr sont édités par XSOM CONSULTING, société par actions simplifiée au capital de 6 000 €. Siège social : 2 allée Pierre Latécoère, 33120 Arcachon, France. SIREN : 498 029 289. SIRET : 498 029 289 00036. RCS Bordeaux : 498 029 289. TVA intracommunautaire : FR80 498 029 289."],
       ["Publication et contact", `Directeur de la publication : Julian Talou. Contact : ${CONTACT_EMAIL}. Téléphone : +33 (0)6 23 02 40 31.`],
       ["Hébergement", "Les sites sont hébergés par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. Téléphone publié par Vercel : +1 559 288 7060. Informations complémentaires : vercel.com/legal."],
       ["Propriété intellectuelle", "Les textes, les films, les graphismes et les marques de ces sites restent la propriété de XSOM CONSULTING, qui en réserve tous les droits, ou de leurs titulaires. Le moteur de détection de Secret Guard est publié sous licence Apache-2.0 dans son dépôt public, et son module d’expurgation sous licence PolyForm Small Business 1.0.0 ; ces licences s’appliquent à son code, pas aux contenus de ces sites. Les marques citées appartiennent à leurs détenteurs respectifs et ne servent qu’à nommer les outils concernés."],
@@ -38,7 +38,7 @@ const documents = {
   cookies: {
     title: "Cookies et préférences",
     sections: [
-      ["Langue", "Le cookie xsom_lang mémorise la langue choisie pendant un an, séparément sur chacune des trois adresses. Il permet au serveur d’afficher directement le site dans cette langue."],
+      ["Langue", "Le cookie xsom_lang mémorise la langue choisie pendant un an, séparément sur chacune des deux adresses. Il permet au serveur d’afficher directement le site dans cette langue."],
       ["Affichage", "La clé xsom-signal-preferences du stockage local conserve vos réglages d’affichage et de réduction des animations dans ce navigateur. Ces préférences restent présentes jusqu’à leur modification ou à l’effacement des données du site."],
       ["Vos réglages", "Vous pouvez ajuster l’affichage depuis le pied de page, changer la langue dans le menu et effacer les cookies et données du site dans les paramètres de votre navigateur. L’effacement peut réinitialiser vos préférences. Aucun cookie de connexion, de publicité ou de mesure d’audience n’est utilisé par ces sites."],
     ],

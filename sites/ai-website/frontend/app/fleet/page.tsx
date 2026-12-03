@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { FleetProductPage } from "@/components/fleet/FleetProductPage";
-import { FLEET_COPY, FLEET_ORIGIN, fleetOgImage } from "@/components/fleet/fleet-copy";
+import { FLEET_COPY, FLEET_ORIGIN, FLEET_URL, fleetOgImage } from "@/components/fleet/fleet-copy";
 import { getLang } from "@/lib/lang";
 import "../guard-landing.css";
 import "../home.css";
@@ -10,7 +10,7 @@ import "../fleet-product.css";
 
 /**
  * Titre absolu : le gabarit du site (« · xSOM Fleet ») ne s'applique pas à
- * la page d'accueil de fleet.xsom.fr. Une capture de la couverture (titre et schéma) sert d'image
+ * la page produit (`ai.xsom.fr/fleet`). Une capture de la couverture (titre et schéma) sert d'image
  * Open Graph.
  */
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,11 +20,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: copy.title },
     description: copy.description,
-    alternates: { canonical: `${FLEET_ORIGIN}/` },
+    alternates: { canonical: FLEET_URL },
     openGraph: {
       title: copy.title,
       description: copy.description,
-      url: `${FLEET_ORIGIN}/`,
+      url: FLEET_URL,
       siteName: "xSOM Fleet",
       locale: lang === "fr" ? "fr_FR" : "en_US",
       type: "website",
@@ -41,7 +41,7 @@ function structuredData(lang: "fr" | "en") {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "xSOM Fleet",
-    url: `${FLEET_ORIGIN}/`,
+    url: FLEET_URL,
     description: copy.description,
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "SecurityApplication",

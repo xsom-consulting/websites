@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Les trois adresses, dans un vrai navigateur. Chromium résout `*.xsom.fr` vers le
+ * Les deux adresses, dans un vrai navigateur. Chromium résout `*.xsom.fr` vers le
  * serveur de test : l'en-tête `Host` est celui que le visiteur aurait demandé, la
  * marque, le menu et les pages sont ceux du site, et rien ne doit échouer : ni erreur
  * de console, ni ressource introuvable.
@@ -26,14 +26,15 @@ function watch(page: Page) {
 
 const sites = [
   { host: "ai.xsom.fr", brand: "xSOM · IA", heading: "Conseil et produits pour l’IA d’entreprise.", nav: ["Produits", "Prestations", "Menaces IA", "xSOM Consulting"], paths: ["/", "/menaces", "/mentions-legales"] },
-  { host: "fleet.xsom.fr", brand: "xSOM Fleet", heading: "Les assistants de code pour toute l’entreprise, sans fuite de secrets.", nav: ["Sécurité", "FinOps", "Stratégie", "Audit", "Déploiement", "Questions", "En détail"], paths: ["/", "/details"] },
+  { host: "ai.xsom.fr", home: "/fleet", brand: "xSOM Fleet", heading: "Les assistants de code pour toute l’entreprise, sans fuite de secrets.", nav: ["Sécurité", "FinOps", "Stratégie", "Audit", "Déploiement", "Questions", "En détail"], paths: ["/fleet/details"] },
   { host: "aparte.xsom.fr", brand: "Aparté", brandSelector: ".ap-brand b", pageBrand: "xSOM Aparté", heading: "Ne bloquez plus l’IA.", nav: ["Essayer", "Expurgation", "Ce qu’on protège", "Installer", "Entreprises", "Docs", "xSOM Consulting"], paths: ["/", "/cookies"] },
 ] as const;
 
 for (const site of sites) {
-  test(`${site.host} has its brand, its menu and no console error`, async ({ page }) => {
+  const home = "home" in site ? site.home : "/";
+  test(`${site.host}${home} has its brand, its menu and no console error`, async ({ page }) => {
     const problems = watch(page);
-    await page.goto(`http://${site.host}:${PORT}/`, { waitUntil: "load" });
+    await page.goto(`http://${site.host}:${PORT}${home}`, { waitUntil: "load" });
     await expect(page.locator("brandSelector" in site ? site.brandSelector : ".guard-header .brand__name").first()).toHaveText(site.brand);
     await expect(page.locator("h1").first()).toContainText(site.heading.split(" ").slice(0, 3).join(" "));
     const nav = page.getByRole("navigation", { name: "Navigation principale" });
@@ -62,9 +63,9 @@ for (const site of sites) {
 test("a link from one production address to another is absolute", async ({ page }) => {
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   const products = page.locator("#produits");
-  await expect(products.getByRole("link", { name: /Découvrir xSOM Fleet/ })).toHaveAttribute("href", "https://fleet.xsom.fr/");
+  await expect(products.getByRole("link", { name: /Découvrir xSOM Fleet/ })).toHaveAttribute("href", "/fleet");
   await expect(products.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
-  await page.goto(`http://fleet.xsom.fr:${PORT}/`, { waitUntil: "load" });
+  await page.goto(`http://ai.xsom.fr:${PORT}/fleet`, { waitUntil: "load" });
   await expect(page.locator("#promesse").getByRole("link", { name: /Essayer gratuitement Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Menaces IA" })).toHaveAttribute("href", "/menaces");

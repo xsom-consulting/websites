@@ -1,9 +1,11 @@
 /**
- * Un seul déploiement, trois adresses publiques. Chaque adresse montre son site :
- * - `ai.xsom.fr` : la division IA de xSOM (prestations, produits, menaces) ;
- * - `fleet.xsom.fr` : xSOM Fleet, la plateforme et ses trois modules ;
+ * Un seul déploiement, deux adresses publiques. Chaque adresse montre son site :
+ * - `ai.xsom.fr` : la division IA de xSOM (prestations, produits, menaces) et, sous
+ *   `/fleet`, xSOM Fleet, qui garde sa marque et son menu ;
  * - `aparte.xsom.fr` : Secret Guard, la protection des secrets face aux assistants d'IA,
  *   gratuite jusqu'à 3 Postes (inscription sur `plateforme.xsom.fr`).
+ *
+ * `fleet.xsom.fr`, l'ancienne adresse de xSOM Fleet, renvoie vers `ai.xsom.fr/fleet`.
  *
  * Le site de conseil de xSOM Consulting reste `www.xsom.fr` (autre dépôt, autre
  * hébergement) : chaque site y renvoie.
@@ -16,9 +18,10 @@ export type Site = "ai" | "fleet" | "guard";
 
 export const SITES: readonly Site[] = ["ai", "fleet", "guard"];
 
+/** L'adresse qui sert chaque site : xSOM Fleet vit sur celle de la division IA. */
 export const SITE_ORIGINS: Record<Site, string> = {
   ai: "https://ai.xsom.fr",
-  fleet: "https://fleet.xsom.fr",
+  fleet: "https://ai.xsom.fr",
   guard: "https://aparte.xsom.fr",
 };
 
@@ -51,12 +54,9 @@ export function signupUrl(email = ""): string {
 /** Le chemin de la page de chaque site quand une seule adresse les sert toutes. */
 export const SITE_HOME_PATH: Record<Site, string> = { ai: "/", fleet: "/fleet", guard: "/secret-guard" };
 
-/**
- * Les pages d'un site au-delà de son accueil, servies sous sa racine publique
- * (`fleet.xsom.fr/details`) ; dans le déploiement, elles vivent sous le chemin du site
- * (`/fleet/details`).
- */
-export const SITE_SUBPAGES: Partial<Record<Site, readonly string[]>> = { fleet: ["/details"] };
+/** L'ancienne adresse de xSOM Fleet, et les pages qu'elle servait sous sa racine. */
+const LEGACY_FLEET_HOST = "fleet.xsom.fr";
+const LEGACY_FLEET_PAGES: Record<string, string> = { "/": "/fleet", "/details": "/fleet/details" };
 
 const LEGAL = ["/mentions-legales", "/confidentialite", "/cookies", "/conditions-utilisation"];
 
@@ -74,18 +74,32 @@ export type SiteRoute =
 const under = (path: string, prefixes: readonly string[]) =>
   prefixes.some((p) => path === p || path.startsWith(`${p}/`));
 
+const bareHost = (hostname: string) => hostname.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+
 /** Le site d'une adresse (en-tête `Host`, port éventuel compris), ou `null`. */
 export function siteForHost(hostname: string): Site | null {
-  const host = hostname.split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
-  return SITES.find((s) => SITE_ORIGINS[s] === `https://${host}`) ?? null;
+  return SITES.find((s) => SITE_ORIGINS[s] === `https://${bareHost(hostname)}`) ?? null;
+}
+
+/** Où mène une page demandée sur une ancienne adresse, ou `null` si l'adresse est en service. */
+export function legacyHostRedirect(hostname: string, path: string, search: string): string | null {
+  if (bareHost(hostname) !== LEGACY_FLEET_HOST) return null;
+  return `${SITE_ORIGINS.ai}${LEGACY_FLEET_PAGES[path] ?? path}${search}`;
 }
 
 /** Le site qui possède une page publique, ou `null` si la page est commune. */
 function ownerOf(path: string): Site | null {
-  if (path === "/" || under(path, AI_PAGES)) return "ai";
-  if (under(path, ["/fleet"])) return "fleet";
+  if (path === "/" || under(path, [...AI_PAGES, SITE_HOME_PATH.fleet])) return "ai";
   if (under(path, ["/secret-guard"])) return "guard";
   return null;
+}
+
+/** Le chemin d'une page d'un site dans le déploiement ; une ancre (« /#x ») s'accroche à son accueil (« /fleet#x »). */
+function deploymentPath(site: Site, path: string): string {
+  if (site === "ai") return path;
+  const home = SITE_HOME_PATH[site];
+  if (path === "/") return home;
+  return path.startsWith("/#") ? `${home}${path.slice(1)}` : `${home}${path}`;
 }
 
 /**
@@ -93,7 +107,7 @@ function ownerOf(path: string): Site | null {
  * (« / » pour sa page d'accueil, « /#produits » pour une ancre).
  */
 export function siteUrl(site: Site, path = "/"): string {
-  return `${SITE_ORIGINS[site]}${path}`;
+  return `${SITE_ORIGINS[site]}${site === "fleet" ? deploymentPath(site, path) : path}`;
 }
 
 /**
@@ -102,31 +116,20 @@ export function siteUrl(site: Site, path = "/"): string {
  * reste dans le déploiement courant, où toutes les pages sont servies.
  */
 export function crossSiteHref(from: Site | null, target: Site, path = "/"): string {
-  if (from !== null) return from === target ? path : siteUrl(target, path);
-  if (target === "ai") return path;
-  // Hors production, la page d'un autre site vit sous son chemin propre ; une ancre
-  // (« /#x ») s'y accroche (« /fleet#x »).
-  const home = SITE_HOME_PATH[target];
-  if (path === "/") return home;
-  return path.startsWith("/#") ? `${home}${path.slice(1)}` : `${home}${path}`;
+  if (from === null) return deploymentPath(target, path);
+  const url = siteUrl(target, path);
+  return SITE_ORIGINS[from] === SITE_ORIGINS[target] ? url.slice(SITE_ORIGINS[target].length) : url;
 }
 
-/**
- * Le chemin public d'une page de déploiement sur l'adresse de son site : l'accueil
- * (`/fleet`) devient « / », une sous-page connue (`/fleet/details`) perd le préfixe.
- */
+/** Le chemin public d'une page de déploiement : l'accueil d'Aparté (`/secret-guard`) devient « / ». */
 function publicPath(owner: Site, path: string): string {
-  if (owner === "ai") return path;
-  const home = SITE_HOME_PATH[owner];
-  if (path === home) return "/";
-  const rest = path.slice(home.length);
-  return path.startsWith(`${home}/`) && SITE_SUBPAGES[owner]?.includes(rest) ? rest : path;
+  return owner === "guard" && path === SITE_HOME_PATH.guard ? "/" : path;
 }
 
 /**
  * Décide du sort d'une requête selon l'adresse. Les pages légales sont communes. Une
  * page publique demandée sur la mauvaise adresse est redirigée vers la bonne, avec sa
- * requête. La racine de `fleet` et de `guard` affiche leur page sans changer d'URL.
+ * requête. La racine de `guard` affiche sa page sans changer d'URL.
  */
 export function routeForSite(site: Site | null, path: string, search: string): SiteRoute {
   const legacy = LEGACY_AI_ANCHORS[path];
@@ -135,7 +138,6 @@ export function routeForSite(site: Site | null, path: string, search: string): S
   if (legacy !== undefined) return { kind: "redirect", url: site === null ? legacy : `${SITE_ORIGINS.ai}${legacy}` };
   if (site === null || under(path, LEGAL)) return { kind: "next" };
   if (path === "/" && site !== "ai") return { kind: "rewrite", path: SITE_HOME_PATH[site] };
-  if (site !== "ai" && SITE_SUBPAGES[site]?.includes(path)) return { kind: "rewrite", path: `${SITE_HOME_PATH[site]}${path}` };
   const owner = ownerOf(path);
   if (owner !== null && (owner !== site || publicPath(owner, path) !== path)) {
     return { kind: "redirect", url: `${SITE_ORIGINS[owner]}${publicPath(owner, path)}${search}` };

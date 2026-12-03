@@ -1,5 +1,5 @@
 /**
- * La page produit de xSOM Fleet (`fleet.xsom.fr`) : une promesse, puis cinq sections
+ * La page produit de xSOM Fleet (`ai.xsom.fr/fleet`) : une promesse, puis cinq sections
  * courtes (Sécurité, FinOps, Stratégie, Audit, Déploiement), chacune avec un titre, une
  * phrase et une preuve concrète, puis les questions et l'appel final. Le détail technique
  * (schéma complet, Événement, simulation, options, matrice, engagements) est rangé sur

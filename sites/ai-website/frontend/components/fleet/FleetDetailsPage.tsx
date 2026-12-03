@@ -65,7 +65,7 @@ function Chapter({ id, children, className = "" }: { id: FleetChapter; children:
 }
 
 /**
- * Le détail de xSOM Fleet (`fleet.xsom.fr/details`), où la page produit range ce qu'elle
+ * Le détail de xSOM Fleet (`ai.xsom.fr/fleet/details`), où la page produit range ce qu'elle
  * ne montre pas : l'ancien dossier de présentation, gardé tel quel. Au menu : la couverture (la plateforme en un mot et son schéma), trois piliers
  * (sécurité, FinOps en trois écrans, stratégie), les options sur le schéma d’une
  * entreprise type et leur matrice, le film, les licences et engagements,

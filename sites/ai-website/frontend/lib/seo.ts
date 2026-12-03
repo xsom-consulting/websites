@@ -11,7 +11,7 @@ import { siteUrl, type Site } from "@/lib/sites";
 export const canonicalUrl = (site: Site, path = "/") => siteUrl(site, path);
 
 /**
- * Le site d'une page commune aux trois adresses (pages légales) : celui de l'adresse
+ * Le site d'une page commune aux deux adresses (pages légales) : celui de l'adresse
  * demandée, ou la division IA ailleurs (localhost, prévisualisation).
  */
 export async function commonPageSite(): Promise<Site> {
