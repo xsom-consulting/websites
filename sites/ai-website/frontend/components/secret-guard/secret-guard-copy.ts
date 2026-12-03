@@ -61,7 +61,7 @@ export const SECRET_GUARD_COPY = {
     },
     hero: {
       kicker: "0 € · jusqu’à 3 Postes",
-      title: ["Gardez votre IA.", "Rassurez vos clients."],
+      title: ["Ne bloquez plus l’IA.", "Expurgez vos secrets."],
       lead: "Claude Code, Codex, ChatGPT : vous ne codez plus sans. Avant chaque envoi, Aparté vérifie sur votre machine ce qui part. Une clé d’API, un jeton, un mot de passe : il bloque l’envoi, ou remplace la valeur par un Substitut. Le modèle ne voit jamais la vraie valeur.",
       assistants: "Pour Claude Code, Codex et GitHub Copilot CLI ; bientôt ChatGPT et Claude dans le navigateur.",
       trademarks: "Claude, ChatGPT, Codex et GitHub Copilot sont des marques de leurs détenteurs, citées pour indiquer les services pris en charge, sans partenariat ni approbation.",
@@ -160,7 +160,7 @@ export const SECRET_GUARD_COPY = {
     },
     hero: {
       kicker: "€0 · up to 3 workstations",
-      title: ["Keep your AI.", "Reassure your clients."],
+      title: ["Stop blocking AI.", "Redact your secrets."],
       lead: "Claude Code, Codex, ChatGPT: you no longer code without them. Before every send, Aparté checks on your machine what is leaving. An API key, a token, a password: it blocks the send, or replaces the value with a Substitute. The model never sees the real value.",
       assistants: "For Claude Code, Codex, GitHub Copilot CLI and Claude Desktop (precise mode, macOS); ChatGPT and Claude in the browser with the extension, soon in the stores.",
       trademarks: "Claude, ChatGPT, Codex and GitHub Copilot are trademarks of their owners, named to indicate the supported services, with no partnership or endorsement.",
