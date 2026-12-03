@@ -18,9 +18,9 @@ test("the Aparté page states its promise, its free tier and its two calls to ac
 
   await expect(page.locator(".ap-brand b")).toHaveText("Aparté");
   const hero = page.locator("#inscription");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Gardez votre IA.");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Rassurez vos clients.");
-  await expect(hero).toContainText("Claude Code, Codex, ChatGPT");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ne bloquez plus l’IA.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Expurgez vos secrets.");
+  await expect(hero).toContainText("par des Substituts");
   await expect(hero).toContainText("pour les indépendants");
   await expect(hero).toContainText("sans partenariat ni approbation");
   // « Télécharger · 0 € » passe par l'inscription, qui mène au téléchargement.
