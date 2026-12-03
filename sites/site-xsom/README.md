@@ -1,8 +1,9 @@
 # xSOM Consulting — heritage blue
 
-Bilingual corporate site served as checked-in HTML by GitHub Pages at
-`www.xsom.fr`. No production build step. Public URLs carry no `.html`: GitHub Pages
-serves `expertises.html` at `/expertises` and `en/index.html` at `/en/`, so every
+Bilingual corporate site served as checked-in HTML by Vercel at `www.xsom.fr`
+(project root `sites/site-xsom` of the `websites` repository; GitHub Pages served it
+before). No production build step. Public URLs carry no `.html`: `vercel.json` sets
+`cleanUrls`, which serves `expertises.html` at `/expertises` and `en/index.html` at `/en/`, so every
 link, canonical, alternate, redirect and sitemap entry uses that form
 (`tools/render-signal-pages.mjs` enforces it; old `.html` URLs still answer). The original corporate copy is retained
 from commit `a9dfd3c` on the remaining internal pages. The homepages and

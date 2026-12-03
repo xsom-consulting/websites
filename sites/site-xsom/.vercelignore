@@ -1,0 +1,11 @@
+# Ce qui sert à construire ou à piloter le site, et qui ne doit pas être publié sur www.xsom.fr.
+.agents
+.claude
+_bmad
+design
+docs
+film
+tests
+tools
+*.md
+CNAME
