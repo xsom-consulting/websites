@@ -35,7 +35,7 @@ export const SECRET_GUARD_DEMO_MEDIA = {
 };
 
 /** Les versions publiées, à mettre à jour à chaque publication. */
-export const SECRET_GUARD_RELEASE = { client: "0.9.47", engine: "v0.10.4", date: "2026-11-21" };
+export const SECRET_GUARD_RELEASE = { client: "0.9.65", engine: "v0.13.1", date: "2026-11-30" };
 
 export const SECRET_GUARD_LICENCES = {
   apache: "https://www.apache.org/licenses/LICENSE-2.0",
@@ -107,10 +107,10 @@ export const SECRET_GUARD_COPY = {
       systems: [
         { key: "macos", name: "macOS", tag: "Application", body: "Apple Silicon et Intel. L’application xSOM Fleet installe le Client Fleet et la mascotte." },
         { key: "linux", name: "Linux", tag: "Une commande", body: "La commande à copier vous est donnée sur la page de bienvenue." },
-        { key: "windows", name: "Windows", tag: "Version d’essai", body: "Une version d’essai, plus ancienne que celle de macOS et Linux." },
+        { key: "windows", name: "Windows", tag: "Version d’essai", body: "Sans droits d’administrateur, même sur un PC d’entreprise : une commande PowerShell, donnée après l’inscription." },
         { key: "browser", name: "Navigateur", tag: "Bientôt", body: "L’extension pour ChatGPT et Claude dans le navigateur est construite ; elle n’est pas encore en boutique." },
       ],
-      version: `Client Fleet ${SECRET_GUARD_RELEASE.client}, publié le 21 novembre 2026 · moteur ${SECRET_GUARD_RELEASE.engine}`,
+      version: `Client Fleet ${SECRET_GUARD_RELEASE.client}, publié le 30 novembre 2026 · moteur ${SECRET_GUARD_RELEASE.engine}`,
       action: "Créer mon compte gratuit",
     },
     flow: {
@@ -206,10 +206,10 @@ export const SECRET_GUARD_COPY = {
       systems: [
         { key: "macos", name: "macOS", tag: "Application", body: "Apple Silicon and Intel. The xSOM Fleet application installs the Fleet Client and the mascot." },
         { key: "linux", name: "Linux", tag: "One command", body: "The command to copy is given on the welcome page." },
-        { key: "windows", name: "Windows", tag: "Trial version", body: "A trial version, older than the macOS and Linux one." },
+        { key: "windows", name: "Windows", tag: "Trial version", body: "No administrator rights needed, even on a company PC: one PowerShell command, given after sign-up." },
         { key: "browser", name: "Browser", tag: "Soon", body: "The extension for ChatGPT and Claude in the browser is built; it is not in the stores yet." },
       ],
-      version: `Fleet Client ${SECRET_GUARD_RELEASE.client}, released on 21 November 2026 · engine ${SECRET_GUARD_RELEASE.engine}`,
+      version: `Fleet Client ${SECRET_GUARD_RELEASE.client}, released on 30 November 2026 · engine ${SECRET_GUARD_RELEASE.engine}`,
       action: "Create my free account",
     },
     flow: {
