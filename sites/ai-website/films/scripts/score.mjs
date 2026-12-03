@@ -1,4 +1,4 @@
-// Background music for the guard.xsom.fr films, synthesised here so every note is ours: no
+// Background music for the aparte.xsom.fr films, synthesised here so every note is ours: no
 // library track, no licence to track. Ported from the xSOM site's tools/film-score.mjs (same
 // instruments, same mix) with one change: a chord lasts as long as its act, not a fixed
 // six-second shot, because these films cut on their titles. Deterministic: the same cue

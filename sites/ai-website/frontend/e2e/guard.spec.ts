@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * guard.xsom.fr, Secret Guard en libre-service : la promesse et l'inscription gratuite,
+ * aparte.xsom.fr, Secret Guard en libre-service : la promesse et l'inscription gratuite,
  * ce que ça fait, comment l'installer, ce qui ne quitte jamais la machine, les licences
  * exactes, puis xSOM Fleet. Le site ne crée aucun compte : le formulaire mène à la page
  * d'inscription de plateforme.xsom.fr, l'adresse dans le fragment (`#email=`).
@@ -80,8 +80,8 @@ test("the licences are exact, and companies are sent to xSOM Fleet", async ({ pa
 });
 
 test("the Secret Guard page carries its own title, Open Graph poster and JSON-LD", async ({ request }) => {
-  const html = await (await request.get("/", { headers: { host: "guard.xsom.fr" } })).text();
-  expect(html).toContain('property="og:image" content="https://guard.xsom.fr/signal-media/secret-guard-loop.jpg"');
+  const html = await (await request.get("/", { headers: { host: "aparte.xsom.fr" } })).text();
+  expect(html).toContain('property="og:image" content="https://aparte.xsom.fr/signal-media/secret-guard-loop.jpg"');
   const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
   expect(json).toBeTruthy();
   const data = JSON.parse(json!);

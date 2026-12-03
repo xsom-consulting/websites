@@ -1,4 +1,4 @@
-// Renders every film of ai.xsom.fr, fleet.xsom.fr and guard.xsom.fr with Remotion into the frontend's
+// Renders every film of ai.xsom.fr, fleet.xsom.fr and aparte.xsom.fr with Remotion into the frontend's
 // public media, with their posters. Run `npm run footage` first (the fleet films also need the
 // console captures in public/screens, see README). Optional arguments filter the jobs by name:
 //   npm run render -- ai-hero home extension fleet-hero fleet-how

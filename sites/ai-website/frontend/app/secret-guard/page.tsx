@@ -23,7 +23,7 @@ const inter = localFont({
 
 /**
  * Titre absolu : le gabarit du site (« · Secret Guard ») ne s'applique pas à la page
- * d'accueil de guard.xsom.fr. L'affiche de la vidéo d'ambiance sert d'image Open Graph.
+ * d'accueil de aparte.xsom.fr. L'affiche de la vidéo d'ambiance sert d'image Open Graph.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();

@@ -15,7 +15,7 @@ import { SgTry } from "./demo/SgTry";
 const LICENCE_URL = { detection: SECRET_GUARD_LICENCES.apache, expurgation: SECRET_GUARD_LICENCES.polyform } as const;
 
 /**
- * La page d'Aparté (`guard.xsom.fr`), dans l'identité de la maquette du 23/11 : la promesse et
+ * La page d'Aparté (`aparte.xsom.fr`), dans l'identité de la maquette du 23/11 : la promesse et
  * le téléchargement à 0 €, le Mac à essayer, l'expurgation, les mesures, ce qui est protégé, ce
  * que l'on montre à ses clients, l'installation, xSOM Fleet pour une entreprise, puis le bandeau
  * 0 €, les licences exactes et les questions. Tout vit sous `.xsg` (`aparte.css`).

@@ -1,7 +1,7 @@
 import { substitute } from "./secret-guard-copy";
 
 /**
- * Les sections ajoutées à guard.xsom.fr pour Aparté : la démonstration dans le navigateur
+ * Les sections ajoutées à aparte.xsom.fr pour Aparté : la démonstration dans le navigateur
  * (le vrai moteur, en WebAssembly), l'expurgation en quatre temps, ce qui est protégé et les
  * questions. Les chiffres, s'il y en a, sont mesurés et datés ; aucune promesse de couverture
  * totale.

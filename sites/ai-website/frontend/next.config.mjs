@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 
 /**
- * La vidéo de démonstration de guard.xsom.fr n'existe pas encore : sa présence est lue
+ * La vidéo de démonstration de aparte.xsom.fr n'existe pas encore : sa présence est lue
  * à la construction, si bien que la page ne demande jamais un fichier absent.
  */
 const media = (name) => (existsSync(new URL(`./public/signal-media/${name}`, import.meta.url)) ? "1" : "");

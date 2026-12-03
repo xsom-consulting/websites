@@ -1,4 +1,4 @@
-/* Burned-in kinetic titles of the guard.xsom.fr films, on a 1920 × 1080 frame.
+/* Burned-in kinetic titles of the aparte.xsom.fr films, on a 1920 × 1080 frame.
    The site's header covers the top of the film and its controls the bottom: no title
    starts above 290 px or ends below 250 px from the bottom. */
 .film { position: absolute; inset: 0; font-family: Source, sans-serif; color: #f5f8ff; }

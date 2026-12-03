@@ -27,7 +27,7 @@ function watch(page: Page) {
 const sites = [
   { host: "ai.xsom.fr", brand: "xSOM · IA", heading: "Conseil et produits pour l’IA d’entreprise.", nav: ["Produits", "Prestations", "Menaces IA", "xSOM Consulting"], paths: ["/", "/menaces", "/mentions-legales"] },
   { host: "fleet.xsom.fr", brand: "xSOM Fleet", heading: "Les assistants de code pour toute l’entreprise, sans fuite de secrets.", nav: ["Sécurité", "FinOps", "Stratégie", "Audit", "Déploiement", "Questions", "En détail"], paths: ["/", "/details"] },
-  { host: "guard.xsom.fr", brand: "Aparté", brandSelector: ".ap-brand b", pageBrand: "xSOM Aparté", heading: "Ne bloquez plus l’IA.", nav: ["Essayer", "Expurgation", "Ce qu’on protège", "Installer", "Entreprises", "Docs", "xSOM Consulting"], paths: ["/", "/cookies"] },
+  { host: "aparte.xsom.fr", brand: "Aparté", brandSelector: ".ap-brand b", pageBrand: "xSOM Aparté", heading: "Ne bloquez plus l’IA.", nav: ["Essayer", "Expurgation", "Ce qu’on protège", "Installer", "Entreprises", "Docs", "xSOM Consulting"], paths: ["/", "/cookies"] },
 ] as const;
 
 for (const site of sites) {
@@ -43,7 +43,7 @@ for (const site of sites) {
     if (site.nav.some((label) => label === "xSOM Consulting")) await expect(nav.getByRole("link", { name: /xSOM Consulting/ })).toHaveAttribute("href", "https://www.xsom.fr");
     await expect(page.locator("footer").getByRole("link", { name: /www\.xsom\.fr/ })).toHaveAttribute("href", "https://www.xsom.fr");
     // Un lien d'un site à l'autre est absolu entre adresses de production.
-    await expect(page.locator("footer").getByRole("link", { name: "Secret Guard", exact: true }).first()).toHaveAttribute("href", /^(https:\/\/guard\.xsom\.fr\/|\/)/);
+    await expect(page.locator("footer").getByRole("link", { name: "Secret Guard", exact: true }).first()).toHaveAttribute("href", /^(https:\/\/aparte\.xsom\.fr\/|\/)/);
     expect(problems).toEqual([]);
   });
 
@@ -63,9 +63,9 @@ test("a link from one production address to another is absolute", async ({ page 
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   const products = page.locator("#produits");
   await expect(products.getByRole("link", { name: /Découvrir xSOM Fleet/ })).toHaveAttribute("href", "https://fleet.xsom.fr/");
-  await expect(products.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "https://guard.xsom.fr/");
+  await expect(products.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
   await page.goto(`http://fleet.xsom.fr:${PORT}/`, { waitUntil: "load" });
-  await expect(page.locator("#promesse").getByRole("link", { name: /Essayer gratuitement Secret Guard/ })).toHaveAttribute("href", "https://guard.xsom.fr/");
+  await expect(page.locator("#promesse").getByRole("link", { name: /Essayer gratuitement Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Menaces IA" })).toHaveAttribute("href", "/menaces");
 });

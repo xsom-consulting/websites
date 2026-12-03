@@ -1,4 +1,4 @@
-# Films de ai.xsom.fr, fleet.xsom.fr et guard.xsom.fr (Remotion)
+# Films de ai.xsom.fr, fleet.xsom.fr et aparte.xsom.fr (Remotion)
 
 Toutes les vidéos du site sont rendues ici, en React, par [Remotion](https://www.remotion.dev) :
 images d'archives sous licence, étalonnage maison, titres cinétiques, graphismes animés et
@@ -8,7 +8,7 @@ musique de synthèse. Aucune étape FFmpeg à la main, aucun clip généré par 
 |---|---|---|
 | `home-fr`, `home-en` | `frontend/public/signal-media/xsom-ia-home-{fr,en}.mp4` + `.jpg` (15 s, 24 fps) | Ancien accueil de ai.xsom.fr, retiré du site (fichiers supprimés ; à recréer par un rendu si besoin) |
 | `ai-hero` | `frontend/public/signal-media/xsom-ia-hero.mp4` + `.jpg` (16 s en boucle, 24 fps, muet, sans texte, ≤ 5 Mo) | Couverture de ai.xsom.fr : quartier d’affaires au crépuscule, code, La Défense, réseau |
-| `extension` | `frontend/public/signal-media/secret-guard-loop.webm` + `.jpg` (10 s en boucle, muet) | Ouverture de guard.xsom.fr |
+| `extension` | `frontend/public/signal-media/secret-guard-loop.webm` + `.jpg` (10 s en boucle, muet) | Ouverture de aparte.xsom.fr |
 | `fleet-hero-fr`, `fleet-hero-en` | `frontend/public/signal-media/xsom-fleet-hero-{fr,en}.mp4` + `.jpg` (16 s en boucle, 24 fps, ≤ 6 Mo) | Version 1, retirée du site (fichiers supprimés ; à recréer par un rendu si besoin) |
 | `fleet-how-{orgs,policy,block,coverage,costs}-{fr,en}` | `frontend/public/signal-media/xsom-fleet-how-<sujet>-{fr,en}.mp4` + `.jpg` (10 s en boucle, muets, 30 fps, ≤ 2,5 Mo) | Version 1, retirée du site (fichiers supprimés ; à recréer par un rendu si besoin) |
 | `fleet-ad-{fr,en}` | `frontend/public/signal-media/xsom-fleet-hero-v2-{fr,en}.mp4` + `.jpg` (20 s en boucle, 60 fps, 120 BPM, bruitages synthétisés, ≤ 8 Mo) | Version 2, retirée de fleet.xsom.fr le 2026-10-15 (fichiers supprimés ; à recréer par `npm run render -- fleet-ad` si besoin) |
