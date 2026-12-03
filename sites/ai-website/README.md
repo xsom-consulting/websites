@@ -1,11 +1,11 @@
 # ai-website
 
-Les sites publics de la division IA de xSOM Consulting. Un seul déploiement sert trois adresses :
+Les sites publics de la division IA de xSOM Consulting. Un seul déploiement sert deux adresses (`fleet.xsom.fr` renvoie vers `ai.xsom.fr/fleet`) :
 
 | Adresse | Site |
 |---|---|
 | **ai.xsom.fr** | xSOM · IA : qui nous sommes, les produits IA, les prestations de conseil IA et le glossaire des menaces IA |
-| **fleet.xsom.fr** | xSOM Fleet : la gestion de l’IA d’entreprise (Fleet Guard, Fleet Sièges, Fleet Gateway) |
+| **ai.xsom.fr/fleet** | xSOM Fleet : la gestion de l’IA d’entreprise (Fleet Guard, Fleet Sièges, Fleet Gateway) |
 | **aparte.xsom.fr** | Secret Guard : le moteur open source de détection de secrets (Apache-2.0, [dépôt public](https://github.com/xsom-consulting/secret-guard)) |
 
 Chaque site renvoie vers [www.xsom.fr](https://www.xsom.fr), le site principal de conseil.
@@ -16,7 +16,7 @@ connexion, ni compte.
 ## Organisation
 
 - `frontend/` : le site (Next.js 16, React 18, Tailwind). `lib/sites.ts` dit quelle adresse montre quel
-  site ; `proxy.ts` l'applique (redirections, page d'accueil de `fleet` et de `guard`). Les textes vivent
+  site ; `proxy.ts` l'applique (redirections, page d'accueil de `guard`). Les textes vivent
   dans des fichiers `*-copy.ts` qui portent le français et l'anglais côte à côte. `design-system/` est
   le paquet de design partagé de xSOM, recopié tel quel depuis `xsom-consulting/infra-xsom_website`
   (ses règles de ton : `design-system/VOICE.md`).
@@ -40,7 +40,7 @@ npx playwright install chromium   # une fois
 npm run test:e2e     # construit, démarre le site et lance les tests Playwright (Chromium)
 ```
 
-`npm run test:e2e` vérifie d'abord le paquet de design (`design-system`), puis les trois adresses
+`npm run test:e2e` vérifie d'abord le paquet de design (`design-system`), puis les deux adresses
 (en-tête `Host`), les pages, les deux langues, les largeurs de 390 à 1440 px, `robots.txt`, `sitemap.xml`
 et `llms.txt` de chaque adresse. `E2E_SKIP_BUILD=1` réutilise un `.next` déjà construit.
 
@@ -65,7 +65,7 @@ fournit), créer une clé « envoi seulement » limitée à ce domaine, puis la 
 
 ## Déploiement
 
-Projet Vercel : racine `frontend`, Next.js, Node 24. Les trois noms d'hôte (`ai.xsom.fr`,
+Projet Vercel : racine `sites/ai-website/frontend`, Next.js, Node 24. Les trois noms d'hôte (`ai.xsom.fr`,
 `fleet.xsom.fr`, `aparte.xsom.fr`) pointent vers ce même projet. Aucune variable n'est obligatoire (voir plus haut celles qui
 activent la recherche et le formulaire).
 

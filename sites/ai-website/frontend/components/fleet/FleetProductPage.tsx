@@ -42,7 +42,7 @@ function Section({ id, kicker, title, lead, children, tint = false }: { id: Sect
 }
 
 /**
- * La page produit de xSOM Fleet, servie à la racine de `fleet.xsom.fr` : la promesse et
+ * La page produit de xSOM Fleet, servie sur `ai.xsom.fr/fleet` : la promesse et
  * ses deux appels, puis une section par Module (Sécurité, FinOps, Stratégie), les preuves
  * pour l'audit, le déploiement en trois étapes, la démo vidéo, les questions et l'appel
  * final. Chaque section porte une preuve concrète (capture réelle, mesure datée,

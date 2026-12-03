@@ -1,4 +1,4 @@
-/* La charte « pitch » de fleet.xsom.fr et de ai.xsom.fr : sombre et technique, une idée
+/* La charte « pitch » de ai.xsom.fr et de sa page /fleet : sombre et technique, une idée
    par écran. Tout est sous `.xp` (charte) et `.xfl` / `.xai` (ce qui est propre à chaque
    page). Les jetons du kit partagé sont redéfinis ici : l'en-tête et le pied de page
    communs prennent la charte sans changer de composant. Polices : celles du kit,
@@ -585,7 +585,7 @@ h3.xp-head__title {
 }
 
 /* =========================================================================
-   fleet.xsom.fr
+   ai.xsom.fr/fleet
    ========================================================================= */
 
 /* ---- Schéma de couverture. */

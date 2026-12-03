@@ -1,5 +1,5 @@
 /**
- * `robots.txt`, `sitemap.xml` et `llms.txt` de chacun des trois sites, servis selon
+ * `robots.txt`, `sitemap.xml` et `llms.txt` de chacune des deux adresses, servis selon
  * l'adresse demandée (voir `app/robots.txt/route.ts` et ses voisins).
  *
  * Sur une adresse de production, chaque site déclare ses propres pages et son propre
@@ -7,12 +7,12 @@
  * `robots.txt` interdit tout et le plan est vide.
  */
 
-import { MAIN_SITE_ORIGIN, SECRET_GUARD_REPOSITORY, SITE_ORIGINS, type Site } from "@/lib/sites";
+import { MAIN_SITE_ORIGIN, SECRET_GUARD_REPOSITORY, SITE_ORIGINS, siteUrl, type Site } from "@/lib/sites";
 
 /** Les pages de contenu de chaque site, dans l'ordre du plan. Les pages légales n'y figurent pas. */
 export const SITE_PAGES: Record<Site, readonly string[]> = {
-  ai: ["/", "/menaces"],
-  fleet: ["/", "/details"],
+  ai: ["/", "/fleet", "/fleet/details", "/menaces"],
+  fleet: [],
   guard: ["/"],
 };
 
@@ -46,31 +46,16 @@ export function llmsTxt(site: Site | null): string {
 
 ## Produits
 
-- [xSOM Fleet](${origin("fleet")}/) : ${FLEET_SUMMARY}
+- [xSOM Fleet](${siteUrl("fleet")}) : ${FLEET_SUMMARY}
+- [xSOM Fleet, page produit](${siteUrl("fleet")}) : promesse : les assistants de code pour toute l’entreprise, sans fuite de secrets. Sécurité (Fleet Guard) : les secrets expurgés sur le Poste avant l’envoi, pas seulement bloqués, même dans les images ; Claude Code, Codex, GitHub Copilot CLI, Claude Desktop (Mode précis, macOS), le web par extension de navigateur ; deux captures vidéo réelles. FinOps (Fleet Sièges) : le coût réel par Développeur et par Équipe ; mesure réelle chez xSOM en septembre 2026 avec ccusage : forfait Claude de 200 $ par mois pour 7 815 $ d’usage au tarif API (estimation), soit 39 fois son prix ; la console sur données de démonstration. Stratégie (Fleet Gateway, disponible pour pilote) : abonnements, API ou modèle chez le client, choisis sur des chiffres. Preuves pour l’audit : Dossier de preuves, Journal des blocages, Événements sans contenu ; détection de Secret Guard en Apache-2.0, expurgation sous PolyForm Small Business 1.0.0. Déploiement en trois étapes (Client Fleet sur chaque Poste, Politique signée, console). Démo vidéo, questions fréquentes, demande de démonstration ou de tarif.
+- [xSOM Fleet en détail](${siteUrl("fleet", "/details")}) : le schéma complet, le message de blocage et l’Événement, la simulation des coûts aux hypothèses affichées, le schéma interactif d’une entreprise type et la matrice des options, les licences, sources et engagements.
+- [Console xSOM Fleet](https://plateforme.xsom.fr) : la connexion des Administrateurs.
 - [Secret Guard](${origin("guard")}/) : bloque ou masque les secrets avant l’envoi aux assistants d’IA, analyse locale sans réseau ni modèle de langage ; gratuit jusqu’à 3 Postes ; détection en Apache-2.0, expurgation sous PolyForm Small Business 1.0.0.
 - [Secret Guard, code source](${SECRET_GUARD_REPOSITORY})
 
 ## Cabinet
 
 - [xSOM Consulting](${MAIN_SITE_ORIGIN}) : le site principal de conseil de xSOM Consulting.
-`;
-  }
-  if (site === "fleet") {
-    return `# xSOM Fleet
-
-> ${FLEET_SUMMARY} (EN: enterprise AI management: Claude Code and Codex on every workstation, API models and models hosted on the customer’s side through a gateway; security, FinOps steering and AI strategy.)
-
-## Pages
-
-- [xSOM Fleet](${origin("fleet")}/) : la page produit. Promesse : les assistants de code pour toute l’entreprise, sans fuite de secrets. Sécurité (Fleet Guard) : les secrets expurgés sur le Poste avant l’envoi, pas seulement bloqués, même dans les images ; Claude Code, Codex, GitHub Copilot CLI, Claude Desktop (Mode précis, macOS), le web par extension de navigateur ; deux captures vidéo réelles. FinOps (Fleet Sièges) : le coût réel par Développeur et par Équipe ; mesure réelle chez xSOM en septembre 2026 avec ccusage : forfait Claude de 200 $ par mois pour 7 815 $ d’usage au tarif API (estimation), soit 39 fois son prix ; la console sur données de démonstration. Stratégie (Fleet Gateway, disponible pour pilote) : abonnements, API ou modèle chez le client, choisis sur des chiffres. Preuves pour l’audit : Dossier de preuves, Journal des blocages, Événements sans contenu ; détection de Secret Guard en Apache-2.0, expurgation sous PolyForm Small Business 1.0.0. Déploiement en trois étapes (Client Fleet sur chaque Poste, Politique signée, console). Démo vidéo, questions fréquentes, demande de démonstration ou de tarif.
-- [xSOM Fleet en détail](${origin("fleet")}/details) : le schéma complet, le message de blocage et l’Événement, la simulation des coûts aux hypothèses affichées, le schéma interactif d’une entreprise type et la matrice des options, les licences, sources et engagements.
-- [Console xSOM Fleet](https://plateforme.xsom.fr) : la connexion des Administrateurs.
-
-## Liens
-
-- [xSOM · IA](${origin("ai")}/) : la division IA de xSOM Consulting.
-- [Secret Guard](${origin("guard")}/) : le moteur open source de détection de secrets de Fleet Guard.
-- [xSOM Consulting](${MAIN_SITE_ORIGIN}) : le site principal de conseil.
 `;
   }
   return `# Secret Guard
@@ -85,7 +70,7 @@ export function llmsTxt(site: Site | null): string {
 ## Liens
 
 - [Code source](${SECRET_GUARD_REPOSITORY}) : le dépôt public ; la détection sous licence Apache-2.0, l’expurgation (dossier expurgation/) sous PolyForm Small Business 1.0.0 (gratuite pour moins de 100 personnes et moins de 1 M$ de revenu, sinon licence écrite de xSOM).
-- [xSOM Fleet](${origin("fleet")}/) : la plateforme qui intègre le moteur dans son module Fleet Guard.
+- [xSOM Fleet](${siteUrl("fleet")}) : la plateforme qui intègre le moteur dans son module Fleet Guard.
 - [xSOM · IA](${origin("ai")}/) : la division IA de xSOM Consulting.
 - [xSOM Consulting](${MAIN_SITE_ORIGIN}) : le site principal de conseil.
 `;

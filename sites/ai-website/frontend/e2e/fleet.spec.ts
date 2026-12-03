@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * xSOM Fleet en deux pages. La page produit (`/fleet`, racine de `fleet.xsom.fr`) : une
+ * xSOM Fleet en deux pages. La page produit (`ai.xsom.fr/fleet`) : une
  * promesse, deux appels, puis une section courte par sujet (Sécurité, FinOps, Stratégie,
  * Audit, Déploiement), la démo vidéo, les questions et l'appel final ; chaque section
- * porte une preuve concrète. Le détail (`/fleet/details`, `fleet.xsom.fr/details`) range
+ * porte une preuve concrète. Le détail (`ai.xsom.fr/fleet/details`) range
  * l'ancien dossier de présentation : la couverture et son schéma, les chapitres numérotés
  * (sécurité, FinOps, stratégie, options, démo vidéo, engagements, questions), un
  * indicateur de progression discret. Le film est produit à part (`films/`) : les pages
@@ -572,9 +572,9 @@ for (const path of ["/fleet", DETAILS]) {
 }
 
 test("the Fleet page carries its own title, Open Graph image and JSON-LD", async ({ request }) => {
-  const html = await (await request.get("/", { headers: { host: "fleet.xsom.fr" } })).text();
+  const html = await (await request.get("/fleet", { headers: { host: "ai.xsom.fr" } })).text();
   expect(html).toContain("<title>xSOM Fleet · la gestion de l’IA d’entreprise</title>");
-  expect(html).toContain('property="og:image" content="https://fleet.xsom.fr/signal-media/xsom-fleet-og-fr.jpg"');
+  expect(html).toContain('property="og:image" content="https://ai.xsom.fr/signal-media/xsom-fleet-og-fr.jpg"');
   expect((await request.get("/signal-media/xsom-fleet-og-fr.jpg")).status()).toBe(200);
   expect((await request.get("/signal-media/xsom-fleet-og-en.jpg")).status()).toBe(200);
   const json = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1];
@@ -597,8 +597,8 @@ test("the old sections and films are gone", async ({ page, request }) => {
 
 test("the Fleet page names no real customer and promises no certification", async ({ request }) => {
   for (const lang of ["fr", "en"]) {
-    for (const path of ["/", "/details"]) {
-      const html = (await (await request.get(path, { headers: { host: "fleet.xsom.fr", cookie: `xsom_lang=${lang}` } })).text()).toLowerCase();
+    for (const path of ["/fleet", "/fleet/details"]) {
+      const html = (await (await request.get(path, { headers: { host: "ai.xsom.fr", cookie: `xsom_lang=${lang}` } })).text()).toLowerCase();
       for (const word of ["certifié", "certified", "garanti", "guarantee", "conforme", "compliant", "orchestrateur", "orchestrator", "partenaire", "validé par"]) expect(html).not.toContain(word);
     }
   }

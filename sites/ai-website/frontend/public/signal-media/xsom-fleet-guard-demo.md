@@ -1,4 +1,4 @@
-# Captures vidéo de Fleet Guard (page fleet.xsom.fr, chapitre Sécurité)
+# Captures vidéo de Fleet Guard (page ai.xsom.fr/fleet, chapitre Sécurité)
 
 - Source : enregistrement d'écran macOS (`screencapture -v`) d'une fenêtre Terminal où tourne Claude
   Code 2.1.318, sur un Poste équipé de l'Agent xSOM 0.9.11 et d'une Politique qui expurge à tous les

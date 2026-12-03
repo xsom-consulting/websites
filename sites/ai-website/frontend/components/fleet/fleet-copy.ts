@@ -26,7 +26,9 @@ export const FLEET_CONTACT = "mailto:julian.talou@xsom.fr?subject=xSOM%20Fleet";
 export const FLEET_SIMULATION_CONTACT = "mailto:julian.talou@xsom.fr?subject=xSOM%20Fleet%20%C2%B7%20simulation";
 /** La demande de tarif : le prix ne se publie pas, il se demande. */
 export const FLEET_PRICE_CONTACT = "mailto:julian.talou@xsom.fr?subject=xSOM%20Fleet%20%C2%B7%20tarif";
-export const FLEET_ORIGIN = "https://fleet.xsom.fr";
+export const FLEET_ORIGIN = "https://ai.xsom.fr";
+/** La page produit : xSOM Fleet vit sur le site de la division IA. */
+export const FLEET_URL = `${FLEET_ORIGIN}/fleet`;
 /** La console de xSOM Fleet, où les Administrateurs se connectent. */
 export const FLEET_CONSOLE_URL = "https://plateforme.xsom.fr";
 

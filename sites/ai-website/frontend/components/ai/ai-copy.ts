@@ -4,7 +4,7 @@ import type { Lang } from "@/lib/i18n";
 /**
  * ai.xsom.fr, la division IA de xSOM Consulting, réduite à l'essentiel : qui nous
  * sommes, nos produits (xSOM Fleet en vedette, Secret Guard en open source), nos
- * prestations de conseil IA en quelques lignes, le contact. Charte de fleet.xsom.fr
+ * prestations de conseil IA en quelques lignes, le contact. Charte de ai.xsom.fr/fleet
  * (`app/pitch.css`).
  *
  * Les prestations reprennent ce que dit le site de conseil (`www.xsom.fr`, pages
