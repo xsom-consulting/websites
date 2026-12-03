@@ -25,7 +25,7 @@ test("the Aparté page states its promise, its free tier and its two calls to ac
   await expect(hero).toContainText("sans partenariat ni approbation");
   // « Télécharger · 0 € » passe par l'inscription, qui mène au téléchargement.
   await expect(hero.getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
-  await expect(hero.getByRole("link", { name: "Essayer sur un Mac" })).toHaveAttribute("href", "#essayer");
+  await expect(hero.getByRole("link", { name: "Tester en ligne" })).toHaveAttribute("href", "#essayer");
   await expect(page.locator(".ap-top").getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
 });
 

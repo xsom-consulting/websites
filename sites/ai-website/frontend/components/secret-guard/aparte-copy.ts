@@ -16,7 +16,7 @@ export const APARTE_COPY = {
       title: ["Ne bloquez plus l’IA.", "Expurgez vos secrets."],
       lead: "Aparté remplace vos clés, jetons et mots de passe par des Substituts avant qu’ils partent vers l’IA. L’IA fait son travail, puis la vraie valeur est remise sur votre poste. Rien ne sort.",
       download: "Télécharger",
-      try: "Essayer sur un Mac",
+      try: "Tester en ligne",
       sub: "macOS · Linux · Windows (version d’essai) · sans carte bancaire",
       perks: {
         free: { big: "0 €", title: "pour les indépendants", body: "Protection complète, sans limite de durée." },
@@ -154,7 +154,7 @@ export const APARTE_COPY = {
       title: ["Stop blocking AI.", "Redact your secrets."],
       lead: "Aparté replaces your keys, tokens and passwords with Substitutes before they reach the AI. The AI does its work, then the real value is put back on your machine. Nothing leaves.",
       download: "Download",
-      try: "Try it on a Mac",
+      try: "Try it online",
       sub: "macOS · Linux · Windows (trial version) · no credit card",
       perks: {
         free: { big: "€0", title: "for freelancers", body: "Full protection, with no time limit." },
