@@ -24,9 +24,9 @@ test("the Aparté page states its promise, its free tier and its two calls to ac
   await expect(hero).toContainText("pour les indépendants");
   await expect(hero).toContainText("sans partenariat ni approbation");
   // « Télécharger · 0 € » passe par l'inscription, qui mène au téléchargement.
-  await expect(hero.getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
+  await expect(hero.getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription?produit=aparte");
   await expect(hero.getByRole("link", { name: "Tester en ligne" })).toHaveAttribute("href", "#essayer");
-  await expect(page.locator(".ap-top").getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
+  await expect(page.locator(".ap-top").getByRole("link", { name: /Télécharger/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription?produit=aparte");
 });
 
 test("redaction, measured figures, what it protects, and how to install it", async ({ page }) => {
@@ -50,8 +50,8 @@ test("redaction, measured figures, what it protects, and how to install it", asy
   await expect(install.locator(".sg-systems h3")).toHaveText(["macOS", "Linux", "Windows", "Navigateur"]);
   await expect(install.locator('.sg-systems [data-key="windows"]')).toContainText("Version d’essai");
   await expect(install.locator('.sg-systems [data-key="browser"]')).toContainText("Bientôt");
-  await expect(install.locator(".sg-version")).toContainText("Client Fleet 0.9.47, publié le 21 novembre 2026 · moteur v0.10.4");
-  await expect(install.getByRole("link", { name: /Créer mon compte gratuit/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
+  await expect(install.locator(".sg-version")).toContainText("Client Fleet 0.9.65, publié le 30 novembre 2026 · moteur v0.13.1");
+  await expect(install.getByRole("link", { name: /Créer mon compte gratuit/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription?produit=aparte");
 });
 
 test("the licences are exact, and companies are sent to xSOM Fleet", async ({ page }) => {
@@ -97,12 +97,12 @@ test("the Secret Guard page speaks English with the same sections", async ({ bro
   const page = await context.newPage();
   await page.route("https://plateforme.xsom.fr/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>Sign up</title>" }));
   await page.goto("/secret-guard");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Keep your AI.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Stop blocking AI.");
   await expect(page.locator("#expurgation .ap-exp li").nth(1)).toContainText(substituteEn(1, "API key"));
   await expect(page.locator("#mesures")).toContainText("Measured on 22/11/2026");
   await expect(page.locator("#licences")).toContainText("PolyForm Small Business 1.0.0");
   await expect(page.locator("#fleet")).toContainText("Pro and Enterprise");
-  await expect(page.locator("#inscription").getByRole("link", { name: /Download/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription");
+  await expect(page.locator("#inscription").getByRole("link", { name: /Download/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription?produit=aparte");
   await context.close();
 });
 

@@ -31,8 +31,11 @@ export const SECRET_GUARD_REPOSITORY = "https://github.com/xsom-consulting/secre
 /** La plateforme xSOM Fleet : console, connexion et inscription. */
 export const PLATFORM_ORIGIN = "https://plateforme.xsom.fr";
 
-/** La page d'inscription ouverte (adresse courriel ou GitHub, sans code). */
-export const SIGNUP_URL = `${PLATFORM_ORIGIN}/inscription`;
+/**
+ * La page d'inscription ouverte (adresse courriel ou GitHub, sans code), à l'image d'Aparté
+ * (`?produit=aparte` : page, onglet et courriel signés Aparté).
+ */
+export const SIGNUP_URL = `${PLATFORM_ORIGIN}/inscription?produit=aparte`;
 
 /**
  * L'adresse d'inscription, l'adresse courriel pré-remplie dans le fragment (`#email=`) :
