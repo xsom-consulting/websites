@@ -1,4 +1,3 @@
-import { substitute } from "./secret-guard-copy";
 
 /**
  * Les sections ajoutées à aparte.xsom.fr pour Aparté : la démonstration dans le navigateur
@@ -28,7 +27,7 @@ export const APARTE_COPY = {
     header: {
       home: "Aparté, accueil",
       by: "par xSOM",
-      nav: [["#essayer", "Essayer"], ["#expurgation", "Expurgation"], ["#protege", "Ce qu’on protège"], ["#installer", "Installer"], ["#fleet", "Entreprises"]] as const,
+      nav: [["#essayer", "Essayer"], ["#expurger", "Expurgation"], ["#protege", "Ce qu’on protège"], ["#installer", "Installer"], ["#fleet", "Entreprises"]] as const,
       docs: "Docs",
       xsom: "xSOM Consulting",
       menu: "Menu",
@@ -51,23 +50,9 @@ export const APARTE_COPY = {
       after: "Convaincu ?",
       cta: "Créer mon compte · 0 €",
     },
-    expurgation: {
-      kicker: "L’expurgation",
-      title: "L’IA travaille sans voir la clé.",
-      lead: "Bloquer casse votre élan. Aparté remplace le secret par un Substitut, laisse l’IA faire son travail, puis remet la vraie valeur sur votre machine.",
-      steps: [
-        { who: "Vous", title: "Vous écrivez comme d’habitude", code: "Déploie avec API_KEY=exemple-inventé-0000" },
-        { who: "Aparté", title: "Le secret devient un Substitut", code: `Déploie avec API_KEY=${substitute("fr", 1, "clé d’API")}` },
-        { who: "L’IA", title: "L’IA répond avec le Substitut", code: "Bash(./deploy.sh [secret masqué n°1])" },
-        { who: "Votre machine", title: "La vraie valeur est remise à l’exécution", code: "./deploy.sh •••• · déployé" },
-      ],
-      seen: { title: "Ce que voit l’IA", items: ["Votre code, vos questions", "Des Substituts qui disent ce qu’ils remplacent, jamais la valeur"] },
-      kept: { title: "Ce qui reste sur votre machine", items: ["La valeur des clés, jetons et mots de passe", "La correspondance entre Substitut et valeur"] },
-      where: "Expurgation réversible avec Claude Code. Dans ChatGPT et Claude par l’extension, le secret est masqué avant l’envoi. Avec Codex et Claude Desktop, l’envoi est bloqué.",
-    },
     catalog: {
       kicker: "Ce qu’Aparté protège",
-      title: "Cherchez ce qui vous inquiète.",
+      title: "Ce qu’Aparté protège.",
       placeholder: "AWS, .env, IBAN, git push, Claude Desktop…",
       search: "Rechercher dans ce qu’Aparté protège",
       all: "Tout",
@@ -108,8 +93,8 @@ export const APARTE_COPY = {
       } as Record<CatalogKey, readonly Item[]>,
     },
     clients: {
-      title: ["Vos clients disent ", "oui", " à l’IA."],
-      lead: "Quand ils demandent comment vous utilisez l’IA avec leurs accès, vous montrez votre journal : ce qui a été masqué ou bloqué. Jamais leur code.",
+      title: ["Prouvez à vos clients que ", "leurs données", " ne sortent pas."],
+      lead: "Vos clients vont vous demander comment vous utilisez l’IA avec leurs accès. Montrez-leur le journal d’Aparté : ce qui a été masqué ou bloqué, mois par mois. Jamais leur code.",
       report: "Journal · mission client",
       month: "novembre",
       rows: [["Secrets masqués avant l’envoi", "14"], ["Lectures de fichiers bloquées", "3"], ["Commandes soumises à accord", "2"], ["Contenu transmis à xSOM", "aucun"]] as const,
@@ -117,7 +102,7 @@ export const APARTE_COPY = {
     },
     proof: {
       title: "Mesuré, pas promis.",
-      lead: "Le moteur d’Aparté passe un banc de test avant chaque version. Les chiffres de la dernière mesure :",
+      lead: "Chaque version du moteur passe notre banc de test avant de sortir : des milliers de secrets, des fichiers sains, des contextes piégés. Les chiffres de la dernière mesure :",
       stats: [
         ["100 %", "des 2 859 secrets du corpus de test détectés, tels qu’ils sont écrits"],
         ["92,1 %", "détectés quand le contexte est défavorable"],
@@ -125,17 +110,6 @@ export const APARTE_COPY = {
         ["6,2 %", "au plus des fichiers de dépôts sains signalés à tort"],
       ] as const,
       note: "Mesure du 22/11/2026, moteur v0.10.4, corpus de test de xSOM. Méthode détaillée sur demande.",
-    },
-    end: {
-      big: "0 €",
-      title: "pour les indépendants.",
-      body: "Protection complète sur votre poste, sans limite de durée, sans carte bancaire.",
-      facts: {
-        xsom: ["xSOM Consulting", "Télécoms et cybersécurité depuis 2007"],
-        france: ["Conçu en France", "Une équipe joignable, en français"],
-        engine: ["Moteur de détection open source", "Celui qui tourne dans la démonstration"],
-        fleet: ["Entreprises : xSOM Fleet", "Toute une équipe, une console, des preuves"],
-      },
     },
     faq: {
       kicker: "Questions",
@@ -166,7 +140,7 @@ export const APARTE_COPY = {
     header: {
       home: "Aparté, home",
       by: "by xSOM",
-      nav: [["#essayer", "Try it"], ["#expurgation", "Redaction"], ["#protege", "What we protect"], ["#installer", "Install"], ["#fleet", "Companies"]] as const,
+      nav: [["#essayer", "Try it"], ["#expurger", "Redaction"], ["#protege", "What we protect"], ["#installer", "Install"], ["#fleet", "Companies"]] as const,
       docs: "Docs",
       xsom: "xSOM Consulting",
       menu: "Menu",
@@ -189,23 +163,9 @@ export const APARTE_COPY = {
       after: "Convinced?",
       cta: "Create my account · €0",
     },
-    expurgation: {
-      kicker: "Redaction",
-      title: "The AI works without seeing the key.",
-      lead: "Blocking breaks your flow. Aparté replaces the secret with a Substitute, lets the AI do its job, then puts the real value back on your machine.",
-      steps: [
-        { who: "You", title: "You write as usual", code: "Deploy with API_KEY=made-up-example-0000" },
-        { who: "Aparté", title: "The secret becomes a Substitute", code: `Deploy with API_KEY=${substitute("en", 1, "API key")}` },
-        { who: "The AI", title: "The AI answers with the Substitute", code: "Bash(./deploy.sh [secret masked #1])" },
-        { who: "Your machine", title: "The real value is put back when it runs", code: "./deploy.sh •••• · deployed" },
-      ],
-      seen: { title: "What the AI sees", items: ["Your code, your questions", "Substitutes that say what they replace, never the value"] },
-      kept: { title: "What stays on your machine", items: ["The value of keys, tokens and passwords", "The mapping between Substitute and value"] },
-      where: "Reversible redaction with Claude Code. In ChatGPT and Claude with the extension, the secret is masked before sending. With Codex and Claude Desktop, the send is blocked.",
-    },
     catalog: {
       kicker: "What Aparté protects",
-      title: "Search for what worries you.",
+      title: "What Aparté protects.",
       placeholder: "AWS, .env, IBAN, git push, Claude Desktop…",
       search: "Search what Aparté protects",
       all: "All",
@@ -246,8 +206,8 @@ export const APARTE_COPY = {
       } as Record<CatalogKey, readonly Item[]>,
     },
     clients: {
-      title: ["Your clients say ", "yes", " to AI."],
-      lead: "When they ask how you use AI with their access, you show your log: what was masked or blocked. Never their code.",
+      title: ["Prove to your clients that ", "their data", " never leaves."],
+      lead: "Your clients will ask how you use AI with their access. Show them Aparté’s log: what was masked or blocked, month by month. Never their code.",
       report: "Log · client engagement",
       month: "November",
       rows: [["Secrets masked before sending", "14"], ["File reads blocked", "3"], ["Commands held for approval", "2"], ["Content sent to xSOM", "none"]] as const,
@@ -255,7 +215,7 @@ export const APARTE_COPY = {
     },
     proof: {
       title: "Measured, not promised.",
-      lead: "Aparté’s engine runs a test bench before every release. The figures from the latest run:",
+      lead: "Every engine release goes through our test bench before it ships: thousands of secrets, clean files, tricky contexts. The figures from the latest run:",
       stats: [
         ["100 %", "of the 2,859 secrets in the test corpus detected, as written"],
         ["92.1 %", "detected when the context is unfavourable"],
@@ -263,17 +223,6 @@ export const APARTE_COPY = {
         ["6.2 %", "at most of clean repository files flagged by mistake"],
       ] as const,
       note: "Measured on 22/11/2026, engine v0.10.4, xSOM test corpus. Detailed method on request.",
-    },
-    end: {
-      big: "€0",
-      title: "for freelancers.",
-      body: "Full protection on your machine, with no time limit and no credit card.",
-      facts: {
-        xsom: ["xSOM Consulting", "Telecoms and cybersecurity since 2007"],
-        france: ["Designed in France", "A team you can reach, in French or English"],
-        engine: ["Open source detection engine", "The one running in the demo"],
-        fleet: ["Companies: xSOM Fleet", "A whole team, one console, evidence"],
-      },
     },
     faq: {
       kicker: "Questions",

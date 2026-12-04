@@ -98,12 +98,9 @@ export const SECRET_GUARD_COPY = {
     },
     install: {
       kicker: "Comment l’installer",
-      title: "En trois étapes.",
-      steps: [
-        { title: "Créez votre compte", body: "Avec votre adresse ou votre compte GitHub, sans code d’invitation." },
-        { title: "Ouvrez la page de bienvenue", body: "Elle vous propose le téléchargement qui correspond à votre système." },
-        { title: "Installez le Client Fleet", body: "Il se branche sur vos assistants. Rien d’autre à régler pour commencer." },
-      ],
+      title: "En une étape.",
+      lead: "Votre adresse, et votre compte gratuit est créé. La page de bienvenue vous donne ensuite le téléchargement pour votre système.",
+      email: { label: "Votre adresse", placeholder: "vous@exemple.fr", note: "L’adresse n’est lue que par la page d’inscription de plateforme.xsom.fr, dans votre navigateur. Ce site ne la garde pas." },
       systems: [
         { key: "macos", name: "macOS", tag: "Application", body: "Apple Silicon et Intel. L’application xSOM Fleet installe le Client Fleet et la mascotte." },
         { key: "linux", name: "Linux", tag: "Une commande", body: "La commande à copier vous est donnée sur la page de bienvenue." },
@@ -137,16 +134,16 @@ export const SECRET_GUARD_COPY = {
     },
     licences: {
       kicker: "Licences",
-      title: "Le code se lit.",
+      title: "Le code est ouvert : regardez-le.",
       items: [
         { key: "detection", name: "Détection", licence: "Apache-2.0", path: "github.com/xsom-consulting/secret-guard", body: "Le moteur qui repère les secrets. Vous pouvez le lire, l’utiliser et l’adapter selon les termes de la licence." },
         { key: "expurgation", name: "Expurgation", licence: "PolyForm Small Business 1.0.0", path: "secret-guard/expurgation", body: "Le module qui écrit les Substituts. Gratuit pour une petite structure : moins de 100 personnes et moins de 1 M$ de revenu. Au-delà, une licence écrite de xSOM." },
       ],
-      action: "Ouvrir le dépôt sur GitHub",
+      action: "Regarder le code sur GitHub",
     },
     fleet: {
       kicker: "Pour votre entreprise",
-      title: "Au-delà de 3 Postes : xSOM Fleet.",
+      title: "Pour les entreprises et les équipes : xSOM Fleet.",
       body: "Le même moteur tourne dans Fleet Guard, le module de sécurité de xSOM Fleet, pour toute une entreprise. Aparté s’appelait Secret Guard ; ses anciennes offres Pro et Entreprise renvoient désormais vers xSOM Fleet.",
       points: ["Une console pour plusieurs équipes", "Le pilotage FinOps de vos abonnements d’IA", "Des preuves pour l’audit : Journal des blocages, Dossier de preuves"],
       action: "Découvrir xSOM Fleet",
@@ -197,12 +194,9 @@ export const SECRET_GUARD_COPY = {
     },
     install: {
       kicker: "How to install it",
-      title: "In three steps.",
-      steps: [
-        { title: "Create your account", body: "With your email or your GitHub account, no invitation code." },
-        { title: "Open the welcome page", body: "It offers the download that matches your system." },
-        { title: "Install the Fleet Client", body: "It hooks into your assistants. Nothing else to set up to get started." },
-      ],
+      title: "In one step.",
+      lead: "Your email, and your free account is created. The welcome page then gives you the download for your system.",
+      email: { label: "Your email", placeholder: "you@example.com", note: "Your email is read only by the sign-up page of plateforme.xsom.fr, in your browser. This site does not keep it." },
       systems: [
         { key: "macos", name: "macOS", tag: "Application", body: "Apple Silicon and Intel. The xSOM Fleet application installs the Fleet Client and the mascot." },
         { key: "linux", name: "Linux", tag: "One command", body: "The command to copy is given on the welcome page." },
@@ -236,16 +230,16 @@ export const SECRET_GUARD_COPY = {
     },
     licences: {
       kicker: "Licences",
-      title: "The code can be read.",
+      title: "The code is open: take a look.",
       items: [
         { key: "detection", name: "Detection", licence: "Apache-2.0", path: "github.com/xsom-consulting/secret-guard", body: "The engine that spots secrets. You may read, use and adapt it under the terms of the licence." },
         { key: "expurgation", name: "Redaction", licence: "PolyForm Small Business 1.0.0", path: "secret-guard/expurgation", body: "The module that writes the Substitutes. Free for a small business: fewer than 100 people and less than USD 1 M in revenue. Beyond that, a written licence from xSOM." },
       ],
-      action: "Open the repository on GitHub",
+      action: "Look at the code on GitHub",
     },
     fleet: {
       kicker: "For your company",
-      title: "Beyond 3 workstations: xSOM Fleet.",
+      title: "For companies and teams: xSOM Fleet.",
       body: "The same engine runs in Fleet Guard, the security module of xSOM Fleet, for a whole company. Aparté used to be called Secret Guard; its former Pro and Enterprise offers now point to xSOM Fleet.",
       points: ["One console for several teams", "FinOps steering of your AI subscriptions", "Evidence for the audit: block log, evidence dossier"],
       action: "Discover xSOM Fleet",
