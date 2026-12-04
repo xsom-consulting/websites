@@ -5,12 +5,12 @@
 /* ---- Sections : un titre centré, une ligne d'explication, de l'air. */
 .xsg .ap-block { padding: 120px 0 0; color: var(--ap-ink); background: none; }
 .xsg .ap-head { text-align: center; }
-.xsg .ap-block h2, .xsg .ap-end h2 { font-family: var(--font-aparte), sans-serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 14px; font-weight: 800; color: var(--ap-ink); text-wrap: balance; }
+.xsg .ap-block h2 { font-family: var(--font-aparte), sans-serif; font-size: clamp(32px, 5vw, 56px); line-height: 1.02; letter-spacing: -.04em; margin: 0 0 14px; font-weight: 800; color: var(--ap-ink); text-wrap: balance; }
 .xsg .ap-block h2 span { color: var(--ap-accent); }
 .xsg .ap-lede { font-size: 18px; line-height: 1.55; color: var(--ap-ink-2); margin: 0 auto; max-width: 52ch; }
+.xsg .ap-exp__n { font: 600 12px/1.3 var(--font-mono), monospace; color: #0d4cb7; }
 .xsg .ap-where { margin: 16px auto 0; max-width: 72ch; font-size: 14px; color: var(--ap-muted); text-align: center; }
 .xsg .ap-center { text-align: center; margin: 28px 0 0; }
-.xsg .ap-exp__n { font: 600 12px/1.3 var(--font-mono), monospace; color: #0d4cb7; }
 .xsg .ap-btn.ap-btn--light { background: #fff; color: var(--ap-ink); }
 .xsg .ap-btn.ap-btn--light:hover { background: var(--ap-stage); }
 .xsg .ap-btn--light .ap-price { background: var(--ap-stage); }
@@ -21,21 +21,6 @@
 .xsg .ap-try .ap-after { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 28px 0 0; color: var(--ap-ink-2); }
 
 /* ---- Expurgation : quatre temps, puis ce que voit l'IA et ce qui reste sur le poste. */
-.xsg .ap-exp { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 14px; }
-@media (min-width: 980px) { .xsg .ap-exp { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.xsg .ap-exp li { background: var(--ap-stage); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-.xsg .ap-exp b { font-size: 18px; letter-spacing: -.02em; line-height: 1.2; }
-.xsg .ap-exp code { background: #fff; border-radius: 12px; box-shadow: 0 1px 1px rgb(13 17 22 / .04), 0 4px 14px -6px rgb(13 17 22 / .16); padding: 12px; font: 400 12.5px/1.75 var(--font-mono), monospace; min-height: 96px; overflow-wrap: anywhere; color: var(--ap-ink); }
-.xsg .ap-exp li[data-tone="real"] code { color: #c2410c; }
-.xsg .ap-exp li[data-tone="tok"] code { color: #0d4cb7; }
-.xsg .ap-exp li[data-tone="ok"] code { color: #146c3e; }
-.xsg .ap-split { margin-top: 14px; display: grid; gap: 14px; }
-@media (min-width: 760px) { .xsg .ap-split { grid-template-columns: 1fr 1fr; } }
-.xsg .ap-split > div { border-radius: 22px; padding: 22px; background: #e8f1ff; }
-.xsg .ap-split > div[data-kept] { background: var(--ap-ink); color: #fff; }
-.xsg .ap-split b { display: block; font-size: 18px; margin-bottom: 8px; }
-.xsg .ap-split ul { margin: 0; padding-left: 18px; color: var(--ap-ink-2); }
-.xsg .ap-split > div[data-kept] ul { color: #c3c9d1; }
 
 /* ---- Expurger, c'est quoi : la scène reste fixe, le défilement fait passer le message par le filtre. */
 .xsg .ap-x { position: relative; height: 340vh; color: var(--ap-ink); }
@@ -166,12 +151,6 @@
 .xsg .ap-report__foot { margin-top: 10px !important; font-size: 12px; color: var(--ap-muted); }
 
 /* ---- Installer : trois étapes, quatre systèmes. */
-.xsg .ap-steps { list-style: none; margin: 44px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: none; }
-@media (min-width: 900px) { .xsg .ap-steps { grid-template-columns: repeat(3, 1fr); } }
-.xsg .ap-steps li { background: var(--ap-stage); border-radius: 22px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
-.xsg .ap-steps li::before { content: none; display: none; }
-.xsg .ap-steps b { font-size: 18px; letter-spacing: -.02em; }
-.xsg .ap-steps p { margin: 0; color: var(--ap-ink-2); font-size: 14.5px; }
 /* ---- Inscription en une étape : l'adresse et le bouton sur une ligne. */
 .xsg .ap-signup { display: flex; gap: 10px; max-width: 560px; margin: 36px auto 0; padding: 8px; border-radius: 999px; background: var(--ap-stage); }
 .xsg .ap-signup input[type="email"] { flex: 1; min-width: 0; border: 0; background: none; padding: 0 18px; font: 400 17px/1.2 var(--font-aparte), sans-serif; color: var(--ap-ink); outline: none; }
@@ -195,16 +174,6 @@
 .xsg .ap-fleet li::before { content: "✓"; position: absolute; left: 0; color: var(--ap-accent); font-weight: 700; }
 
 /* ---- Bandeau final : 0 €. */
-.xsg .ap-end { margin-top: 120px; background: var(--ap-ink); color: #fff; border-radius: 28px; padding: clamp(32px, 6vw, 72px); display: grid; gap: 34px; }
-@media (min-width: 900px) { .xsg .ap-end { grid-template-columns: 1.1fr 1fr; align-items: center; } }
-.xsg .ap-end .ap-bigp { font-size: clamp(76px, 12vw, 140px); }
-.xsg .ap-end h2 { color: #fff; margin-top: 10px; }
-.xsg .ap-end p { color: #c3c9d1; margin: 0 0 26px; font-size: 17px; }
-.xsg .ap-facts { display: grid; gap: 16px; }
-.xsg .ap-facts > * { display: flex; gap: 14px; color: #c3c9d1; font-size: 15px; text-decoration: none; align-items: flex-start; }
-.xsg .ap-facts .ap-em { font-size: 24px; line-height: 1; flex: none; width: 30px; text-align: center; margin: 0; }
-.xsg .ap-facts b { color: #fff; display: block; }
-.xsg .ap-facts a b::after { content: " →"; color: #8fbefa; }
 
 /* ---- Licences. */
 .xsg .ap-licences { list-style: none; margin: 34px auto 0; padding: 0; max-width: 920px; display: grid; gap: 14px; }
