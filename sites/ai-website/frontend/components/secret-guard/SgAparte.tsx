@@ -2,8 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useT } from "@/lib/i18n";
-import { MAIN_SITE_ORIGIN, SECRET_GUARD_REPOSITORY, SIGNUP_URL } from "@/lib/sites";
-import { SiteLink } from "@/components/site/SiteLink";
+import { MAIN_SITE_ORIGIN } from "@/lib/sites";
 import { APARTE_COPY, type CatalogKey } from "./aparte-copy";
 
 /** Le titre de section d'Aparté : centré, une phrase, puis une ligne d'explication. */
@@ -13,34 +12,6 @@ function Head({ id, title, lead }: { id: string; title: React.ReactNode; lead?: 
       <h2 id={id}>{title}</h2>
       {lead && <p className="ap-lede">{lead}</p>}
     </div>
-  );
-}
-
-/** L'expurgation en quatre temps, puis ce que voit l'IA et ce qui reste sur la machine. */
-export function SgExpurgation() {
-  const { lang } = useT();
-  const copy = APARTE_COPY[lang].expurgation;
-  const tone = ["real", "tok", "tok", "ok"] as const;
-  return (
-    <section id="expurgation" className="ap-block" aria-labelledby="ap-exp-title">
-      <div className="ap-wrap">
-        <Head id="ap-exp-title" title={copy.title} lead={copy.lead} />
-        <ol className="ap-exp">
-          {copy.steps.map((step, i) => (
-            <li key={step.title} data-tone={tone[i]}>
-              <span className="ap-exp__n">{String(i + 1).padStart(2, "0")} · {step.who}</span>
-              <b>{step.title}</b>
-              <code>{step.code}</code>
-            </li>
-          ))}
-        </ol>
-        <div className="ap-split">
-          <div><b>{copy.seen.title}</b><ul>{copy.seen.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
-          <div data-kept><b>{copy.kept.title}</b><ul>{copy.kept.items.map((t) => <li key={t}>{t}</li>)}</ul></div>
-        </div>
-        <p className="ap-where">{copy.where}</p>
-      </div>
-    </section>
   );
 }
 
@@ -129,32 +100,6 @@ export function SgClients() {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Le bandeau final : 0 €, le téléchargement, et les quatre raisons de nous faire confiance. */
-export function SgEnd() {
-  const { lang } = useT();
-  const copy = APARTE_COPY[lang].end;
-  const hero = APARTE_COPY[lang].hero;
-  const { facts } = copy;
-  return (
-    <div className="ap-wrap">
-      <section className="ap-end" aria-labelledby="ap-end-title">
-        <div>
-          <span className="ap-bigp">{copy.big}</span>
-          <h2 id="ap-end-title">{copy.title}</h2>
-          <p>{copy.body}</p>
-          <a className="ap-btn ap-btn--light ap-btn--big" href={SIGNUP_URL}>{hero.download} <span className="ap-price">{copy.big}</span></a>
-        </div>
-        <div className="ap-facts">
-          <a href={MAIN_SITE_ORIGIN}><span className="ap-em" aria-hidden="true">🛡️</span><span><b>{facts.xsom[0]}</b>{facts.xsom[1]}</span></a>
-          <div><span className="ap-em" aria-hidden="true">🇫🇷</span><span><b>{facts.france[0]}</b>{facts.france[1]}</span></div>
-          <a href={SECRET_GUARD_REPOSITORY}><span className="ap-em" aria-hidden="true">🔓</span><span><b>{facts.engine[0]}</b>{facts.engine[1]}</span></a>
-          <SiteLink to={{ site: "fleet" }}><span className="ap-em" aria-hidden="true">🏢</span><span><b>{facts.fleet[0]}</b>{facts.fleet[1]}</span></SiteLink>
-        </div>
-      </section>
-    </div>
   );
 }
 

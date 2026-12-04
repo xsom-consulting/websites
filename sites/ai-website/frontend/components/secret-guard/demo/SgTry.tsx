@@ -9,8 +9,8 @@ import { Desktop } from "./os";
 import "@/app/aparte-demo.css";
 
 /**
- * La démonstration : un poste macOS manipulable dans le navigateur. Le capot se lève quand le
- * Mac arrive à l'écran ; ensuite, Dock, fenêtres déplaçables, saisie. Chaque envoi passe par
+ * La démonstration : un poste macOS manipulable dans le navigateur, vu de face (écran à encoche,
+ * tranche en aluminium). Le capot se lève quand le Mac arrive à l'écran ; ensuite, Dock, fenêtres déplaçables, saisie. Chaque envoi passe par
  * le moteur d'Aparté (WebAssembly), chargé à l'arrivée sur la section.
  */
 export function SgTry() {
@@ -69,11 +69,11 @@ export function SgTry() {
         <div className="mac3d" ref={mac}>
           <div className="hinge">
             <div className="lid">
-              <div className="face front"><div className="screen"><div className="desk" ref={desk} /></div></div>
+              <div className="face front"><div className="screen"><div className="desk" ref={desk} /><i className="notch" aria-hidden="true" /></div></div>
               <div className="face back" aria-hidden="true" />
             </div>
           </div>
-          <div className="deckwrap" aria-hidden="true"><div className="deck" /></div>
+          <div className="base" aria-hidden="true" />
         </div>
         <div className="ap-tries" role="group" aria-label={copy.guided}>
           <span>{copy.guided}</span>
