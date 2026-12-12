@@ -109,8 +109,8 @@ export const FOOTER_TAGLINE: Record<Site, Record<Lang, string>> = {
     en: "Enterprise AI management: security on every workstation, FinOps steering, AI strategy.",
   },
   guard: {
-    fr: "Vos secrets restent sur votre machine face aux assistants d’IA. Détection en Apache-2.0, expurgation sous PolyForm Small Business 1.0.0.",
-    en: "Your secrets stay on your machine when you use AI assistants. Detection under Apache-2.0, redaction under PolyForm Small Business 1.0.0.",
+    fr: "Vos secrets restent sur votre machine face aux assistants d’IA. Détection en Apache-2.0, expurgation sous Business Source License 1.1.",
+    en: "Your secrets stay on your machine when you use AI assistants. Detection under Apache-2.0, redaction under Business Source License 1.1.",
   },
 };
 

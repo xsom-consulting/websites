@@ -31,7 +31,7 @@ test("redaction, measured figures, what it protects, and how to install it", asy
   const exp = page.locator("#expurger");
   await expect(exp.getByRole("heading", { level: 2 })).toContainText("Expurger");
   await expect(exp.locator(".ap-x__steps li")).toHaveCount(4);
-  await expect(exp.locator(".ap-x__end li").nth(1)).toHaveText("Rien ne passe");
+  await expect(exp.locator(".ap-x__end li").nth(1)).toHaveText("Le contexte aussi est vérifié");
   await expect(page.locator(".ap-top").getByRole("link", { name: "Expurgation" })).toHaveAttribute("href", "#expurger");
 
   // Les chiffres sont datés et sourcés.
@@ -48,7 +48,7 @@ test("redaction, measured figures, what it protects, and how to install it", asy
   await expect(install.locator(".sg-systems h3")).toHaveText(["macOS", "Linux", "Windows", "Navigateur"]);
   await expect(install.locator('.sg-systems [data-key="windows"]')).toContainText("Version d’essai");
   await expect(install.locator('.sg-systems [data-key="browser"]')).toContainText("Bientôt");
-  await expect(install.locator(".sg-version")).toContainText("Client Fleet 0.9.65, publié le 30 novembre 2026 · moteur v0.13.1");
+  await expect(install.locator(".sg-version")).toContainText("Client Fleet 0.9.81, publié le 10 décembre 2026 · moteur v0.16.1");
   await install.getByLabel("Votre adresse").fill("vous@exemple.fr");
   await install.getByRole("button", { name: "Créer mon compte gratuit" }).click();
   await expect(page).toHaveURL("https://plateforme.xsom.fr/inscription?produit=aparte#email=vous%40exemple.fr");
@@ -58,7 +58,7 @@ test("the licences are exact, and companies are sent to xSOM Fleet", async ({ pa
   await page.goto("/secret-guard");
   const licences = page.locator("#licences");
   await expect(licences.getByRole("link", { name: /Apache-2\.0/ })).toHaveAttribute("href", "https://www.apache.org/licenses/LICENSE-2.0");
-  await expect(licences.getByRole("link", { name: /PolyForm Small Business 1\.0\.0/ })).toHaveAttribute("href", "https://polyformproject.org/licenses/small-business/1.0.0/");
+  await expect(licences.getByRole("link", { name: /Business Source License 1\.1/ })).toHaveAttribute("href", "https://github.com/xsom-consulting/secret-guard/blob/main/expurgation/LICENSE");
   await expect(licences).toContainText("moins de 100 personnes et moins de 1 M$ de revenu");
   await expect(licences).toContainText("licence écrite de xSOM");
   await expect(licences.getByRole("link", { name: /Regarder le code sur GitHub/ })).toHaveAttribute("href", "https://github.com/xsom-consulting/secret-guard");
@@ -86,7 +86,7 @@ test("the Secret Guard page carries its own title, Open Graph poster and JSON-LD
   expect(json).toBeTruthy();
   const data = JSON.parse(json!);
   expect(data["@type"]).toBe("SoftwareSourceCode");
-  expect(data.license).toEqual(["https://www.apache.org/licenses/LICENSE-2.0", "https://polyformproject.org/licenses/small-business/1.0.0/"]);
+  expect(data.license).toEqual(["https://www.apache.org/licenses/LICENSE-2.0", "https://github.com/xsom-consulting/secret-guard/blob/main/expurgation/LICENSE"]);
   expect(data.codeRepository).toBe("https://github.com/xsom-consulting/secret-guard");
   expect(data.offers).toBeUndefined();
 });
@@ -100,7 +100,7 @@ test("the Secret Guard page speaks English with the same sections", async ({ bro
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Stop blocking AI.");
   await expect(page.locator("#expurger")).toContainText("Redacting");
   await expect(page.locator("#mesures")).toContainText("Measured on 22/11/2026");
-  await expect(page.locator("#licences")).toContainText("PolyForm Small Business 1.0.0");
+  await expect(page.locator("#licences")).toContainText("Business Source License 1.1");
   await expect(page.locator("#fleet")).toContainText("Pro and Enterprise");
   await expect(page.locator("#inscription").getByRole("link", { name: /Download/ })).toHaveAttribute("href", "https://plateforme.xsom.fr/inscription?produit=aparte");
   await context.close();

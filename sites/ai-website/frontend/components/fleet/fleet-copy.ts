@@ -387,7 +387,7 @@ export const FLEET_COPY = {
       title: "Licences, sources et engagements.",
       lead: "Des pièces qu’un auditeur peut vérifier, pas des promesses.",
       badges: [
-        { id: "apache", value: "Apache-2.0", caption: "Secret Guard, le moteur de détection, en code ouvert ; son expurgation sous PolyForm Small Business 1.0.0", link: true },
+        { id: "apache", value: "Apache-2.0", caption: "Secret Guard, le moteur de détection, en code ouvert ; son expurgation sous Business Source License 1.1", link: true },
         { id: "mit", value: "MIT", caption: "LiteLLM, sa seule partie MIT, à une version épinglée" },
         { id: "sbom", value: "SBOM", caption: "Inventaire CycloneDX, licences en liste fermée" },
         { id: "eu", value: "UE ou chez vous", caption: "Console hébergée dans l’Union européenne, ou installée chez vous" },
@@ -707,7 +707,7 @@ export const FLEET_COPY = {
       title: "Licences, sources and commitments.",
       lead: "Documents an auditor can check, not promises.",
       badges: [
-        { id: "apache", value: "Apache-2.0", caption: "Secret Guard, the detection engine, as open code; its redaction under PolyForm Small Business 1.0.0", link: true },
+        { id: "apache", value: "Apache-2.0", caption: "Secret Guard, the detection engine, as open code; its redaction under Business Source License 1.1", link: true },
         { id: "mit", value: "MIT", caption: "LiteLLM, its MIT part only, at a pinned version" },
         { id: "sbom", value: "SBOM", caption: "CycloneDX inventory, licences in a closed list" },
         { id: "eu", value: "EU or on your side", caption: "Console hosted in the European Union, or installed on your side" },

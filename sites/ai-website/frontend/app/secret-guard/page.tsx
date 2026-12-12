@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Données structurées : le code source et son éditeur, avec ses deux licences (la
- * détection en Apache-2.0, l'expurgation sous PolyForm Small Business 1.0.0). Aucun prix,
+ * détection en Apache-2.0, l'expurgation sous Business Source License 1.1). Aucun prix,
  * aucune note.
  */
 function structuredData(lang: "fr" | "en") {
@@ -60,7 +60,7 @@ function structuredData(lang: "fr" | "en") {
     url: `${SECRET_GUARD_ORIGIN}/`,
     description: copy.description,
     codeRepository: SECRET_GUARD_REPOSITORY,
-    license: [SECRET_GUARD_LICENCES.apache, SECRET_GUARD_LICENCES.polyform],
+    license: [SECRET_GUARD_LICENCES.apache, SECRET_GUARD_LICENCES.busl],
     programmingLanguage: "Go",
     inLanguage: lang,
     publisher: {

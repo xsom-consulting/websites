@@ -143,7 +143,7 @@ test("product page: audit evidence, the event folded away, exact licences", asyn
   await expect(fold.locator(".fl-json")).toBeHidden();
   await fold.locator("summary").click();
   await expect(fold.locator(".fl-json")).toContainText('"decision": "block"');
-  await expect(section).toContainText("Détection : Secret Guard, Apache-2.0. Expurgation : PolyForm Small Business 1.0.0.");
+  await expect(section).toContainText("Détection : Secret Guard, Apache-2.0. Expurgation : Business Source License 1.1.");
   await expect(section.getByRole("link", { name: /Lire le code de Secret Guard/ })).toHaveAttribute("href", "https://github.com/xsom-consulting/secret-guard");
 });
 
@@ -177,7 +177,7 @@ test("product page: the same page in English", async ({ browser, baseURL }) => {
   await expect(page.locator("#finops .fp-measure__card")).toContainText("At xSOM, September 2026");
   await expect(page.locator("#finops")).toContainText("The console is shown in French.");
   await expect(page.locator("#strategie .xp-pill--sim")).toHaveText("Simulation · assumptions shown");
-  await expect(page.locator("#audit")).toContainText("Detection: Secret Guard, Apache-2.0. Redaction: PolyForm Small Business 1.0.0.");
+  await expect(page.locator("#audit")).toContainText("Detection: Secret Guard, Apache-2.0. Redaction: Business Source License 1.1.");
   await expect(page.locator("#deploiement h2")).toHaveText("Up and running in three steps.");
   await expect(page.locator("#questions details")).toHaveCount(5);
   await context.close();
@@ -334,7 +334,7 @@ test("licences, sources and commitments, then the questions and the final call",
   await expect(section.locator("h2")).toHaveText("Licences, sources et engagements.");
   await expect(section.locator(".fl-badge strong")).toHaveText(["Apache-2.0", "MIT", "SBOM", "UE ou chez vous", "0 prompt", "Dossier de preuves"]);
   await expect(section.getByRole("link", { name: /Code source de Secret Guard/ })).toHaveAttribute("href", "https://github.com/xsom-consulting/secret-guard");
-  for (const text of ["LiteLLM", "CycloneDX", "Union européenne", "JSON et en PDF", "chaînés", "PolyForm Small Business 1.0.0"]) await expect(section).toContainText(text);
+  for (const text of ["LiteLLM", "CycloneDX", "Union européenne", "JSON et en PDF", "chaînés", "Business Source License 1.1"]) await expect(section).toContainText(text);
   await expect(page.locator("#questions details")).toHaveCount(7);
   const final = page.locator(".xp-final");
   await expect(final.getByRole("link", { name: "Demander une démonstration" })).toHaveAttribute("href", /^mailto:/);

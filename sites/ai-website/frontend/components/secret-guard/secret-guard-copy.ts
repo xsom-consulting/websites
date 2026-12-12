@@ -7,7 +7,8 @@ import { SECRET_GUARD_REPOSITORY } from "@/lib/sites";
  * prompt et les fichiers lus, localement, sans réseau ni modèle de langage ; il bloque
  * l'envoi ou remplace la valeur par un Substitut ; une mascotte dit ce qu'elle a fait ;
  * rien ne quitte le Poste ; gratuit jusqu'à 3 Postes. Licences exactes : la détection en
- * Apache-2.0, l'expurgation sous PolyForm Small Business 1.0.0.
+ * Apache-2.0, l'expurgation sous Business Source License 1.1 depuis la v0.11.0 (code
+ * source disponible, jamais « open source »).
  *
  * Ce qu'elle ne dit pas : aucun prix, aucune promesse de couverture totale. Les secrets
  * d'exemple sont visiblement inventés. Les noms d'assistants désignent les services pris
@@ -35,11 +36,11 @@ export const SECRET_GUARD_DEMO_MEDIA = {
 };
 
 /** Les versions publiées, à mettre à jour à chaque publication. */
-export const SECRET_GUARD_RELEASE = { client: "0.9.65", engine: "v0.13.1", date: "2026-11-30" };
+export const SECRET_GUARD_RELEASE = { client: "0.9.81", engine: "v0.16.1", date: "2026-12-10" };
 
 export const SECRET_GUARD_LICENCES = {
   apache: "https://www.apache.org/licenses/LICENSE-2.0",
-  polyform: "https://polyformproject.org/licenses/small-business/1.0.0/",
+  busl: `${SECRET_GUARD_REPOSITORY}/blob/main/expurgation/LICENSE`,
 };
 
 /**
@@ -107,7 +108,7 @@ export const SECRET_GUARD_COPY = {
         { key: "windows", name: "Windows", tag: "Version d’essai", body: "Sans droits d’administrateur, même sur un PC d’entreprise : une commande PowerShell, donnée après l’inscription." },
         { key: "browser", name: "Navigateur", tag: "Bientôt", body: "L’extension pour ChatGPT et Claude dans le navigateur est construite ; elle n’est pas encore en boutique." },
       ],
-      version: `Client Fleet ${SECRET_GUARD_RELEASE.client}, publié le 30 novembre 2026 · moteur ${SECRET_GUARD_RELEASE.engine}`,
+      version: `Client Fleet ${SECRET_GUARD_RELEASE.client}, publié le 10 décembre 2026 · moteur ${SECRET_GUARD_RELEASE.engine}`,
       action: "Créer mon compte gratuit",
     },
     flow: {
@@ -134,10 +135,10 @@ export const SECRET_GUARD_COPY = {
     },
     licences: {
       kicker: "Licences",
-      title: "Le code est ouvert : regardez-le.",
+      title: "Le code est public : regardez-le.",
       items: [
         { key: "detection", name: "Détection", licence: "Apache-2.0", path: "github.com/xsom-consulting/secret-guard", body: "Le moteur qui repère les secrets. Vous pouvez le lire, l’utiliser et l’adapter selon les termes de la licence." },
-        { key: "expurgation", name: "Expurgation", licence: "PolyForm Small Business 1.0.0", path: "secret-guard/expurgation", body: "Le module qui écrit les Substituts. Gratuit pour une petite structure : moins de 100 personnes et moins de 1 M$ de revenu. Au-delà, une licence écrite de xSOM." },
+        { key: "expurgation", name: "Expurgation", licence: "Business Source License 1.1", path: "secret-guard/expurgation", body: "Le module qui écrit les Substituts. Code source disponible, gratuit pour une petite structure (moins de 100 personnes et moins de 1 M$ de revenu), sauf pour en faire un produit concurrent. Au-delà, une licence écrite de xSOM. Chaque version passe en Apache-2.0 après quatre ans." },
       ],
       action: "Regarder le code sur GitHub",
     },
@@ -203,7 +204,7 @@ export const SECRET_GUARD_COPY = {
         { key: "windows", name: "Windows", tag: "Trial version", body: "No administrator rights needed, even on a company PC: one PowerShell command, given after sign-up." },
         { key: "browser", name: "Browser", tag: "Soon", body: "The extension for ChatGPT and Claude in the browser is built; it is not in the stores yet." },
       ],
-      version: `Fleet Client ${SECRET_GUARD_RELEASE.client}, released on 30 November 2026 · engine ${SECRET_GUARD_RELEASE.engine}`,
+      version: `Fleet Client ${SECRET_GUARD_RELEASE.client}, released on 10 December 2026 · engine ${SECRET_GUARD_RELEASE.engine}`,
       action: "Create my free account",
     },
     flow: {
@@ -230,10 +231,10 @@ export const SECRET_GUARD_COPY = {
     },
     licences: {
       kicker: "Licences",
-      title: "The code is open: take a look.",
+      title: "The code is public: take a look.",
       items: [
         { key: "detection", name: "Detection", licence: "Apache-2.0", path: "github.com/xsom-consulting/secret-guard", body: "The engine that spots secrets. You may read, use and adapt it under the terms of the licence." },
-        { key: "expurgation", name: "Redaction", licence: "PolyForm Small Business 1.0.0", path: "secret-guard/expurgation", body: "The module that writes the Substitutes. Free for a small business: fewer than 100 people and less than USD 1 M in revenue. Beyond that, a written licence from xSOM." },
+        { key: "expurgation", name: "Redaction", licence: "Business Source License 1.1", path: "secret-guard/expurgation", body: "The module that writes the Substitutes. Source-available, free for a small business (fewer than 100 people and less than USD 1 M in revenue), except to build a competing product. Beyond that, a written licence from xSOM. Each version becomes Apache-2.0 after four years." },
       ],
       action: "Look at the code on GitHub",
     },
