@@ -1,25 +1,25 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { CONTACT_EMAIL } from "@/lib/site-copy";
+import { substitute } from "./secret-guard-copy";
 
 const CONTACT = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("xSOM Aparté")}`;
 
 /**
  * Les valeurs de la démonstration, inventées à partir d'une graine fixe : elles ont la forme
- * d'une clé, d'un mot de passe et d'un IBAN, n'existent nulle part, et sont identiques côté serveur et navigateur.
+ * d'une clé et d'un mot de passe, n'existent nulle part, et sont identiques côté serveur et navigateur.
  */
 function invented(seed: number) {
   let x = seed;
   const next = () => (x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
   const pick = (chars: string, n: number) => Array.from({ length: n }, () => chars[Math.floor(next() * chars.length)]).join("");
   const base62 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-  const digits = "0123456789";
   const key = ["sk", "live", pick(base62, 20)].join("_");
-  const iban = ["FR76", pick(digits, 4), pick(digits, 4), pick(digits, 4), pick(digits, 4), pick(digits, 3)].join(" ");
   const password = pick(base62, 12);
-  return { key, iban, password };
+  return { key, password };
 }
 const VALUES = invented(20261204);
 
@@ -34,21 +34,19 @@ const COPY = {
     ia: "Assistant d’IA",
     seen: "Ce que voit l’IA",
     out: [
-      "Déploie avec ",
-      { real: VALUES.key, sub: "[clé n°1]" },
+      "Écris .env.production avec ",
+      { real: VALUES.key, sub: `sk_live_${substitute("fr", 1, "clé secrète Stripe")}` },
       " et les accès de ",
       { path: "config/prod.env" },
       ", puis vérifie la facture jointe.",
     ] as Part[],
-    file: { name: "config/prod.env", how: "Chemin cité : fichier ouvert", line: ["DB_PASS=", { real: VALUES.password, sub: "[mot de passe n°2]" }] as Part[] },
-    image: { name: "facture.png", how: "Pièce jointe : image lue", masked: "IBAN masqué" },
+    file: { name: "config/prod.env", how: "Chemin cité : fichier ouvert", line: ["DB_PASS=", { real: VALUES.password, sub: substitute("fr", 2, "mot de passe") }] as Part[] },
+    image: { name: "facture.png", how: "Pièce jointe : image lue" },
+    written: "Écriture · .env.production",
     reply: [
-      "C’est fait : déployé avec ",
-      { real: VALUES.key, sub: "[clé n°1]" },
-      ", base connectée avec ",
-      { real: VALUES.password, sub: "[mot de passe n°2]" },
-      ". Facture vérifiée.",
-    ] as Part[],
+      ["STRIPE_KEY=", { real: VALUES.key, sub: `sk_live_${substitute("fr", 1, "clé secrète Stripe")}` }],
+      ["DB_PASS=", { real: VALUES.password, sub: substitute("fr", 2, "mot de passe") }],
+    ] as Part[][],
     counter: (n: number) => `${n} valeur${n > 1 ? "s" : ""} expurgée${n > 1 ? "s" : ""}`,
     leaked: "Vraies valeurs sorties : 0",
     checks: ["Message", "Fichier", "Image"],
@@ -56,7 +54,7 @@ const COPY = {
       "Vous écrivez, vous joignez, vous citez un chemin.",
       "Aparté ouvre, vérifie et expurge tout, sur votre machine.",
       "L’IA travaille avec des Substituts.",
-      "La vraie valeur revient, chez vous seulement.",
+      "La vraie valeur est remise dans le fichier, chez vous seulement.",
     ],
     points: ["Transparent à l’utilisation", "Le contexte aussi est vérifié", "Vos secrets, et les données de vos clients"],
     note: "Exemple avec Claude Code, valeurs inventées.",
@@ -71,21 +69,19 @@ const COPY = {
     ia: "AI assistant",
     seen: "What the AI sees",
     out: [
-      "Deploy with ",
-      { real: VALUES.key, sub: "[key #1]" },
+      "Write .env.production with ",
+      { real: VALUES.key, sub: `sk_live_${substitute("en", 1, "Stripe secret key")}` },
       " and the credentials in ",
       { path: "config/prod.env" },
       ", then check the attached invoice.",
     ] as Part[],
-    file: { name: "config/prod.env", how: "Path cited: file opened", line: ["DB_PASS=", { real: VALUES.password, sub: "[password #2]" }] as Part[] },
-    image: { name: "invoice.png", how: "Attachment: image read", masked: "IBAN masked" },
+    file: { name: "config/prod.env", how: "Path cited: file opened", line: ["DB_PASS=", { real: VALUES.password, sub: substitute("en", 2, "password") }] as Part[] },
+    image: { name: "facture.png", how: "Attachment: image read" },
+    written: "Write · .env.production",
     reply: [
-      "Done: deployed with ",
-      { real: VALUES.key, sub: "[key #1]" },
-      ", database connected with ",
-      { real: VALUES.password, sub: "[password #2]" },
-      ". Invoice checked.",
-    ] as Part[],
+      ["STRIPE_KEY=", { real: VALUES.key, sub: `sk_live_${substitute("en", 1, "Stripe secret key")}` }],
+      ["DB_PASS=", { real: VALUES.password, sub: substitute("en", 2, "password") }],
+    ] as Part[][],
     counter: (n: number) => `${n} value${n > 1 ? "s" : ""} redacted`,
     leaked: "Real values sent: 0",
     checks: ["Message", "File", "Image"],
@@ -93,7 +89,7 @@ const COPY = {
       "You write, attach a file, give a path.",
       "Aparté opens, checks and redacts it all, on your machine.",
       "The AI works with Substitutes.",
-      "The real value comes back, only on your side.",
+      "The real value is put back in the file, only on your side.",
     ],
     points: ["Transparent in use", "The context is checked too", "Your secrets, and your clients’ data"],
     note: "Example with Claude Code, made-up values.",
@@ -146,7 +142,8 @@ function Message({ parts, crossing, restore, first = 0 }: { parts: Part[]; cross
 /**
  * Ce qu'est l'expurgation, montré en faisant défiler : le message et son contexte (un fichier
  * cité par son chemin, une image jointe), le filtre, l'IA, le retour. La valeur masquée dans
- * une image ne revient pas : le produit ne réinjecte que les Substituts de texte.
+ * une image ne revient pas : le produit ne réinjecte que les Substituts de texte, dans un fichier écrit ou une
+ * commande admise. Les Substituts et l'image masquée sont ceux du Client Fleet.
  */
 export function SgWhat() {
   const { lang } = useT();
@@ -265,15 +262,16 @@ export function SgWhat() {
                 <div className="ap-x__piece" data-state={image <= 0 ? "raw" : done[2] ? "ok" : "scan"}>
                   <b>{copy.image.name}</b>
                   <em>{copy.image.how}</em>
-                  <div className="ap-x__shot">
-                    <i /><i />
-                    <span>{VALUES.iban}<u style={{ transform: `scaleX(${image})` }}>{done[2] ? copy.image.masked : ""}</u></span>
+                  <div className="ap-x__shot" style={{ "--cut": `${(1 - image) * 100}%` } as React.CSSProperties}>
+                    <Image src="/signal-media/aparte-facture-iban-apres.webp" alt="" width={660} height={160} unoptimized />
+                    <Image src="/signal-media/aparte-facture-iban-avant.webp" alt="" width={660} height={160} unoptimized />
                   </div>
                 </div>
               </div>
             </div>
             <div className="ap-x__packet" data-dir="back" style={{ ...place(backPos), opacity: geo ? seg(p, T.swap - 0.02, T.replyFrom) : 0 }}>
-              <Message parts={copy.reply} crossing={backCross} restore />
+              <p className="ap-x__file">{copy.written}</p>
+              {copy.reply.map((line, i) => <Message key={i} parts={line} crossing={backCross} restore first={i} />)}
             </div>
           </div>
 

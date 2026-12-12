@@ -11,13 +11,15 @@ import { AparteHero } from "./AparteHero";
 import { ApHeader } from "./ApHeader";
 import { SgCatalog, SgClients, SgFaq, SgProof } from "./SgAparte";
 import { SgTry } from "./demo/SgTry";
+import { SgFiles } from "./SgFiles";
+import { SgMascotte } from "./SgMascotte";
 import { SgWhat } from "./SgWhat";
 
 const LICENCE_URL = { detection: SECRET_GUARD_LICENCES.apache, expurgation: SECRET_GUARD_LICENCES.busl } as const;
 
 /**
  * La page d'Aparté (`aparte.xsom.fr`), dans l'identité de la maquette du 23/11 : la promesse et
- * le téléchargement à 0 €, ce qu'est l'expurgation, le Mac à essayer, les mesures, ce qui est
+ * le téléchargement à 0 €, ce qu'est l'expurgation, une image et un PDF vraiment passés dans le produit, la mascotte, le Mac à essayer, les mesures, ce qui est
  * protégé, la preuve à montrer à ses clients, l'inscription en une étape, xSOM Fleet pour les
  * entreprises, les licences et les questions. Tout vit sous `.xsg` (`aparte.css`).
  */
@@ -33,6 +35,8 @@ export function SecretGuardPage() {
       <main>
         <AparteHero />
         <SgWhat />
+        <SgFiles />
+        <SgMascotte />
         <SgTry />
         <SgProof />
         <SgCatalog />

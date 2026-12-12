@@ -17,7 +17,7 @@ import type { Lang } from "@/lib/i18n";
  * chapitre Options (décision de Julian du 2026-10-24) : l'île des Fournisseurs d'IA et le
  * texte de sa zone citent Azure OpenAI, Microsoft Copilot, Gemini, Mistral et Bedrock pour
  * décrire, comme marques de leurs détenteurs. Le message bloquant
- * reprend mot pour mot le catalogue `hook.*` de l'Agent xSOM. Vocabulaire : glossaire
+ * reprend mot pour mot le catalogue `hook.*` du Client Fleet. Vocabulaire : glossaire
  * du PRD (§3).
  */
 
@@ -49,7 +49,7 @@ export const fleetHowMedia = (lang: Lang) => ({
 
 /**
  * Les deux captures vidéo de Fleet Guard (chapitre Sécurité) : Claude Code sur un Poste
- * équipé de l'Agent xSOM, Politique qui expurge, secrets inventés. Interface en français,
+ * équipé du Client Fleet, Politique qui expurge, secrets inventés. Interface en français,
  * mêmes fichiers dans les deux langues. Provenance : `signal-media/xsom-fleet-guard-demo.md`.
  */
 export const FLEET_GUARD_DEMO_MEDIA = [
@@ -121,7 +121,7 @@ export const FLEET_COPY = {
       contact: "Demander une démonstration",
       film: "Voir le film",
       pilot: "Programme pilote 2026",
-      tryGuard: "Essayer gratuitement Secret Guard",
+      tryGuard: "Essayer gratuitement Aparté",
       flow: {
         label: "Schéma : vos IA (abonnements Claude Code et Codex, modèles par API avec vos clés, vos modèles hébergés chez vous) passent par xSOM Fleet (Fleet Guard pour la sécurité, Fleet Sièges pour le FinOps, Fleet Gateway pour la stratégie, une Politique signée vérifiée sur chaque Poste) vers vos équipes : Postes, Développeurs et Équipes, Facture réelle, Dossier de preuves.",
         sources: "Vos IA",
@@ -138,7 +138,7 @@ export const FLEET_COPY = {
         ],
         seal: "Politique signée, vérifiée sur chaque Poste",
         outputs: [
-          { name: "Postes", detail: "Agent xSOM" },
+          { name: "Postes", detail: "Client Fleet" },
           { name: "Développeurs et Équipes", detail: "Sièges, Paliers" },
           { name: "Facture réelle", detail: "par Équipe, par mois" },
           { name: "Dossier de preuves", detail: "pour l’audit" },
@@ -151,7 +151,7 @@ export const FLEET_COPY = {
     guard: {
       title: "Les meilleures IA, accessibles en toute sécurité.",
       lead: "Chaque prompt et chaque fichier lu sont analysés sur le Poste, avant l’envoi. La valeur d’un secret ne sort jamais.",
-      label: "Schéma de Fleet Guard : sur le Poste du Développeur, le prompt ou le fichier lu est analysé localement par l’Agent xSOM avec le moteur Secret Guard ; un secret détecté bloque l’envoi, avec le message réel de l’Agent xSOM ; l’assistant ne reçoit rien ; seul un Événement de blocage sans contenu part vers la console. La valeur du secret ne quitte jamais le Poste.",
+      label: "Schéma de Fleet Guard : sur le Poste du Développeur, le prompt ou le fichier lu est analysé localement par le Client Fleet avec le moteur Secret Guard ; un secret détecté bloque l’envoi, avec le message réel du Client Fleet ; l’assistant ne reçoit rien ; seul un Événement de blocage sans contenu part vers la console. La valeur du secret ne quitte jamais le Poste.",
       zone: "Poste du Développeur",
       never: "La valeur ne sort jamais de cette zone",
       input: { step: "Prompt ou fichier lu", code: ["Déploie avec", "AWS_ACCESS_KEY_ID=AKIA••••••••"], note: "Claude Code ou Codex, juste avant l’envoi." },
@@ -165,7 +165,7 @@ export const FLEET_COPY = {
       event: { where: "Console xSOM Fleet", what: "Un Événement sans contenu", note: "Forme du contrat, valeurs d’exemple." },
       policy: "Une Politique signée, vérifiée puis appliquée sur chaque Poste.",
       failClosed: "Analyse incomplète ou délai dépassé : l’envoi est bloqué aussi.",
-      caption: "Schéma de principe. Message : texte exact de l’Agent xSOM.",
+      caption: "Schéma de principe. Message : texte exact du Client Fleet.",
       source: "Lire le code de Secret Guard",
       demo: {
         title: "En vrai, sur un Poste",
@@ -182,7 +182,7 @@ export const FLEET_COPY = {
             label: "Vidéo : dans Claude Code, une capture d’écran d’un fichier .env contient un jeton GitHub. xSOM Fleet masque la ligne du jeton sur une copie de l’image ; le modèle décrit l’image et recopie les autres lignes.",
           },
         ],
-        caption: "Captures d’écran réelles, novembre 2026 : Claude Code dans le terminal macOS, Agent xSOM 0.9.11. Secrets inventés pour la démonstration.",
+        caption: "Captures d’écran réelles, novembre 2026 : Claude Code dans le terminal macOS, Client Fleet 0.9.11. L’écriture des Substituts a changé depuis. Secrets inventés pour la démonstration.",
       },
     },
     finops: {
@@ -296,7 +296,7 @@ export const FLEET_COPY = {
           console: { name: "Console xSOM Fleet", sub: "Dans l’UE ou chez vous" },
         },
         shields: {
-          "postes-dev": "Agent xSOM",
+          "postes-dev": "Client Fleet",
           proxy: "Contrôle web",
           serveurs: "Passerelle API",
           externes: "Extension",
@@ -317,7 +317,7 @@ export const FLEET_COPY = {
           },
           "postes-dev": {
             blind: "L’assistant de code lit le dépôt, les fichiers .env et les captures d’écran, puis envoie au modèle ce qu’il a lu.",
-            control: "L’Agent xSOM contrôle chaque envoi sur le Poste. Les secrets sont remplacés par des Substituts avant de partir, et rendus seulement là où ils doivent servir. Rien ne quitte le Poste en clair.",
+            control: "Le Client Fleet contrôle chaque envoi sur le Poste. Les secrets sont remplacés par des Substituts avant de partir, et rendus seulement là où ils doivent servir. Rien ne quitte le Poste en clair.",
             module: "Fleet Guard",
           },
           proxy: {
@@ -400,11 +400,11 @@ export const FLEET_COPY = {
       title: "Questions fréquentes.",
       items: [
         ["xSOM voit-il nos prompts ou nos clés ?", "Non. Le Contrôle avant envoi tourne sur le Poste, sans réseau ni modèle d’IA, et la passerelle reste chez vous. Seuls remontent des métriques d’usage et des Événements sans contenu."],
-        ["Est-ce permis par les fournisseurs ?", "Vos développeurs gardent l’outil officiel, non modifié, avec leur propre connexion ; aucun identifiant n’est collecté, aucun compte n’est revendu. L’agent écrit seulement les réglages que chaque fournisseur documente pour les entreprises."],
+        ["Est-ce permis par les fournisseurs ?", "Vos développeurs gardent l’outil officiel, non modifié, avec leur propre connexion ; aucun identifiant n’est collecté, aucun compte n’est revendu. Le Client Fleet écrit seulement les réglages que chaque fournisseur documente pour les entreprises."],
         ["Quels assistants sont couverts ?", "Claude Code, Codex et GitHub Copilot CLI, sur les Postes Windows, macOS et Linux ; Claude Desktop en Mode précis sur macOS ; le web par extension de navigateur ; par la passerelle Fleet Gateway, vos applications API et vos modèles hébergés chez vous. Les modèles lancés sur le Poste lui-même ne le sont pas encore."],
         ["À partir de combien de développeurs ?", "150 et plus. En dessous, une seule organisation Claude Team suffit."],
         ["Et si le contrôle échoue ?", "L’envoi est bloqué, avec un message clair. Un contenu trop gros, une analyse incomplète ou un délai dépassé ne laissent jamais partir un envoi partiel. Le contrôle ne fait aucun appel réseau vers xSOM."],
-        ["Comment se déroule le déploiement ?", "Votre outil de gestion de flotte, Intune ou un autre, installe l’agent xSOM. D’abord une démonstration gratuite sur nos propres comptes, puis un pilote de deux à trois mois chez vous, puis le Groupe entier."],
+        ["Comment se déroule le déploiement ?", "Votre outil de gestion de flotte, Intune ou un autre, installe le Client Fleet. D’abord une démonstration gratuite sur nos propres comptes, puis un pilote de deux à trois mois chez vous, puis le Groupe entier."],
         ["Combien coûte xSOM Fleet ?", "Un abonnement annuel par développeur gouverné, sur devis : demandez un tarif. La démonstration est gratuite."],
       ],
     },
@@ -441,7 +441,7 @@ export const FLEET_COPY = {
       contact: "Request a demo",
       film: "Watch the film",
       pilot: "2026 pilot programme",
-      tryGuard: "Try Secret Guard for free",
+      tryGuard: "Try Aparté for free",
       flow: {
         label: "Diagram: your AI (Claude Code and Codex subscriptions, API models with your keys, your models hosted on your side) goes through xSOM Fleet (Fleet Guard for security, Fleet Sièges for FinOps, Fleet Gateway for strategy, a signed Policy checked on every workstation) to your teams: workstations, developers and teams, actual invoice, evidence dossier.",
         sources: "Your AI",
@@ -458,7 +458,7 @@ export const FLEET_COPY = {
         ],
         seal: "Signed Policy, checked on every workstation",
         outputs: [
-          { name: "Workstations", detail: "xSOM agent" },
+          { name: "Workstations", detail: "Fleet Client" },
           { name: "Developers and teams", detail: "seats, tiers" },
           { name: "Actual invoice", detail: "per team, per month" },
           { name: "Evidence dossier", detail: "for audit" },
@@ -471,7 +471,7 @@ export const FLEET_COPY = {
     guard: {
       title: "The best AI, made safe to use.",
       lead: "Every prompt and every file read is checked on the workstation before it is sent. A secret’s value never leaves it.",
-      label: "Fleet Guard diagram: on the developer’s workstation, the prompt or file read is checked locally by the xSOM agent with the Secret Guard engine; a detected secret blocks the send, with the xSOM agent’s real message; the assistant receives nothing; only a block event without content goes to the console. The secret’s value never leaves the workstation.",
+      label: "Fleet Guard diagram: on the developer’s workstation, the prompt or file read is checked locally by the Fleet Client with the Secret Guard engine; a detected secret blocks the send, with the Fleet Client’s real message; the assistant receives nothing; only a block event without content goes to the console. The secret’s value never leaves the workstation.",
       zone: "Developer’s workstation",
       never: "The value never leaves this zone",
       input: { step: "Prompt or file read", code: ["Deploy with", "AWS_ACCESS_KEY_ID=AKIA••••••••"], note: "Claude Code or Codex, just before sending." },
@@ -485,7 +485,7 @@ export const FLEET_COPY = {
       event: { where: "xSOM Fleet console", what: "An event without content", note: "Contract shape, example values." },
       policy: "One signed Policy, checked then applied on every workstation.",
       failClosed: "Incomplete scan or timeout: the send is blocked too.",
-      caption: "Schematic. Message: the xSOM agent’s exact text.",
+      caption: "Schematic. Message: the Fleet Client’s exact text.",
       source: "Read the Secret Guard code",
       demo: {
         title: "For real, on a workstation",
@@ -502,7 +502,7 @@ export const FLEET_COPY = {
             label: "Video: in Claude Code, a screenshot of a .env file contains a GitHub token. xSOM Fleet masks the token line on a copy of the image; the model describes the image and copies the other lines.",
           },
         ],
-        caption: "Real screen recordings, November 2026: Claude Code in the macOS terminal, xSOM agent 0.9.11. Secrets made up for the demonstration; interface in French.",
+        caption: "Real screen recordings, November 2026: Claude Code in the macOS terminal, Fleet Client 0.9.11. The wording of Substitutes has changed since. Secrets made up for the demonstration; interface in French.",
       },
     },
     finops: {
@@ -616,7 +616,7 @@ export const FLEET_COPY = {
           console: { name: "xSOM Fleet console", sub: "In the EU or on your side" },
         },
         shields: {
-          "postes-dev": "xSOM agent",
+          "postes-dev": "Fleet Client",
           proxy: "Web check",
           serveurs: "API Gateway",
           externes: "Extension",
@@ -637,7 +637,7 @@ export const FLEET_COPY = {
           },
           "postes-dev": {
             blind: "The coding assistant reads the repository, the .env files and the screenshots, then sends what it read to the model.",
-            control: "The xSOM agent checks every send on the workstation. Secrets are replaced by substitutes before leaving, and restored only where they are needed. Nothing leaves the workstation in clear text.",
+            control: "The Fleet Client checks every send on the workstation. Secrets are replaced by substitutes before leaving, and restored only where they are needed. Nothing leaves the workstation in clear text.",
             module: "Fleet Guard",
           },
           proxy: {
@@ -720,11 +720,11 @@ export const FLEET_COPY = {
       title: "Frequently asked questions.",
       items: [
         ["Does xSOM see our prompts or keys?", "No. The pre-send check runs on the workstation, with no network and no AI model, and the gateway stays on your side. Only usage metrics and events without content are sent."],
-        ["Do the providers allow it?", "Your developers keep the official, unmodified tool with their own sign-in; no credential is collected and no account is resold. The agent only writes the settings each provider documents for enterprises."],
+        ["Do the providers allow it?", "Your developers keep the official, unmodified tool with their own sign-in; no credential is collected and no account is resold. The Fleet Client only writes the settings each provider documents for enterprises."],
         ["Which assistants are covered?", "Claude Code, Codex and GitHub Copilot CLI, on Windows, macOS and Linux workstations; Claude Desktop in Precise mode on macOS; the web through a browser extension; through the Fleet Gateway, your API applications and your models hosted on your side. Models run on the workstation itself are not covered yet."],
         ["From how many developers?", "150 and more. Below that, a single Claude Team organization is enough."],
         ["What if the check fails?", "The send is blocked, with a clear message. Oversized content, an incomplete scan or a timeout never lets a partial send through. The check makes no network call to xSOM."],
-        ["How does the rollout work?", "Your fleet management tool, Intune or another, installs the xSOM agent. First a free demo on our own accounts, then a two-to-three-month pilot on your side, then the whole group."],
+        ["How does the rollout work?", "Your fleet management tool, Intune or another, installs the Fleet Client. First a free demo on our own accounts, then a two-to-three-month pilot on your side, then the whole group."],
         ["How much does xSOM Fleet cost?", "An annual subscription per governed developer, on quotation: request pricing. The demo is free."],
       ],
     },

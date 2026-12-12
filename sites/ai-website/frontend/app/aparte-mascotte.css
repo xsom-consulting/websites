@@ -1,0 +1,237 @@
+/* La mascotte de l'application compagnon (`components/secret-guard/mascot.ts`) : styles de `buddy.css`, préfixés `.xm`.
+   `data-mood` porte l'humeur, `data-mini` la taille au repos (22 points), `data-corner` le coin d'ancrage. */
+.xm { --size: 68px; --a0: #2e3238; --a1: #3a6ee8; --a2: #4f90f5; --plate: #fff; --ink: #1d2330; --shine: #fff; --cheek: #ff8fa3; --amber: #d97706; --indigo: #4f46e5; --red: #d92d20; --halo: rgb(255 255 255 / .9); position: relative; display: inline-block; width: var(--size); height: var(--size); flex: none; }
+.xm__b { position: absolute; inset: 0; display: grid; place-items: center; filter: drop-shadow(0 1px 2px rgb(8 16 30 / .22)); transform-origin: right top; transition: transform 140ms ease; }
+.xm[data-corner="bottom-right"] .xm__b { transform-origin: right bottom; }
+.xm[data-mini] .xm__b { transform: scale(calc(22 / 68)); }
+.xm .lively, .xm .minimal { width: 100%; height: 100%; overflow: visible; }
+.xm .discreet { width: 100%; height: auto; overflow: visible; }
+.xm__badge { position: absolute; right: 0; top: 0; width: 26%; height: 26%; border-radius: 50%; display: grid; place-items: center; background: var(--signal, transparent); box-shadow: 0 0 0 1.5px #f7f9fc; opacity: 0; transform: scale(.6); transition: opacity 220ms ease, transform 220ms cubic-bezier(.2, 1.4, .4, 1); pointer-events: none; }
+.xm__badge svg { width: 78%; height: 78%; }
+.xm .glyph { display: none; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.xm[data-signal] .xm__badge { opacity: 1; transform: none; }
+.xm[data-signal="allowed"] { --signal: #1f9d55; } .xm[data-signal="warned"] { --signal: #d97706; }
+.xm[data-signal="redacted"] { --signal: #4f46e5; } .xm[data-signal="blocked"] { --signal: #dc2626; }
+.xm[data-signal="allowed"] .glyph-allowed, .xm[data-signal="warned"] .glyph-warned, .xm[data-signal="redacted"] .glyph-redacted, .xm[data-signal="blocked"] .glyph-blocked { display: inline; }
+
+/* La bulle de la mascotte (`hint.css`) : filet de la couleur du contrôle. */
+.xm-hint { max-width: 268px; padding: 7px 10px; border-radius: 9px; background: rgb(247 249 252 / .97); border: 1px solid rgb(20 36 61 / .14); box-shadow: 0 3px 10px rgb(8 16 30 / .22); color: #14243d; font: 12px/1.35 var(--font-aparte), system-ui, sans-serif; text-align: left; }
+.xm-hint[data-tone="redacted"] { border-left: 3px solid #4f46e5; } .xm-hint[data-tone="blocked"] { border-left: 3px solid #dc2626; } .xm-hint[data-tone="warned"] { border-left: 3px solid #d97706; }
+.xm-hint b { display: block; margin: 0 0 2px; font-weight: 600; }
+.xm-hint span { display: block; color: #4a5b73; }
+.xm-hint span + span { margin-top: 2px; }
+.xm .lively { --a0: #2e3238; --plate: #ffffff; --ink: #1d2330; --shine: #ffffff; --cheek: #ff8fa3; --zzz: #1d2330; }
+.xm .lv-a0 { --arrow: var(--a0); }
+.xm .lv-a1 { --arrow: var(--a1); }
+.xm .lv-a2 { --arrow: var(--a2); }
+.xm .lv-arrow-line { fill: none; stroke: var(--arrow); transition: stroke 300ms ease; }
+.xm .lv-arrow-head { fill: var(--arrow); transition: fill 300ms ease; }
+.xm[data-mood="masked"] .lively { --a0: #312e81; --a1: #4f46e5; --a2: #818cf8; }
+.xm[data-mood="problem"] .lively { --a0: #92400e; --a1: #d97706; --a2: #f59e0b; }
+.xm[data-mood="rest"] .lively { --a0: #7d8590; --a1: #9aa1ab; --a2: #b4bac3; }
+.xm .lv-plate { fill: var(--plate); stroke: var(--plate); stroke-width: 44; stroke-linejoin: round; }
+.xm .lv-patch { stroke-width: 30; }
+.xm .lv-foot { fill: var(--a0); }
+.xm .lv-line { fill: none; stroke: var(--ink); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.xm .lv-open ellipse { fill: var(--ink); }
+.xm .lv-shine { fill: var(--shine); }
+.xm .lv-cheek { fill: var(--cheek); opacity: 0.55; }
+.xm .lv-o { fill: var(--ink); }
+.xm .lv-tape rect { fill: var(--indigo); }
+.xm .lv-tape path { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; }
+.xm .lv-stop circle { fill: var(--red); stroke: #ffffff; stroke-width: 7; }
+.xm .lv-stop rect { fill: #ffffff; }
+.xm .lv-hand { fill: var(--a0); stroke: var(--plate); stroke-width: 4; }
+.xm .lv-tongue { fill: #ff7a93; stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
+.xm .lv-refresh path,
+.xm .dc-refresh path { fill: none; stroke: var(--a1); stroke-width: 8; stroke-linecap: round; }
+.xm .lv-refresh .rf-head,
+.xm .dc-refresh .rf-head { fill: var(--a1); stroke: var(--a1); stroke-width: 3; stroke-linejoin: round; }
+.xm .rf-turn { transform-box: fill-box; transform-origin: 50% 50%; }
+.xm .lv-blindfold rect { fill: var(--a0); }
+.xm .lv-blindfold path { fill: none; stroke: var(--a0); stroke-width: 7; stroke-linecap: round; }
+.xm .lv-redx { fill: none; stroke: var(--red); stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 2px #ffffff); }
+.xm .lv-question { fill: none; stroke: var(--zzz); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.xm .lv-zzz path { fill: none; stroke: var(--zzz); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
+.xm .lv-sparkle { fill: #818cf8; }
+.xm .lv-alert circle { fill: var(--amber); }
+.xm .lv-alert path { stroke: #ffffff; stroke-width: 6; stroke-linecap: round; }
+.xm .lv-happy,
+.xm .lv-sleep,
+.xm .lv-wink,
+.xm .lv-dead,
+.xm .lv-brows,
+.xm .lv-mouth > *,
+.xm .lv-tape,
+.xm .lv-blindfold,
+.xm .lv-stop,
+.xm .lv-refresh,
+.xm .lv-extras > * { display: none; }
+.xm .lv-smile { display: inline; }
+.xm .lv-open { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform 160ms ease-out; }
+.xm .lv-open ellipse { transform-box: fill-box; transform-origin: center; transition: transform 90ms ease; }
+.xm .lively.blink .lv-open ellipse { transform: scaleY(0.12); }
+.xm .lively.blink .lv-shine { opacity: 0; }
+.xm .lv-brow { transform-box: fill-box; transform-origin: center; transition: transform 200ms ease; }
+.xm .lv-eyes,
+.xm .lv-brows { transition: transform 200ms ease; }
+.xm[data-mood="masked"] .lv-eye-l .lv-open { display: none; }
+.xm[data-mood="masked"] .lv-eye-l .lv-wink { display: inline; }
+.xm[data-mood="masked"] .lv-smile,
+.xm[data-mood="masked"] .lv-cheek { display: none; }
+.xm[data-mood="masked"] .lv-tape,
+.xm[data-mood="masked"] .lv-sparkle { display: inline; }
+.xm[data-mood="attention"] .lv-brows { display: inline; }
+.xm[data-mood="attention"] .lv-brow-l { transform: rotate(-16deg); }
+.xm[data-mood="attention"] .lv-brow-r { transform: rotate(16deg); }
+.xm[data-mood="attention"] .lv-smile { display: none; }
+.xm[data-mood="attention"] .lv-wavy,
+.xm[data-mood="attention"] .lv-alert { display: inline; }
+.xm[data-mood="attention"] .lv-cheek { display: none; }
+.xm[data-mood="blocked"] .lv-mouth,
+.xm[data-mood="blocked"] .lv-cheek { display: none; }
+.xm[data-mood="blocked"] .lv-stop,
+.xm[data-mood="blocked"] .lv-brows { display: inline; }
+.xm[data-mood="blocked"] .lv-eyes { transform: translateY(-16px) scale(0.82); }
+.xm[data-mood="blocked"] .lv-brows { transform: translateY(-14px) scale(0.82); }
+.xm[data-mood="blocked"] .lv-brow-l { transform: translateY(4px) rotate(22deg); }
+.xm[data-mood="blocked"] .lv-brow-r { transform: translateY(4px) rotate(-22deg); }
+.xm[data-mood="problem"] .lv-open,
+.xm[data-mood="problem"] .lv-smile,
+.xm[data-mood="problem"] .lv-cheek { display: none; }
+.xm[data-mood="problem"] .lv-dead,
+.xm[data-mood="problem"] .lv-flat,
+.xm[data-mood="problem"] .lv-tongue,
+.xm[data-mood="problem"] .lv-redx { display: inline; }
+.xm[data-mood="unguarded"] .lv-smile,
+.xm[data-mood="unguarded"] .lv-cheek { display: none; }
+.xm[data-mood="unguarded"] .lv-flat { display: inline; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="a"] .lv-eyes { display: none; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="a"] .lv-blindfold { display: inline; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="b"] .lv-arrow-line { stroke-dasharray: 12 9; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="b"] .lv-arrow-head,
+.xm[data-mood="unguarded"] .lively[data-unguarded="b"] .lv-plate,
+.xm[data-mood="unguarded"] .lively[data-unguarded="b"] .lv-feet { opacity: 0.45; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="c"] .lv-eye-l .lv-open { display: none; }
+.xm[data-mood="unguarded"] .lively[data-unguarded="c"] .lv-eye-l .lv-wink,
+.xm[data-mood="unguarded"] .lively[data-unguarded="c"] .lv-question { display: inline; }
+.xm[data-mood="rest"] .lv-open,
+.xm[data-mood="rest"] .lv-smile,
+.xm[data-mood="rest"] .lv-cheek { display: none; }
+.xm[data-mood="rest"] .lv-sleep,
+.xm[data-mood="rest"] .lv-flat,
+.xm[data-mood="rest"] .lv-zzz { display: inline; }
+.xm[data-mood="rest"] .lv-body { opacity: 0.78; }
+.xm[data-mood="update"] .lv-face > :not(.lv-patch) { display: none; }
+.xm[data-mood="update"] .lv-refresh { display: inline; }
+.xm .lively.grabbed .lv-open { display: inline; }
+.xm .lively.grabbed .lv-open ellipse { transform: scale(1.18); }
+.xm .lively.grabbed .lv-happy,
+.xm .lively.grabbed .lv-sleep,
+.xm .lively.grabbed .lv-wink,
+.xm .lively.grabbed .lv-dead,
+.xm .lively.grabbed .lv-tape,
+.xm .lively.grabbed .lv-mouth > *,
+.xm .lively.grabbed .lv-extras > * { display: none; }
+.xm .lively.grabbed .lv-mouth > .lv-o { display: inline; }
+.xm .lively.joy .lv-open,
+.xm .lively.joy .lv-sleep,
+.xm .lively.joy .lv-wink,
+.xm .lively.joy .lv-dead,
+.xm .lively.joy .lv-mouth > *,
+.xm .lively.joy .lv-brows,
+.xm .lively.joy .lv-zzz { display: none; }
+.xm .lively.joy .lv-happy,
+.xm .lively.joy .lv-mouth > .lv-smile { display: inline; }
+.xm .lively.joy .lv-cheek { display: inline; opacity: 0.8; }
+.xm .lv-body { transform-box: fill-box; transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)) scale(var(--sx, 1), var(--sy, 1)); transition: transform 260ms ease-out, opacity 300ms ease; }
+.xm .lv-spin,
+.xm .lv-feet,
+.xm .lv-foot,
+.xm .lv-zzz,
+.xm .lv-sparkle,
+.xm .lv-alert { transform-box: fill-box; transform-origin: 50% 100%; }
+.xm .lv-foot { transform-origin: 50% 0%; }
+@media (prefers-reduced-motion: no-preference) {
+.xm .lv-spin { animation: lv-breathe 3.6s ease-in-out infinite; }
+.xm[data-mood="rest"] .lv-spin { animation-duration: 6s; }
+.xm[data-mood="attention"] .lv-spin { animation: lv-sway 2.4s ease-in-out infinite; }
+.xm[data-mood="problem"] .lv-spin { animation: none; }
+.xm[data-mood="update"] .rf-turn { animation: lv-spin 1.4s linear infinite; }
+.xm .lively.grabbed .lv-body { transform: rotate(var(--tilt, 0deg)) scale(calc(var(--sx, 1) * 1.1), calc(var(--sy, 1) * 0.88)); }
+.xm .lively.dragging .lv-foot-l { animation: lv-kick 280ms ease-in-out infinite alternate; }
+.xm .lively.dragging .lv-foot-r { animation: lv-kick 280ms ease-in-out infinite alternate-reverse; }
+.xm .lively.landing .lv-body { animation: lv-land 560ms cubic-bezier(0.3, 0.7, 0.4, 1); }
+.xm .lively.shake .lv-body { animation: lv-shake 520ms ease-in-out; }
+.xm .lively.hop .lv-body { animation: lv-hop 700ms cubic-bezier(0.3, 0.7, 0.4, 1); }
+.xm .lively.no .lv-body { animation: lv-no 900ms ease-in-out; }
+.xm .lively.startle .lv-body { animation: lv-startle 600ms ease-out; }
+.xm .lv-zzz { animation: lv-float 2.8s ease-in-out infinite; }
+.xm .lv-sparkle { animation: lv-twinkle 1.2s ease-in-out infinite; }
+.xm .lv-alert { animation: lv-pulse 1.6s ease-in-out infinite; }
+.xm .xm__b:hover .lv-spin { animation: lv-wiggle 600ms ease-in-out; }
+.xm[data-mood="problem"] .xm__b:hover .lv-spin { animation: none; }
+.xm[data-mood="problem"] .lv-redx { animation: lv-pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+}
+@keyframes lv-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.04); }
+}
+@keyframes lv-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); }
+}
+@keyframes lv-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
+@keyframes lv-kick { from { transform: rotate(-22deg); } to { transform: rotate(22deg); }
+}
+@keyframes lv-land { 0% { transform: scale(1.1, 0.9); } 28% { transform: scale(1.2, 0.8); } 52% { transform: scale(0.9, 1.12); } 74% { transform: scale(1.04, 0.96); } 100% { transform: scale(1); }
+}
+@keyframes lv-shake { 0%, 100% { transform: rotate(0deg); } 15% { transform: rotate(-9deg); } 35% { transform: rotate(8deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(4deg); }
+}
+@keyframes lv-hop { 0%, 100% { transform: translateY(0) scale(1); } 20% { transform: translateY(0) scale(1.08, 0.92); } 50% { transform: translateY(-14px) scale(0.95, 1.06); } 80% { transform: translateY(0) scale(1.06, 0.94); }
+}
+@keyframes lv-no { 0%, 100% { transform: rotate(0deg); } 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); }
+}
+@keyframes lv-startle { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-8px) scale(1.04); }
+}
+@keyframes lv-wiggle { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-4deg); } 70% { transform: rotate(4deg); }
+}
+@keyframes lv-float { 0% { transform: translateY(6px); opacity: 0.2; } 50% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0.2; }
+}
+@keyframes lv-twinkle { 0%, 100% { transform: scale(0.7) rotate(0deg); } 50% { transform: scale(1.15) rotate(20deg); }
+}
+@keyframes lv-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); }
+}
+.xm .discreet { filter: drop-shadow(0 0 1.5px var(--halo)); opacity: 0.85; transition: opacity 160ms ease; }
+.xm .xm__b:hover .discreet { opacity: 1; }
+.xm .dc-prompt { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: square; transform-box: fill-box; transform-origin: 50% 50%; transition: transform 300ms ease; }
+.xm .dc-band { fill: var(--band, var(--a1)); transition: fill 300ms ease; }
+.xm .dc-xxx { fill: none; stroke: #ffffff; stroke-width: 3.6; stroke-linecap: round; }
+.xm .dc-stop circle { fill: var(--red); stroke: #ffffff; stroke-width: 2.5; }
+.xm .dc-stop rect { fill: #ffffff; }
+.xm .dc-warn-sign { fill: var(--amber); stroke: var(--amber); stroke-width: 5; stroke-linejoin: round; }
+.xm .dc-warn-mark { fill: none; stroke: #ffffff; stroke-width: 5; stroke-linecap: round; }
+.xm .dc-redx { fill: none; stroke: var(--red); stroke-width: 8; stroke-linecap: round; }
+.xm .dc-xxx,
+.xm .dc-stop,
+.xm .dc-warn,
+.xm .dc-redx,
+.xm .dc-refresh { display: none; }
+.xm[data-mood="masked"] .discreet { --band: var(--indigo); }
+.xm[data-mood="masked"] .dc-xxx { display: inline; }
+.xm[data-mood="blocked"] .dc-band { display: none; }
+.xm[data-mood="blocked"] .dc-stop { display: inline; }
+.xm[data-mood="attention"] .dc-band { display: none; }
+.xm[data-mood="attention"] .dc-warn { display: inline; }
+.xm[data-mood="problem"] .dc-band { display: none; }
+.xm[data-mood="problem"] .dc-redx { display: inline; }
+.xm[data-mood="unguarded"] .dc-band { fill: none; stroke: var(--ink); stroke-width: 4; opacity: 0.6; }
+.xm[data-mood="rest"] .discreet { --band: #9aa1ab; opacity: 0.55; }
+.xm[data-mood="update"] .dc-band { display: none; }
+.xm[data-mood="update"] .dc-refresh { display: inline; }
+@media (prefers-reduced-motion: no-preference) {
+.xm[data-mood="update"] .dc-refresh .rf-turn { animation: lv-spin 1.4s linear infinite; }
+.xm[data-mood="masked"] .dc-xxx { animation: dc-sweep 700ms ease-out; }
+.xm[data-mood="blocked"] .dc-stop { animation: dc-no 500ms ease-in-out; }
+}
+@keyframes dc-sweep { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; }
+}
+@keyframes dc-no { 0%, 100% { transform: translateX(0); } 25%, 75% { transform: translateX(-4px); } 50% { transform: translateX(4px); }
+}

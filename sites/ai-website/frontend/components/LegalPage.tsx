@@ -46,9 +46,9 @@ const documents = {
   "conditions-utilisation": {
     title: "Conditions d’utilisation",
     sections: [
-      ["Objet des sites", "Ces sites présentent les prestations de conseil et les produits de la division IA de xSOM Consulting : xSOM Fleet et Secret Guard. Les contenus pédagogiques et les illustrations facilitent la compréhension ; ils ne constituent pas un audit de votre environnement ni une garantie de protection exhaustive."],
+      ["Objet des sites", "Ces sites présentent les prestations de conseil et les produits de la division IA de xSOM Consulting : xSOM Fleet et Aparté. Les contenus pédagogiques et les illustrations facilitent la compréhension ; ils ne constituent pas un audit de votre environnement ni une garantie de protection exhaustive."],
       ["Utilisation des sites", "Utilisez les sites dans le respect du droit applicable et des droits des tiers. Ne tentez pas d’accéder à des données ou systèmes sans autorisation. Vous êtes responsable des informations que vous nous transmettez."],
-      ["Produits et prestations", "Secret Guard est régi par sa licence open source. Les offres de xSOM Fleet et les missions de conseil font l’objet de documents contractuels précisant leur périmètre, prix, support et conditions applicables avant souscription. Ces conditions d’utilisation des sites ne remplacent pas ces contrats et ne constituent pas des conditions générales de vente."],
+      ["Produits et prestations", "Le moteur Secret Guard, qui équipe Aparté et xSOM Fleet, est régi par ses licences publiques. Les offres de xSOM Fleet et les missions de conseil font l’objet de documents contractuels précisant leur périmètre, prix, support et conditions applicables avant souscription. Ces conditions d’utilisation des sites ne remplacent pas ces contrats et ne constituent pas des conditions générales de vente."],
       ["Disponibilité et liens externes", `Les sites peuvent évoluer ou être interrompus pour maintenance. Les liens vers des sites tiers conduisent vers des services soumis à leurs propres conditions et politiques de confidentialité. Signalez toute erreur ou difficulté à ${CONTACT_EMAIL}.`],
     ],
   },

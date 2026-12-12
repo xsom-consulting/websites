@@ -1,7 +1,7 @@
 /**
  * La marque, la navigation et le pied de page de chacun des trois sites.
  *
- * Un site, une marque : « xSOM · IA », « xSOM Fleet », « Secret Guard ». Chaque site
+ * Un site, une marque : « xSOM · IA », « xSOM Fleet », « Aparté ». Chaque site
  * renvoie au site de conseil `www.xsom.fr`. Les liens d'un site à l'autre passent par
  * `crossSiteHref` : absolus sur les adresses de production, relatifs ailleurs.
  */
@@ -79,7 +79,7 @@ export const NAV: Record<Site, Record<Lang, readonly NavItem[]>> = {
   guard: {
     fr: [
       { label: "Essayer", to: { site: "guard", path: "/#essayer" } },
-      { label: "Expurgation", to: { site: "guard", path: "/#expurgation" } },
+      { label: "Expurgation", to: { site: "guard", path: "/#expurger" } },
       { label: "Ce qu’on protège", to: { site: "guard", path: "/#protege" } },
       { label: "Installer", to: { site: "guard", path: "/#installer" } },
       { label: "Docs", to: { href: SECRET_GUARD_REPOSITORY } },
@@ -88,7 +88,7 @@ export const NAV: Record<Site, Record<Lang, readonly NavItem[]>> = {
     ],
     en: [
       { label: "Try it", to: { site: "guard", path: "/#essayer" } },
-      { label: "Redaction", to: { site: "guard", path: "/#expurgation" } },
+      { label: "Redaction", to: { site: "guard", path: "/#expurger" } },
       { label: "What it protects", to: { site: "guard", path: "/#protege" } },
       { label: "Install", to: { site: "guard", path: "/#installer" } },
       { label: "Docs", to: { href: SECRET_GUARD_REPOSITORY } },
@@ -119,14 +119,14 @@ export const SITE_LINKS: Record<Lang, readonly NavItem[]> = {
   fr: [
     { label: "xSOM · IA", to: { site: "ai" } },
     { label: "xSOM Fleet", to: { site: "fleet" } },
-    { label: "Secret Guard", to: { site: "guard" } },
+    { label: "Aparté", to: { site: "guard" } },
     { label: "Code de Secret Guard", to: { href: SECRET_GUARD_REPOSITORY } },
     { label: "xSOM Consulting (www.xsom.fr)", to: { href: MAIN_SITE_ORIGIN } },
   ],
   en: [
     { label: "xSOM · AI", to: { site: "ai" } },
     { label: "xSOM Fleet", to: { site: "fleet" } },
-    { label: "Secret Guard", to: { site: "guard" } },
+    { label: "Aparté", to: { site: "guard" } },
     { label: "Secret Guard source code", to: { href: SECRET_GUARD_REPOSITORY } },
     { label: "xSOM Consulting (www.xsom.fr)", to: { href: MAIN_SITE_ORIGIN } },
   ],
@@ -202,7 +202,7 @@ export const SITE_DEFAULT_META: Record<Site, Record<Lang, { readonly title: stri
     en: { title: "xSOM Fleet", description: "xSOM Fleet: enterprise AI management. Security on every workstation, FinOps steering, AI strategy." },
   },
   guard: {
-    fr: { title: "Secret Guard", description: "Secret Guard bloque ou masque vos secrets avant qu’ils ne partent vers vos assistants d’IA. Analyse sur votre machine, sans réseau ni modèle de langage. Gratuit jusqu’à 3 Postes." },
-    en: { title: "Secret Guard", description: "Secret Guard blocks or masks your secrets before they leave for your AI assistants. Analysis on your machine, no network and no language model. Free for up to 3 workstations." },
+    fr: { title: "Aparté", description: "Aparté bloque ou masque vos secrets avant qu’ils ne partent vers vos assistants d’IA. Analyse sur votre machine, sans réseau ni modèle de langage. Gratuit jusqu’à 3 Postes." },
+    en: { title: "Aparté", description: "Aparté blocks or masks your secrets before they leave for your AI assistants. Analysis on your machine, no network and no language model. Free for up to 3 workstations." },
   },
 };

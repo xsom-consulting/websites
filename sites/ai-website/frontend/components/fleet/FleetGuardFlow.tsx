@@ -13,7 +13,7 @@ type Labels = {
  * Le schéma de Fleet Guard : la zone « Poste » contient les trois étapes (entrée,
  * analyse locale, blocage), deux sorties en partent (l'assistant ne reçoit rien ; un
  * Événement sans contenu). La clé est masquée ; le message est celui du catalogue
- * `hook.*` de l'Agent xSOM, mot pour mot.
+ * `hook.*` du Client Fleet, mot pour mot.
  */
 export function FleetGuardFlow({ labels }: { labels: Labels }) {
   const [plain, key] = labels.input.code;

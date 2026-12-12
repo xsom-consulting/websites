@@ -34,6 +34,20 @@ test("redaction, measured figures, what it protects, and how to install it", asy
   await expect(exp.locator(".ap-x__end li").nth(1)).toHaveText("Le contexte aussi est vérifié");
   await expect(page.locator(".ap-top").getByRole("link", { name: "Expurgation" })).toHaveAttribute("href", "#expurger");
 
+  // Une image et un PDF passés dans le vrai Client Fleet : la copie masquée et la version texte, telles quelles.
+  const files = page.locator("#fichiers");
+  await expect(files).toContainText("facture.xsom-masque.png");
+  await expect(files.locator(".ap-doc__md mark")).toHaveText([/^\[secret masqué par xSOM n°1 : mot de passe, pas la vraie valeur\]$/, /^sk_live_\[secret masqué par xSOM n°2 : clé secrète Stripe, pas la vraie valeur\]$/]);
+
+  // La mascotte : chaque état montre la bulle de l'application ; quatre apparences.
+  const mascot = page.locator("#mascotte");
+  await mascot.getByRole("button", { name: /Envoi bloqué/ }).click();
+  await expect(mascot.locator(".xm-hint")).toContainText("Votre message n’est pas parti");
+  await expect(mascot.locator(".ap-mas__spot .xm")).toHaveAttribute("data-mood", "blocked");
+  await mascot.getByRole("button", { name: /Non contrôlé ici/ }).click();
+  await expect(mascot.locator(".xm-hint")).toContainText("Fleet Guard ne contrôle pas ce que vous envoyez depuis cette application.");
+  await expect(mascot.locator(".ap-looks li b")).toHaveText(["Vivante", "Discrète", "Minimale", "Aucune"]);
+
   // Les chiffres sont datés et sourcés.
   const proof = page.locator("#mesures");
   await expect(proof.locator(".ap-stats li")).toHaveCount(4);

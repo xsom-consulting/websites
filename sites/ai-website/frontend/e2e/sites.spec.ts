@@ -112,7 +112,7 @@ test("robots.txt, sitemap.xml and llms.txt follow the host", async ({ request })
   expect(await get("/llms.txt", "ai.xsom.fr")).toMatch(/^# xSOM · IA/);
   expect(await get("/llms.txt", "ai.xsom.fr")).toContain("(https://ai.xsom.fr/fleet/details)");
   const guard = await get("/llms.txt", "aparte.xsom.fr");
-  expect(guard).toMatch(/^# Secret Guard/);
+  expect(guard).toMatch(/^# xSOM Aparté/);
   expect(guard).toContain("https://github.com/xsom-consulting/secret-guard");
 
   // Hors des deux adresses, rien n'est à indexer.

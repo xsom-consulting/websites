@@ -185,5 +185,5 @@ test("les pages légales décrivent le site tel qu'il est, sans compte ni consol
   await expect(page.locator("article")).toContainText("XSOM CONSULTING");
   await expect(page.locator("article")).toContainText("Apache-2.0");
   await page.goto("/conditions-utilisation");
-  await expect(page.locator("article")).toContainText("xSOM Fleet et Secret Guard");
+  await expect(page.locator("article")).toContainText("xSOM Fleet et Aparté");
 });
