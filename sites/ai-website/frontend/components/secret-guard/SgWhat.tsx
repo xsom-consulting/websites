@@ -8,7 +8,7 @@ const CONTACT = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("xSOM Apar
 
 /**
  * Les valeurs de la démonstration, inventées à partir d'une graine fixe : elles ont la forme
- * d'une clé et d'un IBAN, n'existent nulle part, et sont identiques côté serveur et navigateur.
+ * d'une clé, d'un mot de passe et d'un IBAN, n'existent nulle part, et sont identiques côté serveur et navigateur.
  */
 function invented(seed: number) {
   let x = seed;
@@ -18,74 +18,85 @@ function invented(seed: number) {
   const digits = "0123456789";
   const key = ["sk", "live", pick(base62, 20)].join("_");
   const iban = ["FR76", pick(digits, 4), pick(digits, 4), pick(digits, 4), pick(digits, 4), pick(digits, 3)].join(" ");
-  return { key, iban };
+  const password = pick(base62, 12);
+  return { key, iban, password };
 }
 const VALUES = invented(20261204);
 
-type Part = string | { real: string; sub: string };
+type Part = string | { path: string } | { real: string; sub: string };
 
 const COPY = {
   fr: {
     title: ["Expurger, ", "c’est quoi ?"],
-    lead: "Retirer d’un message ce qui ne doit pas sortir, juste avant qu’il parte. Faites défiler : voici ce qui se passe à chaque envoi.",
+    lead: "Retirer ce qui ne doit pas sortir, juste avant l’envoi. Dans votre message, mais aussi dans la pièce jointe et dans le fichier dont vous ne donnez que le chemin.",
     poste: "Votre poste",
     filter: "Aparté",
     ia: "Assistant d’IA",
     seen: "Ce que voit l’IA",
     out: [
-      "Déploie en production avec ",
+      "Déploie avec ",
       { real: VALUES.key, sub: "[clé n°1]" },
-      " et prépare le virement vers ",
-      { real: VALUES.iban, sub: "[IBAN n°1]" },
+      " et les accès de ",
+      { path: "config/prod.env" },
+      ", puis vérifie la facture jointe.",
     ] as Part[],
+    file: { name: "config/prod.env", how: "Chemin cité : fichier ouvert", line: ["DB_PASS=", { real: VALUES.password, sub: "[mot de passe n°2]" }] as Part[] },
+    image: { name: "facture.png", how: "Pièce jointe : image lue", masked: "IBAN masqué" },
     reply: [
       "C’est fait : déployé avec ",
       { real: VALUES.key, sub: "[clé n°1]" },
-      ", virement prêt vers ",
-      { real: VALUES.iban, sub: "[IBAN n°1]" },
-      ".",
+      ", base connectée avec ",
+      { real: VALUES.password, sub: "[mot de passe n°2]" },
+      ". Facture vérifiée.",
     ] as Part[],
     counter: (n: number) => `${n} valeur${n > 1 ? "s" : ""} expurgée${n > 1 ? "s" : ""}`,
     leaked: "Vraies valeurs sorties : 0",
+    checks: ["Message", "Fichier", "Image"],
     steps: [
-      "Vous écrivez, comme d’habitude.",
-      "Aparté expurge, sur votre machine.",
+      "Vous écrivez, vous joignez, vous citez un chemin.",
+      "Aparté ouvre, vérifie et expurge tout, sur votre machine.",
       "L’IA travaille avec des Substituts.",
       "La vraie valeur revient, chez vous seulement.",
     ],
-    points: ["Transparent à l’utilisation", "Rien ne passe", "Vos secrets, et les données de vos clients"],
+    points: ["Transparent à l’utilisation", "Le contexte aussi est vérifié", "Vos secrets, et les données de vos clients"],
+    note: "Exemple avec Claude Code, valeurs inventées.",
     contact: "Une question, un usage particulier ?",
     action: "Nous contacter",
   },
   en: {
     title: ["Redacting, ", "what is it?"],
-    lead: "Removing from a message what must not leave, just before it is sent. Scroll: this is what happens on every send.",
+    lead: "Removing what must not leave, just before sending. In your message, but also in the attachment and in the file you only gave the path of.",
     poste: "Your workstation",
     filter: "Aparté",
     ia: "AI assistant",
     seen: "What the AI sees",
     out: [
-      "Deploy to production with ",
+      "Deploy with ",
       { real: VALUES.key, sub: "[key #1]" },
-      " and prepare the transfer to ",
-      { real: VALUES.iban, sub: "[IBAN #1]" },
+      " and the credentials in ",
+      { path: "config/prod.env" },
+      ", then check the attached invoice.",
     ] as Part[],
+    file: { name: "config/prod.env", how: "Path cited: file opened", line: ["DB_PASS=", { real: VALUES.password, sub: "[password #2]" }] as Part[] },
+    image: { name: "invoice.png", how: "Attachment: image read", masked: "IBAN masked" },
     reply: [
       "Done: deployed with ",
       { real: VALUES.key, sub: "[key #1]" },
-      ", transfer ready to ",
-      { real: VALUES.iban, sub: "[IBAN #1]" },
-      ".",
+      ", database connected with ",
+      { real: VALUES.password, sub: "[password #2]" },
+      ". Invoice checked.",
     ] as Part[],
     counter: (n: number) => `${n} value${n > 1 ? "s" : ""} redacted`,
     leaked: "Real values sent: 0",
+    checks: ["Message", "File", "Image"],
     steps: [
-      "You write, as usual.",
-      "Aparté redacts, on your machine.",
+      "You write, attach a file, give a path.",
+      "Aparté opens, checks and redacts it all, on your machine.",
       "The AI works with Substitutes.",
       "The real value comes back, only on your side.",
     ],
-    points: ["Transparent in use", "Nothing gets through", "Your secrets, and your clients’ data"],
+    points: ["Transparent in use", "The context is checked too", "Your secrets, and your clients’ data"],
+    note: "Example with Claude Code, made-up values.",
     contact: "A question, a specific use?",
     action: "Contact us",
   },
@@ -103,27 +114,40 @@ const T = { outFrom: 0.08, outTo: 0.42, replyFrom: 0.54, replyTo: 0.86, swap: 0.
 type Point = { x: number; y: number };
 type Geometry = { poste: Point; ia: Point; filter: Point };
 
-/** Une phrase dont les valeurs sensibles se brouillent quand elle traverse le filtre. */
-function Message({ parts, crossing, restore }: { parts: Part[]; crossing: number; restore: boolean }) {
-  let n = 0;
+/** Le passage d'une pièce dans le filtre : le message d'abord, puis le fichier, puis l'image. */
+const STAGGER = 0.24;
+const pieceAt = (crossing: number, i: number) => clamp((crossing - i * STAGGER) / 0.5);
+
+/** Une valeur qui se brouille en traversant le filtre, de la vraie au Substitut ou l'inverse. */
+function Value({ part, q, restore }: { part: { real: string; sub: string }; q: number; restore: boolean }) {
+  const from = restore ? part.sub : part.real;
+  const to = restore ? part.real : part.sub;
+  if (q <= 0) return <mark data-v={restore ? "sub" : "real"}>{from}</mark>;
+  if (q >= 1) return <mark data-v={restore ? "back" : "sub"}>{to}</mark>;
+  const len = Math.round(from.length + (to.length - from.length) * q);
+  const kept = Math.floor((1 - q) * len * 0.6);
+  return <mark data-v="noise">{from.slice(0, kept) + noise(len - kept)}</mark>;
+}
+
+/** Une phrase : ses valeurs passent l'une après l'autre, à partir du rang `first`. */
+function Message({ parts, crossing, restore, first = 0 }: { parts: Part[]; crossing: number; restore: boolean; first?: number }) {
+  let n = first;
   return (
     <p className="ap-x__text">
       {parts.map((part, i) => {
         if (typeof part === "string") return <span key={i}>{part}</span>;
-        const q = clamp((crossing - n++ * 0.18) / 0.55);
-        const from = restore ? part.sub : part.real;
-        const to = restore ? part.real : part.sub;
-        if (q <= 0) return <mark key={i} data-v={restore ? "sub" : "real"}>{from}</mark>;
-        if (q >= 1) return <mark key={i} data-v={restore ? "back" : "sub"}>{to}</mark>;
-        const len = Math.round(from.length + (to.length - from.length) * q);
-        const kept = Math.floor((1 - q) * len * 0.6);
-        return <mark key={i} data-v="noise">{from.slice(0, kept) + noise(len - kept)}</mark>;
+        if ("path" in part) return <code key={i}>{part.path}</code>;
+        return <Value key={i} part={part} q={pieceAt(crossing, n++)} restore={restore} />;
       })}
     </p>
   );
 }
 
-/** Ce qu'est l'expurgation, montré en faisant défiler : le message, le filtre, l'IA, le retour. */
+/**
+ * Ce qu'est l'expurgation, montré en faisant défiler : le message et son contexte (un fichier
+ * cité par son chemin, une image jointe), le filtre, l'IA, le retour. La valeur masquée dans
+ * une image ne revient pas : le produit ne réinjecte que les Substituts de texte.
+ */
 export function SgWhat() {
   const { lang } = useT();
   const copy = COPY[lang];
@@ -184,7 +208,9 @@ export function SgWhat() {
   const back = ease(seg(p, T.replyFrom, T.replyTo));
   const outCross = (out - cross + 0.1) / 0.3;
   const backCross = (back - (1 - cross) + 0.1) / 0.3;
-  const redacted = outCross >= 1 ? 2 : outCross > 0.55 ? 1 : 0;
+  const done = [0, 1, 2].map((i) => pieceAt(outCross, i) >= 1);
+  const redacted = done.filter(Boolean).length;
+  const image = pieceAt(outCross, 2);
   const scanning = (out > 0 && out < 1 && Math.abs(out - cross) < 0.16) || (back > 0 && back < 1 && Math.abs(back - (1 - cross)) < 0.16);
   const step = p < T.outFrom ? 0 : p < T.outTo ? 1 : p < T.replyFrom ? 2 : 3;
   const outPos = geo ? at(out, geo.poste, geo.ia) : null;
@@ -211,9 +237,12 @@ export function SgWhat() {
               <i className="ap-x__beam" />
               <b><span className="ap-x__logo">&gt;–</span>{copy.filter}</b>
               <span>
-                <small data-on={redacted > 0 || undefined}>{redacted > 0 ? copy.counter(redacted) : " "}</small>
+                <small data-on={out >= 1 || undefined}>{redacted > 0 ? copy.counter(redacted) : " "}</small>
                 <small data-on={p >= T.end || undefined}>{copy.leaked}</small>
               </span>
+              <ul className="ap-x__checks" data-on={out > 0.02 || undefined}>
+                {copy.checks.map((label, i) => <li key={label} data-ok={done[i] || undefined}><i />{label}</li>)}
+              </ul>
             </div>
 
             <div className="ap-x__node" data-node="ia" data-lit={step === 2 || undefined}>
@@ -222,10 +251,26 @@ export function SgWhat() {
               <em data-on={step === 2 || undefined}><i /><i /><i /></em>
             </div>
             <div className="ap-x__dock" data-at="ia" />
+            <p className="ap-x__note">{copy.note}</p>
 
             <div className="ap-x__packet" data-dir="out" style={{ ...place(outPos), opacity: geo ? 1 - seg(p, T.swap - 0.04, T.replyFrom) : 0 }}>
               {out >= 1 && <span className="ap-x__tag">{copy.seen}</span>}
               <Message parts={copy.out} crossing={outCross} restore={false} />
+              <div className="ap-x__context">
+                <div className="ap-x__piece" data-state={pieceAt(outCross, 1) <= 0 ? "raw" : done[1] ? "ok" : "scan"}>
+                  <b>{copy.file.name}</b>
+                  <em>{copy.file.how}</em>
+                  <Message parts={copy.file.line} crossing={outCross} restore={false} first={1} />
+                </div>
+                <div className="ap-x__piece" data-state={image <= 0 ? "raw" : done[2] ? "ok" : "scan"}>
+                  <b>{copy.image.name}</b>
+                  <em>{copy.image.how}</em>
+                  <div className="ap-x__shot">
+                    <i /><i />
+                    <span>{VALUES.iban}<u style={{ transform: `scaleX(${image})` }}>{done[2] ? copy.image.masked : ""}</u></span>
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="ap-x__packet" data-dir="back" style={{ ...place(backPos), opacity: geo ? seg(p, T.swap - 0.02, T.replyFrom) : 0 }}>
               <Message parts={copy.reply} crossing={backCross} restore />
