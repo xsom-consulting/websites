@@ -13,7 +13,7 @@ import { SgCatalog, SgClients, SgFaq, SgProof } from "./SgAparte";
 import { SgTry } from "./demo/SgTry";
 import { SgWhat } from "./SgWhat";
 
-const LICENCE_URL = { detection: SECRET_GUARD_LICENCES.apache, expurgation: SECRET_GUARD_LICENCES.polyform } as const;
+const LICENCE_URL = { detection: SECRET_GUARD_LICENCES.apache, expurgation: SECRET_GUARD_LICENCES.busl } as const;
 
 /**
  * La page d'Aparté (`aparte.xsom.fr`), dans l'identité de la maquette du 23/11 : la promesse et

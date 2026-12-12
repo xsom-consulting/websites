@@ -93,7 +93,7 @@ export const FLEET_PRODUCT_COPY = {
       ],
       event: "Voir l’Événement envoyé à la console",
       eventNote: "Forme du contrat, valeurs d’exemple : aucune valeur ni aucun extrait du secret.",
-      licences: "Détection : Secret Guard, Apache-2.0. Expurgation : PolyForm Small Business 1.0.0.",
+      licences: "Détection : Secret Guard, Apache-2.0. Expurgation : Business Source License 1.1.",
       source: "Lire le code de Secret Guard",
     },
     deploy: {
@@ -207,7 +207,7 @@ export const FLEET_PRODUCT_COPY = {
       ],
       event: "See the event sent to the console",
       eventNote: "Shape of the contract, example values: no value and no excerpt of the secret.",
-      licences: "Detection: Secret Guard, Apache-2.0. Redaction: PolyForm Small Business 1.0.0.",
+      licences: "Detection: Secret Guard, Apache-2.0. Redaction: Business Source License 1.1.",
       source: "Read the Secret Guard code",
     },
     deploy: {

@@ -13,7 +13,7 @@ export const APARTE_COPY = {
   fr: {
     hero: {
       title: ["Ne bloquez plus l’IA.", "Expurgez vos secrets."],
-      lead: "Aparté remplace vos clés, jetons et mots de passe par des Substituts avant qu’ils partent vers l’IA. L’IA fait son travail, puis la vraie valeur est remise sur votre poste. Rien ne sort.",
+      lead: "Aparté remplace vos clés, jetons et mots de passe par des Substituts avant qu’ils partent vers l’IA. L’IA fait son travail, puis la vraie valeur est remise sur votre poste. Pièces jointes et fichiers lus compris.",
       download: "Télécharger",
       try: "Tester en ligne",
       sub: "macOS · Linux · Windows (version d’essai) · sans carte bancaire",
@@ -76,7 +76,7 @@ export const APARTE_COPY = {
           { name: "Adresse e-mail", hint: "à activer dans vos réglages" }, { name: "Adresse postale", hint: "à activer dans vos réglages" }, { name: "Adresse IP interne", hint: "10.…, 192.168.…" },
         ],
         ent: [
-          { name: "Prompt", hint: "ce que vous tapez ou collez" }, { name: "Fichier lu par l’agent", hint: ".env, configuration, clés" }, { name: "Fichier cité par @", hint: "dans le prompt de Claude Code" },
+          { name: "Prompt", hint: "ce que vous tapez ou collez" }, { name: "Fichier lu par l’agent", hint: ".env, configuration, clés" }, { name: "Fichier cité par son chemin ou par @", hint: "ouvert et vérifié, avec Claude Code" }, { name: "Image ou PDF joint", hint: "texte reconnu, sur votre machine" },
           { name: "Commande shell", hint: "arguments de Bash" }, { name: "Appel d’outil MCP", hint: "arguments envoyés à l’outil" }, { name: "Instructions cachées", hint: "texte invisible dans un fichier lu" },
           { name: "Capture d’écran", hint: "zone masquée sur une copie" }, { name: "Message dans un chat web", hint: "ChatGPT, Claude, par l’extension" },
         ],
@@ -126,7 +126,7 @@ export const APARTE_COPY = {
   en: {
     hero: {
       title: ["Stop blocking AI.", "Redact your secrets."],
-      lead: "Aparté replaces your keys, tokens and passwords with Substitutes before they reach the AI. The AI does its work, then the real value is put back on your machine. Nothing leaves.",
+      lead: "Aparté replaces your keys, tokens and passwords with Substitutes before they reach the AI. The AI does its work, then the real value is put back on your machine. Attachments and files it reads included.",
       download: "Download",
       try: "Try it online",
       sub: "macOS · Linux · Windows (trial version) · no credit card",
@@ -189,7 +189,7 @@ export const APARTE_COPY = {
           { name: "Email address", hint: "to turn on in your settings" }, { name: "Postal address", hint: "to turn on in your settings" }, { name: "Internal IP address", hint: "10.…, 192.168.…" },
         ],
         ent: [
-          { name: "Prompt", hint: "what you type or paste" }, { name: "File read by the agent", hint: ".env, config, keys" }, { name: "File cited with @", hint: "in a Claude Code prompt" },
+          { name: "Prompt", hint: "what you type or paste" }, { name: "File read by the agent", hint: ".env, config, keys" }, { name: "File cited by path or with @", hint: "opened and checked, with Claude Code" }, { name: "Attached image or PDF", hint: "text recognised on your machine" },
           { name: "Shell command", hint: "Bash arguments" }, { name: "MCP tool call", hint: "arguments sent to the tool" }, { name: "Hidden instructions", hint: "invisible text in a file read" },
           { name: "Screenshot", hint: "area masked on a copy" }, { name: "Web chat message", hint: "ChatGPT, Claude, with the extension" },
         ],
