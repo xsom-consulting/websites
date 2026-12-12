@@ -18,7 +18,7 @@ type FeatureKey = Products["fleet"]["features"][number]["key"];
  * xSOM Fleet, en développement, est présenté par son architecture cible. Le mouvement
  * joue une fois, à l'apparition, puis se pose ; sans animation, tout est dans son état final.
  */
-const GUARD_PANEL = { src: "/signal-media/secret-guard-vscode-panel.webp", width: 856, height: 814 } as const;
+const GUARD_PANEL = { src: "/signal-media/aparte-mascotte-bulle.webp", width: 1140, height: 480 } as const;
 export function AiProducts({ copy }: { copy: Products }) {
   const { fleet, guard } = copy;
   return (
@@ -221,7 +221,7 @@ const WIRES = [
 ];
 
 /**
- * L'architecture cible de xSOM Fleet : les envois passent par l'Agent xSOM du poste
+ * L'architecture cible de xSOM Fleet : les envois passent par le Client Fleet du poste
  * (Secret Guard en local) avant les fournisseurs ; la console signe la Politique, reçoit
  * des Événements sans contenu et en tire la facture et le dossier de preuves.
  */
@@ -284,10 +284,10 @@ const GUARD_STEPS = [0, 400, 2500, 3000, 3700, 4300, 4900, 6000, 7000, 7800];
 const GUARD_FINAL = GUARD_STEPS.length - 1;
 
 /**
- * Secret Guard en action, joué dans une fenêtre VS Code : la caméra cadre le champ du
- * chat, le développeur envoie à @secretguard un prompt avec une clé, la clé est
- * remplacée par le Substitut réel du Client Fleet, la caméra recule, le modèle répond et le
- * vrai panneau de l'extension s'ouvre depuis la barre d'état. Joué une fois à
+ * Aparté en action, joué dans une fenêtre VS Code : la caméra cadre le champ du
+ * chat, le développeur envoie à Claude Code un prompt avec une clé, la clé est
+ * remplacée par le Substitut réel du Client Fleet, la caméra recule, le modèle répond et la
+ * mascotte dit ce qu'elle a fait (capture de l'application). Joué une fois à
  * l'apparition, rejouable ; sans animation (ou sans JavaScript), l'état final s'affiche.
  */
 function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
@@ -323,7 +323,7 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
   }, [play]);
 
   // Le prompt se tape caractère par caractère pendant l'étape 1.
-  const typing = `${demo.participant} ${demo.prompt}${demo.secret}`;
+  const typing = `${demo.prompt}${demo.secret}`;
   const [typed, setTyped] = useState(0);
   useEffect(() => {
     if (step !== 1) return;
@@ -337,7 +337,6 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
     return () => window.clearInterval(tick);
   }, [step, typing.length]);
   const shown = step === 1 ? typing.slice(0, typed) : "";
-  const tag = demo.participant.length;
 
   const steps = Array.from({ length: step + 1 }, (_, index) => `s${index}`).join(" ");
   const secret = <mark className="ai-vsc__secret">{demo.secret}</mark>;
@@ -352,7 +351,7 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
             <div className="ai-vsc__chat">
               <p className="ai-vsc__chat-title">{demo.chat}</p>
               <div className="ai-vsc__messages">
-                <div className="ai-vsc__bubble"><b>{demo.participant}</b> {demo.prompt}{secret}</div>
+                <div className="ai-vsc__bubble">{demo.prompt}{secret}</div>
                 <div className="ai-vsc__reply">
                   <p className="ai-vsc__who"><Shield />{demo.participant}</p>
                   <p className="ai-vsc__notice">{demo.notice}</p>
@@ -362,7 +361,7 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
                 </div>
               </div>
               <div className="ai-vsc__input">
-                <span className="ai-vsc__typed"><b>{shown.slice(0, tag)}</b>{shown.slice(tag)}<span className="ai-vsc__caret" /></span>
+                <span className="ai-vsc__typed">{shown}<span className="ai-vsc__caret" /></span>
                 <span className="ai-vsc__send"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 5.5 12z" /></svg></span>
               </div>
             </div>
@@ -373,7 +372,6 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
           </div>
           <div className="ai-vsc__status">
             <span>main</span>
-            <span className="ai-vsc__status-guard"><Shield />{demo.status}</span>
           </div>
           <div className="ai-vsc__panel">
             <Image src={GUARD_PANEL.src} alt="" width={GUARD_PANEL.width} height={GUARD_PANEL.height} unoptimized sizes="12rem" />
@@ -385,7 +383,7 @@ function GuardInAction({ demo }: { demo: Products["guard"]["demo"] }) {
         <p className="ai-vsc__received">
           <span>{demo.received}</span>
           <code>
-            {demo.participant} {demo.prompt}
+            {demo.prompt}
             <span className="ai-vsc__swap"><span className="ai-vsc__raw">{demo.secret}</span><span className="ai-vsc__marker">{demo.marker}</span></span>
           </code>
         </p>

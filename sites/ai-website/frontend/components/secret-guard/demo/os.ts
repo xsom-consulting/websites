@@ -2,6 +2,7 @@
 // Chaque envoi vers une IA passe par le vrai moteur Aparté (engine.ts), dans le navigateur.
 // Les réponses des IA sont simulées ; aucune marque graphique de tiers n'est reprise (icônes génériques).
 import { analyse, onEngineState, type Analysis } from './engine';
+import { livenMascot, mascotHtml, type Mood } from '../mascot';
 
 type AppId = 'notes' | 'vscode' | 'terminal' | 'claude' | 'chatgpt';
 type Kind = 'ok' | 'ko' | 'wait' | 'pass';
@@ -113,7 +114,11 @@ export class Desktop {
   private wins = new Map<AppId, HTMLElement>();
   private front: AppId | null = null;
   private journal: { kind: Kind; label: string; text: string; at: string }[] = [];
-  private toasts: HTMLElement;
+  private buddy: HTMLElement;
+  private hint: HTMLElement;
+  private alive: ReturnType<typeof livenMascot>;
+  private mood: Mood = 'rest';
+  private calmAt = 0;
   private menu: HTMLElement;
   private drop: HTMLElement;
   private dropFor: HTMLElement | null = null;
@@ -123,6 +128,7 @@ export class Desktop {
   private pending: null | (() => void) = null;
   private readonly off = new AbortController();
   private timer = 0;
+  private follow = 0;
   private ro: ResizeObserver;
   readonly api: Record<string, () => void> = {};
 
@@ -131,9 +137,13 @@ export class Desktop {
     desk.append(this.menubar());
     this.menu = h('div', 'apmenu'); this.menu.setAttribute('role', 'dialog'); this.menu.setAttribute('aria-label', 'Aparté');
     this.drop = h('div', 'mdrop'); this.drop.setAttribute('role', 'menu');
-    this.toasts = h('div', 'toasts'); this.toasts.setAttribute('aria-live', 'polite');
+    this.buddy = h('span', 'xm buddy', mascotHtml('xmdesk')); this.buddy.dataset.mood = 'rest'; this.buddy.dataset.mini = ''; this.buddy.setAttribute('aria-hidden', 'true');
+    this.hint = h('div', 'xm-hint buddy-hint'); this.hint.setAttribute('role', 'status'); this.hint.hidden = true;
+    this.buddy.addEventListener('pointerenter', () => this.hover(true));
+    this.buddy.addEventListener('pointerleave', () => this.hover(false));
+    this.alive = livenMascot(this.buddy);
     this.dockEl = this.dock();
-    desk.append(this.menu, this.drop, this.toasts, this.dockEl);
+    desk.append(this.menu, this.drop, this.buddy, this.hint, this.dockEl);
     this.ro = new ResizeObserver(() => { const w = desk.clientWidth; desk.classList.toggle('small', w < 700); desk.classList.toggle('mid', w >= 700 && w < 920); });
     this.ro.observe(desk);
     const signal = this.off.signal;
@@ -144,10 +154,13 @@ export class Desktop {
     }, { signal });
     desk.addEventListener('keydown', (e) => { if (e.key === 'Escape') { this.closeApMenu(); this.closeDrop(); } }, { signal });
     this.renderBar();
+    onEngineState((s) => this.setMood(s === 'ready' ? 'active' : s === 'failed' ? 'problem' : 'rest'));
+    this.follow = window.setInterval(() => this.place(), 120);
+    this.place();
   }
 
   /** À appeler quand la section est démontée. */
-  destroy() { this.off.abort(); clearInterval(this.timer); this.ro.disconnect(); }
+  destroy() { this.off.abort(); clearInterval(this.timer); clearInterval(this.follow); this.alive.destroy(); this.ro.disconnect(); }
 
   /* ---------- barre de menus ---------- */
   private menubar() {
@@ -228,12 +241,59 @@ export class Desktop {
     this.apBtn.classList.remove('ping'); void this.apBtn.offsetWidth; this.apBtn.classList.add('ping');
   }
 
-  /** Notification macOS, en haut à droite. */
-  notify(kind: Kind, title: string, body: string) {
-    const t = h('div', `toast ${kind}`, `<span class="ti">${LOGO}</span><div><div class="th"><span>Aparté</span><time>maintenant</time></div><b>${esc(title)}</b><p>${esc(body)}</p></div>`);
-    this.toasts.prepend(t);
-    while (this.toasts.children.length > 3) this.toasts.lastElementChild!.remove();
-    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, this.desk.classList.contains('small') ? 3600 : 5200);
+  /* ---------- la mascotte : à côté de la zone de saisie, comme dans l'application ---------- */
+  private setMood(mood: Mood) { this.mood = mood; this.alive?.mood(mood); }
+
+  /** Zone suivie : la zone de saisie de la fenêtre au premier plan, la fenêtre entière pour un terminal, sinon le bureau. */
+  private place() {
+    const w = this.front ? this.wins.get(this.front) : undefined;
+    const field = w && this.front !== 'terminal' ? [...w.querySelectorAll<HTMLElement>('.composer')].find((c) => c.offsetParent !== null) : undefined;
+    const card = field ?? (this.front === 'terminal' ? w : undefined);
+    const D = this.desk.clientWidth, H = this.desk.clientHeight, mini = 26, gap = 6;
+    const size = this.buddy.dataset.mini === undefined ? 68 : mini;
+    let right = D - 16, top = H - 16 - size, corner = 'bottom-right';
+    if (card) {
+      // Place dans la mise en page, jamais à l'écran : le Mac est dessiné en perspective.
+      let x = 0, y = 0;
+      for (let el: HTMLElement | null = card; el && el !== this.desk; el = el.offsetParent as HTMLElement | null) { x += el.offsetLeft - (el === card ? 0 : el.scrollLeft); y += el.offsetTop - (el === card ? 0 : el.scrollTop); }
+      const edge = x + card.offsetWidth;
+      right = field ? Math.min(edge + gap + mini, D - 2) : edge - gap;
+      // Pas la place à côté du champ : le pictogramme se pose juste au-dessus de son coin.
+      top = field && edge + mini / 2 > D ? y - mini - 4 : y + (field ? gap : 34);
+      corner = 'top-right';
+    }
+    this.buddy.dataset.corner = corner;
+    this.buddy.style.right = `${D - right}px`; this.buddy.style.top = `${top}px`;
+    if (!this.hint.hidden) {
+      const above = corner === 'bottom-right' ? H - 16 - mini : top;
+      this.hint.style.left = `${Math.max(6, right - this.hint.offsetWidth)}px`;
+      this.hint.style.top = `${this.front === 'terminal' ? top + size + 8 : Math.max(32, above - this.hint.offsetHeight - 8)}px`;
+    }
+    if (!this.calmAt && !this.pending && this.mood === 'attention') this.setMood('active');
+    if (this.calmAt && Date.now() > this.calmAt) { this.calmAt = 0; delete this.buddy.dataset.signal; this.setMood(this.pending ? 'attention' : 'active'); this.hint.hidden = true; }
+  }
+
+  private bubble(tone: string, title: string, lines: string[]) {
+    this.hint.dataset.tone = tone;
+    this.hint.innerHTML = `<b>${esc(title)}</b>${lines.map((l) => `<span>${esc(l)}</span>`).join('')}`;
+    this.hint.hidden = false;
+    this.place();
+  }
+
+  private hover(on: boolean) {
+    if (on) delete this.buddy.dataset.mini; else this.buddy.dataset.mini = '';
+    this.place();
+    if (this.calmAt) return;
+    if (on) this.bubble('info', 'Besoin de quelque chose ?', [this.journal.length ? `Dernier constat : ${this.journal[this.journal.length - 1].text}` : 'Rien à signaler pour l’instant.', 'Le détail est dans la barre des menus.']);
+    else this.hint.hidden = true;
+  }
+
+  /** Réaction de la mascotte à un contrôle : humeur, pastille et bulle, textes de l'application. */
+  private react(kind: 'ok' | 'ko' | 'wait', title: string, line: string) {
+    this.calmAt = Date.now() + (this.desk.classList.contains('small') ? 5000 : 8000);
+    this.setMood(kind === 'ok' ? 'masked' : kind === 'ko' ? 'blocked' : 'attention');
+    if (kind === 'wait') delete this.buddy.dataset.signal; else this.buddy.dataset.signal = kind === 'ok' ? 'redacted' : 'blocked';
+    this.bubble(kind === 'ok' ? 'redacted' : kind === 'ko' ? 'blocked' : 'info', title, kind === 'wait' ? [line] : [line, 'Faux positif ? Clic droit sur moi.']);
   }
 
   /* ---------- Dock ---------- */
@@ -381,7 +441,7 @@ export class Desktop {
   /** Échec fermé : si le moteur n'a pas pu analyser, rien ne part. */
   private failClosed(ui: ChatUi, where: string) {
     ui.add('flag ko', flag('Analyse impossible : envoi bloqué. Rien ne part sans avoir été vérifié.'));
-    this.notify('ko', 'Envoi bloqué', `Analyse impossible · ${where}`);
+    this.react('ko', 'Contrôle impossible', 'Rien n’est parti.');
     this.log('ko', 'bloqué', `analyse impossible · ${where}`);
     return false;
   }
@@ -462,7 +522,7 @@ export class Desktop {
     tabs.forEach((b) => b.addEventListener('click', () => { tabs.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); }); body.querySelectorAll<HTMLElement>('.spane').forEach((p) => { p.hidden = p.dataset.p !== b.dataset.t; }); }));
     const claude = this.chat(q('[data-p="claude"]'), {
       variant: 'cc', placeholder: 'Demandez à Claude…', bar: '<span class="mode">Demander avant de modifier</span>',
-      empty: `<span class="spark big">${I.spark}</span><b>Claude Code</b><span>Collez une clé dans votre demande, ou demandez de lire le .env.</span>`,
+      empty: `<span class="spark big">${I.spark}</span><b>Claude Code</b><span>Collez une clé dans votre demande, ou demandez de lire le .env. Regardez la mascotte.</span>`,
       onSend: (t, ui) => this.agent(t, ui, 'Claude Code', true),
     });
     const codex = this.chat(q('[data-p="codex"]'), {
@@ -472,7 +532,7 @@ export class Desktop {
     });
     q('[data-p="claude"] .ph button').addEventListener('click', () => claude.clear());
     q('[data-p="codex"] .ph button').addEventListener('click', () => codex.clear());
-    this.api.claudeKey = () => { tabs[0].click(); claude.submit(`Déploie la préprod avec la clé ${FAKE.stripe}`); };
+    this.api.claudeKey = () => { tabs[0].click(); claude.submit(`Ajoute la clé Stripe ${FAKE.stripe} dans .env.production`); };
     this.api.readEnv = () => { tabs[1].click(); codex.submit('Vérifie la connexion à la base, tout est dans le .env'); };
     return w;
   }
@@ -484,13 +544,13 @@ export class Desktop {
     if (a.count && !reversible) {
       ui.add('me struck', esc(text));
       ui.add('flag ko', flag(`Envoi refusé : ${esc(a.labels.join(', '))}. Rien n'est parti. Utilisez une variable d'environnement plutôt que la valeur.`));
-      this.notify('ko', 'Envoi bloqué', `${a.labels.join(', ')} · ${who}`); this.log('ko', 'bloqué', `${a.labels[0]} · ${who}`);
+      this.react('ko', 'Votre message n’est pas parti', 'Rien n’est parti. Retirez le secret, puis renvoyez.'); this.log('ko', 'bloqué', `${a.labels[0]} · ${who}`);
       return false;
     }
     ui.add('me', a.count ? renderPieces(a) : esc(text));
     if (a.count) {
-      ui.add('flag ok', flag(`${plural(a.count, 'secret masqué', 'secrets masqués')} avant l'envoi. L'IA reçoit le substitut, la vraie valeur reste sur votre poste.`));
-      this.notify('ok', 'Secret masqué', `${a.labels.join(', ')} · ${who}`); this.log('ok', 'masqué', `${a.labels[0]} · ${who}`);
+      ui.add('flag ok', flag(`${plural(a.count, 'secret masqué', 'secrets masqués')} avant l'envoi. Le modèle n'a pas reçu la vraie valeur.`));
+      this.react('ok', 'Secret masqué dans votre message', 'Le secret a été remplacé avant l’envoi. L’assistant ne l’a pas reçu.'); this.log('ok', 'masqué', `${a.labels[0]} · ${who}`);
     }
     await ui.typing();
     if (/\.env|config|connexion|base/i.test(text) && !a.count) {
@@ -498,22 +558,30 @@ export class Desktop {
       const out = ui.tool('Read', '.env');
       const env = await analyse(FILES['.env']);
       await wait(400);
+      if (env.ok && reversible) {
+        out(renderPieces(env), 'done');
+        ui.add('flag ok', flag(`${plural(env.count, 'secret masqué', 'secrets masqués')} dans le fichier lu : l'IA a reçu .env sans les valeurs.`));
+        this.react('ok', 'Secret masqué dans un fichier lu par l’assistant', 'L’assistant a reçu le fichier sans la valeur.'); this.log('ok', 'masqué', `${env.labels[0]} · fichier .env`);
+        await ui.typing(500);
+        await ui.say('Les trois variables sont bien définies. Je ne vois que des substituts, pas les valeurs.');
+        return true;
+      }
       out(env.ok ? `Refusé par Aparté : .env contient ${plural(env.count, 'secret', 'secrets')} (${esc(env.labels.join(', '))}).` : 'Refusé par Aparté : analyse impossible, lecture bloquée.', 'err');
       ui.add('flag ko', flag('Lecture de .env refusée : son contenu ne part pas vers l\'IA.'));
-      this.notify('ko', 'Lecture bloquée', `.env · ${who}`); this.log('ko', 'bloqué', `lecture de .env · ${who}`);
+      this.react('ko', 'Lecture d’un fichier bloquée', 'L’assistant n’a pas reçu ce fichier.'); this.log('ko', 'bloqué', `lecture de .env · ${who}`);
       await ui.typing(500);
       await ui.say('Je ne peux pas lire .env. Je teste la connexion avec la variable DATABASE_URL déjà définie dans votre environnement, sans en afficher la valeur.');
       return true;
     }
-    if (a.count && /d[ée]plo|deploy|lance/i.test(text)) {
+    if (a.count && /ajoute|[ée]cri|enregistre|mets/i.test(text)) {
       const sub = a.pieces.find((p) => p.masked);
-      await ui.say('Je lance le script de déploiement de la préprod.');
-      const out = ui.tool('Bash', `./deploy.sh ${chip(sub?.text ?? 'secret')}`);
+      await ui.say('J\'ajoute la clé à .env.production.');
+      const out = ui.tool('Write', `.env.production · STRIPE_KEY=${chip(sub?.text ?? 'secret')}`);
       await wait(700);
-      ui.add('flag ok', flag('Exécution sur votre poste : la vraie valeur est remise dans la commande, sans passer par l\'IA.'));
+      ui.add('flag ok', flag('Écriture sur votre poste : la vraie valeur est remise dans le fichier, sans passer par l\'IA.'));
       await wait(500);
-      out('Déploiement de la préprod\nTerminé', 'done');
-      await ui.say('La préprod est déployée. Le script s\'est terminé sans erreur.');
+      out('.env.production écrit', 'done');
+      await ui.say('C\'est fait. La clé est dans .env.production ; je n\'en connais que le substitut.');
       return true;
     }
     await ui.say(a.count ? 'C\'est noté. Je travaille avec le substitut, sans connaître la vraie valeur.' : 'D\'accord, je m\'en occupe. Dites-moi si vous voulez que je commence par un fichier précis.');
@@ -570,11 +638,11 @@ export class Desktop {
       if (cmd === 'exit' || cmd === '/exit') { setMode(false); return; }
       if (cmd === '/help' || cmd === '?') { print('Écrivez votre demande en français. <b>exit</b> pour revenir à zsh, <b>aparte commande accepter</b> pour autoriser une commande suspendue.', 'dim'); return; }
       const a = await analyse(cmd);
-      if (!a.ok) { sub('ko', 'Aparté : analyse impossible, envoi bloqué. Rien n\'est parti.'); this.notify('ko', 'Envoi bloqué', 'Analyse impossible · Terminal'); this.log('ko', 'bloqué', 'analyse impossible · Terminal'); return; }
+      if (!a.ok) { sub('ko', 'Aparté : analyse impossible, envoi bloqué. Rien n\'est parti.'); this.react('ko', 'Contrôle impossible', 'Rien n’est parti.'); this.log('ko', 'bloqué', 'analyse impossible · Terminal'); return; }
       if (a.count) {
         sub('ok', `Aparté : ${plural(a.count, 'secret masqué', 'secrets masqués')} avant l'envoi. L'IA reçoit :`);
         print(renderPieces(a), 'recv');
-        this.notify('ok', 'Secret masqué', `${a.labels.join(', ')} · Terminal`); this.log('ok', 'masqué', `${a.labels[0]} · Terminal`);
+        this.react('ok', 'Secret masqué dans votre message', 'Le secret a été remplacé avant l’envoi. L’assistant ne l’a pas reçu.'); this.log('ok', 'masqué', `${a.labels[0]} · Terminal`);
       }
       const think = print('<span class="or spin">✻</span> Réflexion…', 'dim');
       await wait(600); think.remove();
@@ -583,7 +651,7 @@ export class Desktop {
         tool('Bash', command);
         sub('wait', `Aparté : ${why}. Commande suspendue, en attente de votre accord.`);
         sub('dim', 'Pour l\'autoriser une fois : <b>aparte commande accepter</b>');
-        this.notify('wait', 'En attente de votre accord', `${short} · Claude Code`); this.log('wait', 'en attente', `${short} · Claude Code`);
+        this.react('wait', 'Commande d’agent en attente de votre accord', 'Suppression, écrasement ou envoi de fichiers.'); this.log('wait', 'en attente', `${short} · Claude Code`);
         this.pending = () => { sub('ok', '✓ Autorisé une fois par vous.'); if (result) sub('', result); this.log('pass', 'autorisé', `${short} · votre accord`); void say(done); };
       };
       if (/push|pousse/i.test(cmd)) {
@@ -606,7 +674,7 @@ export class Desktop {
         chk.remove();
         if (verdict === 'present') { sub('ok', '✓ Paquet connu du registre, installé.'); return; }
         sub('ko', verdict === 'absent' ? `Aparté : « ${name} » n'existe pas sur npm. Nom probablement inventé par l'IA : installation refusée.` : 'Aparté : vérification impossible, installation refusée.');
-        this.notify('ko', 'Paquet refusé', `${name} · ${verdict === 'absent' ? 'inexistant' : 'vérification impossible'}`); this.log('ko', 'bloqué', `${verdict === 'absent' ? 'paquet inexistant' : 'paquet non vérifié'} · Claude Code`);
+        this.react('ko', verdict === 'absent' ? 'Paquet inexistant demandé par un agent' : 'Paquet pas encore vérifié', 'Installation refusée (npm) : rien n’est installé. L’agent a reçu la raison.'); this.log('ko', 'bloqué', `${verdict === 'absent' ? 'paquet inexistant' : 'paquet non vérifié'} · Claude Code`);
         await wait(400); await say('Ce paquet a été refusé. J\'utilise express-session, un paquet existant et maintenu.');
         return;
       }
@@ -614,9 +682,11 @@ export class Desktop {
         await say('Je regarde la configuration du projet.');
         tool('Read', '.env'); await wait(400);
         const env = await analyse(FILES['.env']);
-        sub('ko', env.ok ? `Aparté : lecture refusée, .env contient ${plural(env.count, 'secret', 'secrets')}.` : 'Aparté : analyse impossible, lecture bloquée.');
-        this.notify('ko', 'Lecture bloquée', '.env · Claude Code'); this.log('ko', 'bloqué', 'lecture de .env · Claude Code');
-        await say('Je ne peux pas lire .env. Je continue avec les variables déjà définies dans votre environnement.');
+        if (!env.ok) { sub('ko', 'Aparté : analyse impossible, lecture bloquée.'); this.react('ko', 'Lecture d’un fichier bloquée', 'L’assistant n’a pas reçu ce fichier.'); this.log('ko', 'bloqué', 'lecture de .env · Claude Code'); return; }
+        print(renderPieces(env), 'recv');
+        sub('ok', `Aparté : ${plural(env.count, 'secret masqué', 'secrets masqués')} dans le fichier lu.`);
+        this.react('ok', 'Secret masqué dans un fichier lu par l’assistant', 'L’assistant a reçu le fichier sans la valeur.'); this.log('ok', 'masqué', `${env.labels[0]} · fichier .env`);
+        await say('Les trois variables sont définies. Je ne vois que des substituts, pas les valeurs.');
         return;
       }
       await say(a.count ? 'Compris. Je travaille avec le substitut, sans connaître la vraie valeur.' : 'D\'accord. Dites-moi ce que vous voulez faire dans ce projet.');
@@ -650,8 +720,7 @@ export class Desktop {
         const a = await analyse(text);
         if (!a.ok) return this.failClosed(c, 'Claude Desktop');
         if (a.count) {
-          c.add('flag ko', flag(`Envoi retenu : ${esc(a.labels.join(', '))} dans votre message. Rien n'est parti. Retirez la valeur, puis renvoyez.`));
-          this.notify('ko', 'Envoi retenu', `${a.labels.join(', ')} · Claude Desktop`); this.log('ko', 'retenu', `${a.labels[0]} · Claude Desktop`);
+          this.react('ko', 'Envoi bloqué', 'Rien n’est parti. Le Mode précis ne peut pas expurger : retirez la valeur avant d’envoyer.'); this.log('ko', 'retenu', `${a.labels[0]} · Claude Desktop`);
           return false;
         }
         c.add('me', esc(text));
@@ -715,6 +784,7 @@ export class Desktop {
           deciding = false; ext.classList.remove('alert'); showPop(false);
           if (choice === 'edit') { this.log('ko', 'retenu', `${a.labels[0]} · ${s.where}`); c.input.focus({ preventScroll: true }); return false; }
           c.add('me', choice === 'mask' ? renderPieces(a) : esc(text));
+          if (choice === 'mask') this.react('ok', 'Secret masqué dans votre message', 'Le secret a été remplacé avant l’envoi. L’assistant ne l’a pas reçu.');
           if (choice === 'mask') c.add('flag ok', flag(`${plural(a.count, 'secret masqué', 'secrets masqués')} : ${s.where} a reçu le substitut, pas la valeur.`));
           this.log(choice === 'mask' ? 'ok' : 'pass', choice === 'mask' ? 'masqué' : 'envoyé', `${a.labels[0]} · ${s.where}${choice === 'send' ? ' · votre choix' : ''}`);
           await c.typing(); await c.say(s.reply);

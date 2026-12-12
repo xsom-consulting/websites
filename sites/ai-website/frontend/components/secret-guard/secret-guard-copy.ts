@@ -58,7 +58,7 @@ export const SECRET_GUARD_COPY = {
     meta: {
       title: "xSOM Aparté · gardez votre IA, rassurez vos clients",
       description: "Aparté bloque ou masque vos clés d’API, jetons et mots de passe avant qu’ils ne partent vers vos assistants d’IA. Analyse sur votre machine, sans réseau ni modèle de langage. Gratuit jusqu’à 3 Postes.",
-      ogAlt: "Secret Guard : vos secrets restent sur votre machine",
+      ogAlt: "xSOM Aparté : gardez votre IA, rassurez vos clients",
     },
     hero: {
       kicker: "0 € · jusqu’à 3 Postes",
@@ -85,7 +85,7 @@ export const SECRET_GUARD_COPY = {
         { key: "block", title: "Bloquer", body: "L’envoi s’arrête. Vous voyez quel type de secret a été trouvé, jamais sa valeur, et vous corrigez." },
         { key: "mask", title: "Masquer", body: "La valeur est remplacée par un Substitut. Le modèle ne voit que le Substitut ; la vraie valeur reste sur votre machine et y est réinjectée quand c’est permis." },
         { key: "image", title: "Captures d’écran", body: "Une capture contient un jeton ? La zone est masquée sur une copie de l’image. Le modèle lit tout le reste." },
-        { key: "mascot", title: "Une mascotte qui prévient", body: "Elle apparaît quand elle bloque ou masque quelque chose et dit quoi : le type de secret, jamais la valeur. Quatre apparences : Standard, Discrète, Minimale, Aucune." },
+        { key: "mascot", title: "Une mascotte qui prévient", body: "Posée à côté de la zone de saisie, elle dit ce qui vient d’être masqué ou bloqué, jamais la valeur. Quatre apparences : Vivante, Discrète, Minimale, Aucune." },
         { key: "report", title: "Signaler un faux positif", body: "Ce n’était pas un secret ? Vous le signalez depuis la mascotte, avec sa nature et le pourquoi, sans la valeur." },
       ],
       example: {
@@ -181,7 +181,7 @@ export const SECRET_GUARD_COPY = {
         { key: "block", title: "Block", body: "The send stops. You see which type of secret was found, never its value, and you fix it." },
         { key: "mask", title: "Mask", body: "The value is replaced by a Substitute. The model only sees the Substitute; the real value stays on your machine and is put back locally when allowed." },
         { key: "image", title: "Screenshots", body: "A screenshot shows a token? The area is masked on a copy of the image. The model reads everything else." },
-        { key: "mascot", title: "A mascot that tells you", body: "It appears when it blocks or masks something and says what: the type of secret, never the value. Four looks: Standard, Discreet, Minimal, None." },
+        { key: "mascot", title: "A mascot that tells you", body: "Next to the input field, it says what was just masked or blocked, never the value. Four looks: Lively, Discreet, Minimal, None." },
         { key: "report", title: "Report a false positive", body: "It was not a secret? Report it from the mascot, with what it was and why, without the value." },
       ],
       example: {

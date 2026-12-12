@@ -4,7 +4,7 @@
   "date": "2026-10-22",
   "nextReview": "2026-11-01",
   "provenance": {
-    "note": "Copie publique du catalogue d’options de xSOM Fleet (source privée, docs/offre/catalogue-options.json), options marquées « public » seulement ; ne pas éditer à la main : recopier depuis la source.",
+    "note": "Copie publique du catalogue d’options de xSOM Fleet (source privée, docs/offre/catalogue-options.json), options marquées « public » seulement ; ne pas éditer à la main : recopier depuis la source. Seul le nom « Client Fleet » y a été repris le 2026-12-12.",
     "catalogueDate": "2026-10-22",
     "researchDate": "2026-10-21",
     "stateCheckedOn": "2026-10-22"
@@ -1006,19 +1006,19 @@
         "R140"
       ],
       "fr": {
-        "name": "Agent xSOM et Réglages administrés imposés",
+        "name": "Client Fleet et Réglages administrés imposés",
         "covers": "Un service sur chaque Poste impose les Réglages administrés de Claude Code (registre HKLM sous Windows, fichiers sous Linux et macOS) et la configuration administrée de Codex (requirements.toml), les rétablit toutes les 5 minutes et signale chaque Dérive. Seuls les hooks et mods administrés sont admis. La Politique est signée et vérifiée sur le Poste.",
-        "limits": "Un Poste sans Agent xSOM n’est pas couvert. Un administrateur local peut arrêter le service : le silence du Poste se voit alors dans la console. Ne gère que Claude Code et Codex.",
+        "limits": "Un Poste sans Client Fleet n’est pas couvert. Un administrateur local peut arrêter le service : le silence du Poste se voit alors dans la console. Ne gère que Claude Code et Codex.",
         "prerequisites": "MDM ou GPO pour installer le paquet ; console joignable depuis le Poste (adresse autorisée par le proxy, ou installation chez le Groupe).",
-        "productPart": "Agent xSOM, console, Politique signée.",
+        "productPart": "Client Fleet, console, Politique signée.",
         "consultingPart": "Déploiement par le MDM du Groupe, recette sur un Poste de référence."
       },
       "en": {
-        "name": "xSOM Agent and enforced managed settings",
+        "name": "Fleet Client and enforced managed settings",
         "covers": "A service on each workstation enforces Claude Code’s managed settings (HKLM registry on Windows, files on Linux and macOS) and Codex’s managed configuration (requirements.toml), restores them every 5 minutes and reports each drift. Only managed hooks and mods are allowed. The Policy is signed and verified on the workstation.",
-        "limits": "A workstation without the xSOM Agent is not covered. A local administrator can stop the service: the workstation’s silence then shows in the console. Manages only Claude Code and Codex.",
+        "limits": "A workstation without the Fleet Client is not covered. A local administrator can stop the service: the workstation’s silence then shows in the console. Manages only Claude Code and Codex.",
         "prerequisites": "MDM or GPO to install the package; console reachable from the workstation (address allowed by the proxy, or installation at the Group).",
-        "productPart": "xSOM Agent, console, signed Policy.",
+        "productPart": "Fleet Client, console, signed Policy.",
         "consultingPart": "Rollout through the Group’s MDM, test on a reference workstation."
       }
     },
@@ -1084,16 +1084,16 @@
       "fr": {
         "name": "Couverture et état des Postes",
         "covers": "Vue de couverture par Groupe et par Équipe : État du poste, Motifs (hook absent, Politique expirée, source des réglages remplacée…), dernière Dérive, Postes en écart exportables ; version minimale de l’agent avant chaque publication.",
-        "limits": "Un Poste sans Agent xSOM n’apparaît pas : rapprocher la liste de l’inventaire du MDM.",
-        "prerequisites": "Agent xSOM installé.",
+        "limits": "Un Poste sans Client Fleet n’apparaît pas : rapprocher la liste de l’inventaire du MDM.",
+        "prerequisites": "Client Fleet installé.",
         "productPart": "Vue de couverture et export des Postes en écart.",
         "consultingPart": "Rapprochement avec l’inventaire du MDM, suivi des écarts."
       },
       "en": {
         "name": "Workstation coverage and state",
         "covers": "Coverage view by Group and by Team: workstation state, reasons (hook missing, expired Policy, settings source overridden…), last drift, exportable list of deviating workstations; minimum agent version before each publication.",
-        "limits": "A workstation without the xSOM Agent does not appear: reconcile the list with the MDM inventory.",
-        "prerequisites": "xSOM Agent installed.",
+        "limits": "A workstation without the Fleet Client does not appear: reconcile the list with the MDM inventory.",
+        "prerequisites": "Fleet Client installed.",
         "productPart": "Coverage view and export of deviating workstations.",
         "consultingPart": "Reconciliation with the MDM inventory, follow-up of deviations."
       }
@@ -1125,7 +1125,7 @@
       "fr": {
         "name": "Épinglage de l’organisation sur le Poste (forceLoginOrgUUID)",
         "covers": "Claude Desktop et Claude Code ne se connectent qu’à l’organisation du Groupe, quel que soit le réseau.",
-        "limits": "Aucun contrôle du contenu. Le navigateur reste libre. À poser aujourd’hui par le MDM, hors de l’Agent xSOM.",
+        "limits": "Aucun contrôle du contenu. Le navigateur reste libre. À poser aujourd’hui par le MDM, hors du Client Fleet.",
         "prerequisites": "Offre Team ou Enterprise du Fournisseur ; GPO, Intune ou MDM.",
         "productPart": "Aucune pour l’instant.",
         "consultingPart": "Paramétrage par le MDM, essai avec un compte personnel de test."
@@ -1133,7 +1133,7 @@
       "en": {
         "name": "Pinning the organisation on the workstation (forceLoginOrgUUID)",
         "covers": "Claude Desktop and Claude Code only sign in to the Group’s organisation, whatever the network.",
-        "limits": "No content check. The browser stays free. To be set today through the MDM, outside the xSOM Agent.",
+        "limits": "No content check. The browser stays free. To be set today through the MDM, outside the Fleet Client.",
         "prerequisites": "The Provider’s Team or Enterprise plan; GPO, Intune or MDM.",
         "productPart": "None for now.",
         "consultingPart": "Setting through the MDM, test with a personal test account."
@@ -1170,16 +1170,16 @@
         "name": "Contrôle avant envoi des assistants de code",
         "covers": "Sur le Poste, avant l’envoi : prompts de Claude Code et de Codex, arguments de leurs outils Bash et MCP, et, pour Claude Code, fichiers lus par l’outil Read et fichiers cités par @ ; Instructions cachées et fichiers d’instructions du projet, Règles du Groupe, commandes refusées et écritures hors du projet. Modes bloquer, avertir ou observer par règle et par Niveau de risque. Toute panne du contrôle bloque. Seul un Événement de blocage sans valeur part vers la console.",
         "limits": "Ne couvre ni GitHub Copilot, ni Cursor, ni Windsurf. Si Claude Code ne parvient pas à lancer le hook ou dépasse son délai, il laisse passer le prompt : le réglage onFailure « block » (Claude Code 2.1.295 ou plus) n’est pas encore imposé par les Réglages administrés. Extension VS Code de Codex sous Windows : hooks non exécutés selon un ticket ouvert. Images et PDF : Claude Code seulement (option suivante).",
-        "prerequisites": "Agent xSOM installé ; Politique publiée et Pack de règles xSOM importé ; versions de Claude Code et de Codex relevées par la recette.",
-        "productPart": "Agent xSOM, moteur de détection Apache-2.0, console et Journal des blocages.",
+        "prerequisites": "Client Fleet installé ; Politique publiée et Pack de règles xSOM importé ; versions de Claude Code et de Codex relevées par la recette.",
+        "productPart": "Client Fleet, moteur de détection Apache-2.0, console et Journal des blocages.",
         "consultingPart": "Choix des Modes et des Règles du Groupe, recette par outil et par version."
       },
       "en": {
         "name": "Pre-send check for coding assistants",
         "covers": "On the workstation, before sending: Claude Code and Codex prompts, arguments of their Bash and MCP tools, and, for Claude Code, files read by the Read tool and files mentioned with @; hidden instructions and project instruction files, Group rules, denied commands and writes outside the project. Block, warn or observe modes per rule and per risk level. Any failure of the check blocks. Only a block event without any value goes to the console.",
         "limits": "Does not cover GitHub Copilot, Cursor or Windsurf. If Claude Code cannot start the hook or the hook times out, Claude Code lets the prompt through: the onFailure “block” setting (Claude Code 2.1.295 or later) is not yet enforced by the managed settings. Codex VS Code extension on Windows: hooks not run according to an open ticket. Images and PDFs: Claude Code only (next option).",
-        "prerequisites": "xSOM Agent installed; Policy published and xSOM rule pack imported; Claude Code and Codex versions recorded by the test.",
-        "productPart": "xSOM Agent, Apache-2.0 detection engine, console and block log.",
+        "prerequisites": "Fleet Client installed; Policy published and xSOM rule pack imported; Claude Code and Codex versions recorded by the test.",
+        "productPart": "Fleet Client, Apache-2.0 detection engine, console and block log.",
         "consultingPart": "Choice of modes and Group rules, testing per tool and per version."
       }
     },
@@ -1209,7 +1209,7 @@
         "name": "Expurgation transparente et pièces jointes (Claude Code)",
         "covers": "Dans Claude Code, un secret est remplacé par un Substitut avant l’envoi au lieu de bloquer ; la vraie valeur n’est réinjectée, sur le Poste, que dans les écritures et commandes autorisées. Résultats d’outils expurgés. Images et PDF : texte reconnu sur le Poste, pièce retirée si elle montre un secret.",
         "limits": "Claude Code seulement (ni Codex, ni le web). La valeur reste dans la transcription locale de Claude Code (deux champs relevés). Une pièce jointe qui montre un secret est retirée entière, sans masquage au pixel. La reconnaissance de texte dépend du système : sans elle, la pièce est bloquée.",
-        "prerequisites": "Agent xSOM et Mod de l’organisation imposés par les Réglages administrés ; Politique qui choisit « expurger » pour les Niveaux de risque voulus.",
+        "prerequisites": "Client Fleet et Mod de l’organisation imposés par les Réglages administrés ; Politique qui choisit « expurger » pour les Niveaux de risque voulus.",
         "productPart": "Mod de l’organisation, xsom-agent redact, analyse des pièces jointes.",
         "consultingPart": "Choix des Niveaux de risque à expurger, recette sur le Poste de référence."
       },
@@ -1217,7 +1217,7 @@
         "name": "Transparent redaction and attachments (Claude Code)",
         "covers": "In Claude Code, a secret is replaced by a substitute before sending instead of blocking; the real value is reinjected, on the workstation, only into allowed writes and commands. Tool results are redacted. Images and PDFs: text recognised on the workstation, the attachment is withdrawn if it shows a secret.",
         "limits": "Claude Code only (not Codex, not the web). The value stays in Claude Code’s local transcript (two fields found). An attachment showing a secret is withdrawn whole, without pixel masking. Text recognition depends on the system: without it, the attachment is blocked.",
-        "prerequisites": "xSOM Agent and organisation mod enforced by the managed settings; a Policy that chooses “redact” for the desired risk levels.",
+        "prerequisites": "Fleet Client and organisation mod enforced by the managed settings; a Policy that chooses “redact” for the desired risk levels.",
         "productPart": "Organisation mod, xsom-agent redact, attachment analysis.",
         "consultingPart": "Choice of risk levels to redact, test on the reference workstation."
       }
@@ -1288,7 +1288,7 @@
       ],
       "fr": {
         "name": "Moteur de détection ouvert Secret Guard",
-        "covers": "Analyse de fichiers et de l’entrée standard, en pré-commit ou en intégration continue, avec les règles publiées qu’utilise l’Agent xSOM et le Pack de règles du Groupe.",
+        "covers": "Analyse de fichiers et de l’entrée standard, en pré-commit ou en intégration continue, avec les règles publiées qu’utilise le Client Fleet et le Pack de règles du Groupe.",
         "limits": "Contrôle du code, pas du prompt. Aucun binaire publié : à construire depuis les sources.",
         "prerequisites": "Go pour construire ; intégration aux crochets git ou à l’intégration continue du Groupe.",
         "productPart": "Moteur et ligne de commande, en libre accès.",
@@ -1296,7 +1296,7 @@
       },
       "en": {
         "name": "Secret Guard open detection engine",
-        "covers": "Scanning of files and standard input, as a pre-commit hook or in continuous integration, with the published rules the xSOM Agent uses and the Group’s rule pack.",
+        "covers": "Scanning of files and standard input, as a pre-commit hook or in continuous integration, with the published rules the Fleet Client uses and the Group’s rule pack.",
         "limits": "Checks code, not prompts. No published binary: build it from source.",
         "prerequisites": "Go to build; integration into the Group’s git hooks or continuous integration.",
         "productPart": "Engine and command line, openly available.",
@@ -1539,17 +1539,17 @@
       ],
       "fr": {
         "name": "Usage et Équivalent API estimé par Développeur",
-        "covers": "Usage de Claude Code et de Codex relayé par l’Agent xSOM (liste fermée de métriques, aucun contenu) ; Équivalent API estimé, daté par le Catalogue de prix, jamais additionné à la Facture réelle ; part consommée des limites du forfait ; temps ajouté par le Contrôle avant envoi.",
+        "covers": "Usage de Claude Code et de Codex relayé par le Client Fleet (liste fermée de métriques, aucun contenu) ; Équivalent API estimé, daté par le Catalogue de prix, jamais additionné à la Facture réelle ; part consommée des limites du forfait ; temps ajouté par le Contrôle avant envoi.",
         "limits": "L’Équivalent API est une estimation. Les API d’analyse d’Anthropic et d’OpenAI ne sont pas collectées.",
-        "prerequisites": "Agent xSOM installé.",
+        "prerequisites": "Client Fleet installé.",
         "productPart": "Relais de télémétrie, vues Coûts.",
         "consultingPart": "Lecture des écarts et des Paliers."
       },
       "en": {
         "name": "Usage and estimated API equivalent per Developer",
-        "covers": "Claude Code and Codex usage relayed by the xSOM Agent (closed list of metrics, no content); estimated API equivalent, dated by the price catalogue, never added to the actual invoice; consumed share of plan limits; time added by the pre-send check.",
+        "covers": "Claude Code and Codex usage relayed by the Fleet Client (closed list of metrics, no content); estimated API equivalent, dated by the price catalogue, never added to the actual invoice; consumed share of plan limits; time added by the pre-send check.",
         "limits": "The API equivalent is an estimate. Anthropic and OpenAI analytics APIs are not collected.",
-        "prerequisites": "xSOM Agent installed.",
+        "prerequisites": "Fleet Client installed.",
         "productPart": "Telemetry relay, cost views.",
         "consultingPart": "Review of deviations and tiers."
       }

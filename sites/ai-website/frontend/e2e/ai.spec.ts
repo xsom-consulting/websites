@@ -56,19 +56,19 @@ test("the products put xSOM Fleet first, say what it does and point to their own
   await expect(fleet.getByRole("link", { name: /Découvrir xSOM Fleet/ })).toHaveAttribute("href", "/fleet");
 
   const guard = products.locator(".ai-product").nth(1);
-  await expect(guard.getByRole("heading", { name: "Secret Guard" })).toBeVisible();
+  await expect(guard.getByRole("heading", { name: "Aparté", exact: true })).toBeVisible();
   await expect(guard).toContainText("Apache-2.0");
   await expect(guard).toContainText("Pour les entreprises et les indépendants");
   // Ce qui fonctionne se montre en action : l'expurgation, avec le Substitut réel du
   // Client Fleet. Dans son état final, le modèle n'a reçu que le Substitut.
-  const demo = guard.getByRole("group", { name: /^Secret Guard en action dans VS Code/ });
+  const demo = guard.getByRole("group", { name: /^Aparté en action dans VS Code/ });
   await expect(demo).toBeVisible();
   await expect(demo.locator(".ai-vsc__received")).toContainText(`[secret masqué par xSOM n°${1} : identifiant de clé d’accès AWS, pas la vraie valeur]`);
   await expect(demo.locator(".ai-vsc__results li")).toHaveText(["Le prompt est parti : le développeur continue.", "La clé est restée sur le poste."]);
   await expect(demo.getByRole("button", { name: /Rejouer/ })).toBeVisible();
   await expect(guard).toContainText("Gratuit jusqu’à 3 Postes");
   await expect(guard).not.toContainText("VS Code · nouvelle version en préparation");
-  await expect(guard.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "/secret-guard");
+  await expect(guard.getByRole("link", { name: /Découvrir Aparté/ })).toHaveAttribute("href", "/secret-guard");
   await expect(guard.getByRole("link", { name: /Code source/ })).toHaveAttribute("href", "https://github.com/xsom-consulting/secret-guard");
 });
 
@@ -79,7 +79,7 @@ test("the Secret Guard demo plays once when it comes into view, then rests on it
   // Hors de la vue, la démonstration attend à sa première étape ; l'onglet du carrousel
   // l'amène, et elle se joue.
   await expect(demo).not.toHaveClass(/\bs9\b/);
-  const tab = page.locator(".ai-carousel__tab", { hasText: "Secret Guard" });
+  const tab = page.locator(".ai-carousel__tab", { hasText: "Aparté" });
   await tab.scrollIntoViewIfNeeded();
   await tab.click();
   await expect(tab).toHaveAttribute("aria-current", "true");

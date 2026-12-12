@@ -72,9 +72,9 @@ test("product page: one promise, two calls, then the supported services", async 
   await page.goto("/fleet");
   await expect(page.locator("h1")).toHaveText("Les assistants de code pour toute l’entreprise, sans fuite de secrets.");
   const hero = page.locator("#promesse");
-  await expect(hero.locator(".xp-actions a")).toHaveText(["Demander une démonstration", /Essayer gratuitement Secret Guard/]);
+  await expect(hero.locator(".xp-actions a")).toHaveText(["Demander une démonstration", /Essayer gratuitement Aparté/]);
   await expect(hero.getByRole("link", { name: "Demander une démonstration" })).toHaveAttribute("href", /^mailto:/);
-  await expect(hero.getByRole("link", { name: /Essayer gratuitement Secret Guard/ })).toHaveAttribute("href", "/secret-guard");
+  await expect(hero.getByRole("link", { name: /Essayer gratuitement Aparté/ })).toHaveAttribute("href", "/secret-guard");
   // L'exemple : la valeur masquée, puis le Substitut qui part à sa place.
   await expect(hero.locator(".fp-example mark")).toHaveText(["••••••••••••", /masqué par xSOM n°1 : mot de passe/]);
   const supported = hero.locator(".fp-supported");
@@ -172,7 +172,7 @@ test("product page: the same page in English", async ({ browser, baseURL }) => {
   const page = await context.newPage();
   await page.goto("/fleet");
   await expect(page.locator("h1")).toHaveText("Coding assistants for the whole company, without leaking secrets.");
-  await expect(page.locator("#promesse").getByRole("link", { name: /Try Secret Guard for free/ })).toHaveAttribute("href", "/secret-guard");
+  await expect(page.locator("#promesse").getByRole("link", { name: /Try Aparté for free/ })).toHaveAttribute("href", "/secret-guard");
   await expect(page.locator("#securite h2")).toHaveText("Secrets are redacted before sending, not just blocked.");
   await expect(page.locator("#finops .fp-measure__card")).toContainText("At xSOM, September 2026");
   await expect(page.locator("#finops")).toContainText("The console is shown in French.");
@@ -206,7 +206,7 @@ test("security: the secret is stopped on the workstation, with the agent's exact
   await expect(section.locator("h2")).toHaveText("Les meilleures IA, accessibles en toute sécurité.");
   const flow = section.locator(".fl-guard");
   await expect(flow).toHaveAttribute("role", "img");
-  // Catalogue `hook.*` de l'Agent xSOM, mot pour mot ; la clé est masquée.
+  // Catalogue `hook.*` du Client Fleet, mot pour mot ; la clé est masquée.
   await expect(flow).toContainText("Envoi bloqué par xSOM Fleet : un secret a été détecté sur ce Poste. Sa valeur n’est ni affichée ni transmise.");
   await expect(flow).toContainText("Règle aws_access_key_id : Identifiant de clé d’accès AWS");
   await expect(flow).toContainText("AKIA••••••••");
@@ -361,7 +361,7 @@ test("options: the typical company map is a keyboard tablist, product kept apart
   const panel = section.getByRole("tabpanel");
   await expect(panel.locator("h3")).toHaveText("Développeurs et leurs Postes");
   await expect(panel.locator("h4")).toHaveText(["Produit installable", "Conseil et intégration"]);
-  await expect(panel.locator('.fl-opt[data-kind="product"] h5').first()).toHaveText("Agent xSOM et Réglages administrés imposés");
+  await expect(panel.locator('.fl-opt[data-kind="product"] h5').first()).toHaveText("Client Fleet et Réglages administrés imposés");
   await expect(panel.locator('.fl-opt[data-kind="consulting"] h5')).toContainText(["Recette de couverture par outil et par version"]);
   // Clavier : flèches, Entrée pour zoomer, Échap pour revenir à la vue d'ensemble.
   await devices.focus();
@@ -441,7 +441,7 @@ test("options: the isometric map switches between the blind spot and the company
   await expect(map.locator('.fl-iso__cost[data-from="cloud"]')).toBeVisible();
   await expect(map.locator(".fl-iso__requests .fl-iso__dot--cost").first()).toBeVisible();
   await expect(panel.locator('.fl-state[data-current="true"]')).toHaveAttribute("data-state", "control");
-  await expect(panel.locator('.fl-state[data-current="true"]')).toContainText("L’Agent xSOM contrôle chaque envoi sur le Poste.");
+  await expect(panel.locator('.fl-state[data-current="true"]')).toContainText("Le Client Fleet contrôle chaque envoi sur le Poste.");
   await expect(panel.locator(".fl-map__module")).toContainText("Fleet Guard");
   // Un clic sur un bâtiment choisit sa zone et zoome dessus.
   await map.locator('.fl-iso__zone[data-zone="console"] .fl-iso__hl--top').click();

@@ -44,7 +44,7 @@ for (const site of sites) {
     if (site.nav.some((label) => label === "xSOM Consulting")) await expect(nav.getByRole("link", { name: /xSOM Consulting/ })).toHaveAttribute("href", "https://www.xsom.fr");
     await expect(page.locator("footer").getByRole("link", { name: /www\.xsom\.fr/ })).toHaveAttribute("href", "https://www.xsom.fr");
     // Un lien d'un site à l'autre est absolu entre adresses de production.
-    await expect(page.locator("footer").getByRole("link", { name: "Secret Guard", exact: true }).first()).toHaveAttribute("href", /^(https:\/\/aparte\.xsom\.fr\/|\/)/);
+    await expect(page.locator("footer").getByRole("link", { name: "Aparté", exact: true }).first()).toHaveAttribute("href", /^(https:\/\/aparte\.xsom\.fr\/|\/)/);
     expect(problems).toEqual([]);
   });
 
@@ -64,9 +64,9 @@ test("a link from one production address to another is absolute", async ({ page 
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   const products = page.locator("#produits");
   await expect(products.getByRole("link", { name: /Découvrir xSOM Fleet/ })).toHaveAttribute("href", "/fleet");
-  await expect(products.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
+  await expect(products.getByRole("link", { name: /Découvrir Aparté/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
   await page.goto(`http://ai.xsom.fr:${PORT}/fleet`, { waitUntil: "load" });
-  await expect(page.locator("#promesse").getByRole("link", { name: /Essayer gratuitement Secret Guard/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
+  await expect(page.locator("#promesse").getByRole("link", { name: /Essayer gratuitement Aparté/ })).toHaveAttribute("href", "https://aparte.xsom.fr/");
   await page.goto(`http://ai.xsom.fr:${PORT}/`, { waitUntil: "load" });
   await expect(page.getByRole("navigation", { name: "Navigation principale" }).getByRole("link", { name: "Menaces IA" })).toHaveAttribute("href", "/menaces");
 });

@@ -129,7 +129,7 @@ test("the Secret Guard filter is shareable and only keeps secret leakage", async
   await page.locator("#fuite-de-secrets").getByRole("button", { name: "Fuite de secrets", exact: true }).click();
   const panel = page.locator("#fuite-de-secrets-details .guard-glossary__guard");
   await expect(panel).toContainText("Il ne couvre pas le reste de cette menace.");
-  await expect(panel.getByRole("link", { name: /Découvrir Secret Guard/ })).toHaveAttribute("href", "/secret-guard");
+  await expect(panel.getByRole("link", { name: /Découvrir Aparté/ })).toHaveAttribute("href", "/secret-guard");
   await page.getByRole("combobox", { name: "Produit", exact: true }).selectOption("all");
   await expect.poll(() => new URL(page.url()).searchParams.get("engine")).toBeNull();
 });

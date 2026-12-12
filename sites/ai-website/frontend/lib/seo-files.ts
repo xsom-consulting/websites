@@ -41,7 +41,7 @@ export function llmsTxt(site: Site | null): string {
 
 ## Pages
 
-- [Accueil](${base}/) : qui nous sommes (la division IA de xSOM Consulting, cabinet indépendant depuis 2007), nos produits (xSOM Fleet, Secret Guard), nos prestations de conseil IA (infrastructures IA et cloud souverain, données et MLOps, sécurité des pipelines IA) et le contact.
+- [Accueil](${base}/) : qui nous sommes (la division IA de xSOM Consulting, cabinet indépendant depuis 2007), nos produits (xSOM Fleet, Aparté), nos prestations de conseil IA (infrastructures IA et cloud souverain, données et MLOps, sécurité des pipelines IA) et le contact.
 - [Glossaire des menaces IA](${base}/menaces) : attaque type, parade de référence, outils libres et état de l’art de chaque menace.
 
 ## Produits
@@ -50,21 +50,21 @@ export function llmsTxt(site: Site | null): string {
 - [xSOM Fleet, page produit](${siteUrl("fleet")}) : promesse : les assistants de code pour toute l’entreprise, sans fuite de secrets. Sécurité (Fleet Guard) : les secrets expurgés sur le Poste avant l’envoi, pas seulement bloqués, même dans les images ; Claude Code, Codex, GitHub Copilot CLI, Claude Desktop (Mode précis, macOS), le web par extension de navigateur ; deux captures vidéo réelles. FinOps (Fleet Sièges) : le coût réel par Développeur et par Équipe ; mesure réelle chez xSOM en septembre 2026 avec ccusage : forfait Claude de 200 $ par mois pour 7 815 $ d’usage au tarif API (estimation), soit 39 fois son prix ; la console sur données de démonstration. Stratégie (Fleet Gateway, disponible pour pilote) : abonnements, API ou modèle chez le client, choisis sur des chiffres. Preuves pour l’audit : Dossier de preuves, Journal des blocages, Événements sans contenu ; détection de Secret Guard en Apache-2.0, expurgation sous Business Source License 1.1. Déploiement en trois étapes (Client Fleet sur chaque Poste, Politique signée, console). Démo vidéo, questions fréquentes, demande de démonstration ou de tarif.
 - [xSOM Fleet en détail](${siteUrl("fleet", "/details")}) : le schéma complet, le message de blocage et l’Événement, la simulation des coûts aux hypothèses affichées, le schéma interactif d’une entreprise type et la matrice des options, les licences, sources et engagements.
 - [Console xSOM Fleet](https://plateforme.xsom.fr) : la connexion des Administrateurs.
-- [Secret Guard](${origin("guard")}/) : bloque ou masque les secrets avant l’envoi aux assistants d’IA, analyse locale sans réseau ni modèle de langage ; gratuit jusqu’à 3 Postes ; détection en Apache-2.0, expurgation sous Business Source License 1.1.
-- [Secret Guard, code source](${SECRET_GUARD_REPOSITORY})
+- [Aparté](${origin("guard")}/) : bloque ou masque les secrets avant l’envoi aux assistants d’IA, analyse locale sans réseau ni modèle de langage ; gratuit jusqu’à 3 Postes ; détection en Apache-2.0, expurgation sous Business Source License 1.1.
+- [Moteur Secret Guard, code source](${SECRET_GUARD_REPOSITORY})
 
 ## Cabinet
 
 - [xSOM Consulting](${MAIN_SITE_ORIGIN}) : le site principal de conseil de xSOM Consulting.
 `;
   }
-  return `# Secret Guard
+  return `# xSOM Aparté
 
-> Secret Guard protège les assistants d’IA (Claude Code, Codex, GitHub Copilot CLI ; ChatGPT et Claude dans le navigateur, bientôt) : avant l’envoi, le Client Fleet installé sur le Poste analyse le prompt et les fichiers lus, localement, sans réseau ni modèle de langage, puis bloque l’envoi ou remplace la valeur par un Substitut. Rien ne quitte le Poste. Gratuit jusqu’à 3 Postes. (EN: Secret Guard keeps secrets on the workstation when using AI assistants; free for up to 3 workstations.)
+> Aparté (anciennement Secret Guard, nom gardé par son moteur open source) protège les assistants d’IA (Claude Code, Codex, GitHub Copilot CLI ; ChatGPT et Claude dans le navigateur, bientôt) : avant l’envoi, le Client Fleet installé sur le Poste analyse le message, les fichiers lus, les images et les PDF, localement, sans réseau ni modèle de langage, puis bloque l’envoi ou remplace la valeur par un Substitut. Rien ne quitte le Poste. Gratuit jusqu’à 3 Postes. (EN: Aparté keeps secrets on the workstation when using AI assistants; free for up to 3 workstations.)
 
 ## Pages
 
-- [Secret Guard](${origin("guard")}/) : ce que ça fait (bloquer, masquer par un Substitut, captures d’écran, mascotte, faux positifs), comment l’installer (macOS, Linux, Windows en essai ; extension du navigateur bientôt), ce qui ne quitte jamais la machine, les licences, et xSOM Fleet pour une entreprise.
+- [Aparté](${origin("guard")}/) : ce que ça fait (bloquer, masquer par un Substitut, captures d’écran, mascotte, faux positifs), comment l’installer (macOS, Linux, Windows en essai ; extension du navigateur bientôt), ce qui ne quitte jamais la machine, les licences, et xSOM Fleet pour une entreprise.
 - [Créer un compte gratuit](https://plateforme.xsom.fr/inscription) : inscription ouverte, par adresse courriel ou GitHub.
 
 ## Liens

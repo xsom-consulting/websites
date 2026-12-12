@@ -24,7 +24,7 @@ export const FLEET_PRODUCT_COPY = {
       title: "Les assistants de code pour toute l’entreprise, sans fuite de secrets.",
       lead: "xSOM Fleet expurge les secrets sur chaque Poste avant l’envoi, montre le coût réel par Développeur et réunit les preuves pour l’audit.",
       demo: "Demander une démonstration",
-      guard: "Essayer gratuitement Secret Guard",
+      guard: "Essayer gratuitement Aparté",
       guardNote: "Gratuit jusqu’à 3 Postes",
       example: {
         label: "Exemple : un prompt sur un Poste équipé",
@@ -138,7 +138,7 @@ export const FLEET_PRODUCT_COPY = {
       title: "Coding assistants for the whole company, without leaking secrets.",
       lead: "xSOM Fleet redacts secrets on every workstation before they are sent, shows the real cost per developer and gathers the evidence for audit.",
       demo: "Request a demo",
-      guard: "Try Secret Guard for free",
+      guard: "Try Aparté for free",
       guardNote: "Free for up to 3 workstations",
       example: {
         label: "Example: a prompt on an equipped workstation",
@@ -214,7 +214,7 @@ export const FLEET_PRODUCT_COPY = {
       kicker: "Rollout",
       title: "Up and running in three steps.",
       steps: [
-        { title: "The Fleet client on every workstation", body: "Your fleet management tool, Intune or another, installs it on Windows, macOS and Linux." },
+        { title: "The Fleet Client on every workstation", body: "Your fleet management tool, Intune or another, installs it on Windows, macOS and Linux." },
         { title: "A signed Policy", body: "Rule by rule: block or redact. Each workstation checks the signature before applying it." },
         { title: "The console", body: "Covered workstations, costs, evidence file. Hosted in the European Union, or on your side." },
       ],
