@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "content-security-policy",
+          "value": "default-src 'none'; style-src 'sha256-IHOdrt0tblLTNMmYzSAQB/Tsr3k6npLydk1P26lT4uw='; script-src 'sha256-6uEJaw3v6uLkiHvjDDnC0qYjVA4B/C1A42pmb/BMaHw='; connect-src https://gmktec.tail2ca746.ts.net; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        },
+        {
+          "key": "referrer-policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "key": "cache-control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
+}
