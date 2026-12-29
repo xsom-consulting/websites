@@ -1,0 +1,31 @@
+# xSOM Consulting
+
+> Cabinet de conseil indépendant en systèmes d'information, fondé en 2007. Gouvernance des SI, cybersécurité, infrastructures d'intelligence artificielle et data science, du cadrage stratégique jusqu'à la mise en production.
+
+## À qui s'adresse xSOM
+
+- Les DSI de grands comptes, sur leurs systèmes les plus critiques.
+
+## Trois pôles d'expertise
+
+- Télécom, réseau et cybersécurité : architecture réseau, conformité DORA, NIS2 et LPM, PCA et PRA, audit.
+- Infrastructures IA et cloud souverain : architectures souveraines, GPU et datacenter, FinOps et AIOps, Green IT.
+- Data science, machine learning et automatisation : feature engineering, APIs de scoring, MLOps et CI/CD, gouvernance.
+
+## Présence
+
+Bordeaux, Paris, Toulouse, Nantes, Marseille, Dakar (Sénégal), Mayotte.
+
+## Pages
+
+- [Accueil](https://www.xsom.fr/)
+- [Expertises](https://www.xsom.fr/expertises)
+- [Cabinet](https://www.xsom.fr/cabinet)
+- [Carrières](https://www.xsom.fr/carrieres)
+- [Contact](https://www.xsom.fr/contact) : réponse sous 48 heures ouvrées
+- [English version](https://www.xsom.fr/en/)
+- [Division IA](https://ai.xsom.fr)
+
+## Informations légales
+
+XSOM CONSULTING, société par actions simplifiée. Siège : 2 allée Pierre Latécoère, 33120 Arcachon, France. SIREN 498 029 289.
