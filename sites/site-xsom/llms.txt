@@ -5,6 +5,7 @@
 ## À qui s'adresse xSOM
 
 - Les DSI de grands comptes, sur leurs systèmes les plus critiques.
+- Les PME et ETI de Bordeaux et de Nouvelle-Aquitaine, pour fiabiliser leurs données et automatiser leurs tâches répétitives.
 
 ## Trois pôles d'expertise
 
@@ -20,6 +21,8 @@ Bordeaux, Paris, Toulouse, Nantes, Marseille, Dakar (Sénégal), Mayotte.
 
 - [Accueil](https://www.xsom.fr/)
 - [Expertises](https://www.xsom.fr/expertises)
+- [Pilotage de programmes](https://www.xsom.fr/pilotage-de-programmes) : directeurs de projet, PMO et chefs de projet sécurité seniors
+- [IA et automatisation pour les PME](https://www.xsom.fr/ia-pme) : diagnostic, base de données unique, assistants et automatisations, à prix fixe
 - [Cabinet](https://www.xsom.fr/cabinet)
 - [Carrières](https://www.xsom.fr/carrieres)
 - [Contact](https://www.xsom.fr/contact) : réponse sous 48 heures ouvrées

@@ -11,6 +11,8 @@ const pairs = [
   ['index.html', 'en/index.html'],
   ['expertises.html', 'en/expertise.html'],
   ['cabinet.html', 'en/firm.html'],
+  ['pilotage-de-programmes.html', 'en/programme-delivery.html'],
+  ['ia-pme.html', 'en/ai-for-smes.html'],
   ['carrieres.html', 'en/careers.html'],
   ['contact.html', 'en/contact.html'],
   ['mentions-legales.html', 'en/legal-notice.html'],

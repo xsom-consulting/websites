@@ -44,7 +44,9 @@ const PAGES = {
       { file: 'carrieres.html',          nav: 'cabinet',           alt: 'en/careers' },
       { file: 'contact.html',            nav: 'contact',           alt: 'en/contact' },
       { file: 'mentions-legales.html',   nav: null,                alt: 'en/legal-notice' },
-      { file: 'cookies.html',            nav: null,                alt: 'en/cookies' }
+      { file: 'cookies.html',            nav: null,                alt: 'en/cookies' },
+      { file: 'pilotage-de-programmes.html', nav: null,            alt: 'en/programme-delivery' },
+      { file: 'ia-pme.html',             nav: null,                alt: 'en/ai-for-smes' }
     ]
   },
   en: {
@@ -57,7 +59,9 @@ const PAGES = {
       { file: 'en/careers.html',         nav: 'firm',              alt: '../carrieres' },
       { file: 'en/contact.html',         nav: 'contact',           alt: '../contact' },
       { file: 'en/legal-notice.html',    nav: null,                alt: '../mentions-legales' },
-      { file: 'en/cookies.html',         nav: null,                alt: '../cookies' }
+      { file: 'en/cookies.html',         nav: null,                alt: '../cookies' },
+      { file: 'en/programme-delivery.html', nav: null,             alt: '../pilotage-de-programmes' },
+      { file: 'en/ai-for-smes.html',     nav: null,                alt: '../ia-pme' }
     ]
   }
 };
