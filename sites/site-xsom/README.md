@@ -54,8 +54,9 @@ The following approved exceptions are applied:
 - Since 2026-12-29 (user request) the cabinet page shows, under its header, four key
   figures, the client logos already in `assets/images/partenaires` and the team: one card
   per director (`assets/css/team.css`), with 4:5 portraits of 720 × 900 px cropped to the
-  same scale and eye line (`assets/images/equipe`). An AI-generated portrait says so on
-  the picture and keeps its IPTC `DigitalSourceType`.
+  same scale and eye line (`assets/images/equipe`). Both are AI-generated: one small line
+  under the cards says so (`.team-note`), and a source file's IPTC `DigitalSourceType`
+  is kept.
 - The same day, two pages joined the site, in both languages: `pilotage-de-programmes`
   (project direction, PMO, security projects) and `ia-pme` (AI and automation for SMEs,
   with an FAQ repeated word for word in its structured data). They are linked from the
