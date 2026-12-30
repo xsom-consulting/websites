@@ -110,6 +110,23 @@ function exclusions(file, isBaseline) {
   };
 }
 
+// The site moved from GitHub Pages to Vercel: the host is corrected word for word in the
+// original, along with the date of the page (2026-12-30). Nothing else may differ.
+const moved = {
+  'mentions-legales.html': [
+    ['GitHub Pages, service fourni par GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.',
+      'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Téléphone : +1 559 288 7060.'],
+    ['juillet 2026', 'décembre 2026'],
+  ],
+  'en/legal-notice.html': [
+    ['GitHub Pages, a service provided by GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States.',
+      'Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Phone: +1 559 288 7060.'],
+    ['July 2026', 'December 2026'],
+  ],
+  'cookies.html': [['GitHub Pages Hébergement du site.', 'Vercel Hébergement du site.'], ['juillet 2026', 'décembre 2026']],
+  'en/cookies.html': [['GitHub Pages Hosts the site.', 'Vercel Hosts the site.'], ['July 2026', 'December 2026']],
+};
+
 for (const file of pages) {
   test(`${file}: original editorial copy is unchanged outside named exceptions`, () => {
     const original = execFileSync('git', ['show', `${baseline}:${file}`], { cwd: root, encoding: 'utf8' });
@@ -118,7 +135,10 @@ for (const file of pages) {
     const mainAfter = find(parse(current), node => node.tag === 'main');
     assert.equal(mainBefore.length, 1, 'Original main is missing');
     assert.equal(mainAfter.length, 1, 'Restored main is missing or duplicated');
-    const before = normalize(text(mainBefore[0], exclusions(file, true)));
+    const before = (moved[file] || []).reduce((copy, [from, to]) => {
+      assert.equal(copy.split(from).length, 2, `${file}: "${from}" must appear once in the original`);
+      return copy.replace(from, to);
+    }, normalize(text(mainBefore[0], exclusions(file, true))));
     const after = normalize(text(mainAfter[0], exclusions(file, false)));
     assert.ok(before.length > 300, 'Non-vacuous original copy must be read');
     let mismatch = 0;
