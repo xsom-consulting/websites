@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="../design-system/tokens.css?v=d3f9c8183253">
 <link rel="stylesheet" href="../design-system/components.css?v=58339a992fc9">
 <link rel="stylesheet" href="../assets/css/heritage-site.css?v=2ad7933a2a64">
+<link rel="stylesheet" href="../assets/css/team.css?v=2939cb94faba">
 <script src="../assets/js/signal-preferences-init.js?v=df27c76a85ce"></script>
 </head>
 <body class="heritage-site" data-page="firm">
@@ -95,25 +96,80 @@
     </div>
   </section>
 
-  <!-- Team section: ready for portraits and biographies.
-       Remove data-requires-content to activate. -->
-  <section class="section section--light" aria-labelledby="team-title" data-requires-content>
+  <section class="section" aria-labelledby="figures-title">
     <div class="wrap">
-      <div class="sec-head sec-head--center reveal">
-        <p class="eyebrow" data-num="04">The team</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-num="02">Key figures</p>
+        <h2 class="t-h2" id="figures-title">The firm in <span class="em">figures</span></h2>
+        <hr class="rule">
+      </div>
+      <div class="metrics">
+        <div class="metric reveal">
+          <p class="metric__value">2007</p>
+          <p class="metric__label">year the firm was founded</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">€2.5M</p>
+          <p class="metric__label">revenue for the 2026 financial year</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">17</p>
+          <p class="metric__label">engagements under way at the end of 2026</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">100%</p>
+          <p class="metric__label">independent, with no vendor or integrator affiliation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients section--light" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 class="clients__title" id="clients-title">They trust us</h2>
+    </div>
+    <div class="clients__viewport">
+      <div class="clients__track">
+        <img src="../assets/images/partenaires/LA-POSTE-BANQUE-POSTALE.png" alt="La Banque Postale" height="40" loading="lazy">
+        <img src="../assets/images/partenaires/Credit-Agricole-logo.png" alt="Crédit Agricole" height="40" loading="lazy">
+        <img src="../assets/images/partenaires/EDF.png" alt="EDF" height="40" loading="lazy">
+        <img src="../assets/images/partenaires/logo-siplec_eleclerc_H_RVB_OK.png" alt="Siplec — E.Leclerc" height="40" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-num="03">The team</p>
         <h2 class="t-h2" id="team-title">The people behind the <span class="em">work</span></h2>
         <hr class="rule">
       </div>
-      <!-- Gabarit d'une fiche, à dupliquer pour chaque personne :
-      <div class="grid grid-3">
-        <article class="card reveal">
-          <h3 class="t-h3">First name Last name</h3>
-          <p class="label" style="margin-bottom:var(- -sp-3)">Role</p>
-          <p>Two or three sentences: areas of expertise, sectors, years of experience.</p>
+      <div class="team">
+        <article class="card team-card reveal">
+          <figure class="team-card__portrait">
+            <img src="../assets/images/equipe/jean-philippe-talou.webp" width="720" height="900" loading="lazy" alt="Portrait of Jean-Philippe Talou">
+          </figure>
+          <div>
+            <h3 class="t-h3">Jean-Philippe Talou</h3>
+            <p class="label">Head of the firm since 2007</p>
+            <ul class="team-card__tags"><li>40 years in the business</li><li>Banking</li><li>Energy</li><li>Telecoms</li><li>Public services</li></ul>
+          </div>
+          <p class="team-card__bio">He has led xSOM Consulting since it was founded. In forty years in the business he has been an engineer, a director of projects worth up to €7M, and technical director of a 260-strong division at a major French IT services company. He has worked for banking, energy, telecoms and public services, in mainland France, the overseas territories and Africa. He personally follows the firm’s clients and consultants.</p>
+        </article>
+        <article class="card team-card reveal">
+          <figure class="team-card__portrait">
+            <img src="../assets/images/equipe/julian-talou.webp" width="720" height="900" loading="lazy" alt="Portrait of Julian Talou">
+          </figure>
+          <div>
+            <h3 class="t-h3">Julian Talou</h3>
+            <p class="label">Managing Director</p>
+            <ul class="team-card__tags"><li>École polytechnique</li><li>ENS-PSL</li><li>CEA</li><li>Boston</li><li>Inria Startup Studio</li></ul>
+          </div>
+          <p class="team-card__bio">A graduate engineer of École polytechnique (AI and neuroscience) with a master’s degree in cognitive science from ENS-PSL. He built AI models at CEA, then in Boston for the pharmaceutical industry, and founded a neurotechnology start-up hosted by Inria Startup Studio. He leads the firm’s AI and data engagements.</p>
         </article>
       </div>
-      -->
-      <div class="grid grid-3"></div>
+      <p class="team-note">AI-generated portraits</p>
     </div>
   </section>
 
@@ -139,6 +195,8 @@
           <li><a href="expertise#practice-cyber">Telecom &amp; cybersecurity</a></li>
           <li><a href="https://ai.xsom.fr">Artificial intelligence <span class="nav-out" aria-hidden="true">↗</span></a></li>
           <li><a href="expertise#practice-data">Data science &amp; MLOps</a></li>
+          <li><a href="programme-delivery">Programme delivery</a></li>
+          <li><a href="ai-for-smes">AI for SMEs</a></li>
         </ul>
       </div>
 

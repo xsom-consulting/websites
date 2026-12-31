@@ -11,6 +11,8 @@ const pairs = [
   ['index.html', 'en/index.html'],
   ['expertises.html', 'en/expertise.html'],
   ['cabinet.html', 'en/firm.html'],
+  ['pilotage-de-programmes.html', 'en/programme-delivery.html'],
+  ['ia-pme.html', 'en/ai-for-smes.html'],
   ['carrieres.html', 'en/careers.html'],
   ['contact.html', 'en/contact.html'],
   ['mentions-legales.html', 'en/legal-notice.html'],
@@ -189,7 +191,8 @@ test('Every navigation and footer leads to the xSOM AI division, and LinkedIn si
     assert.match(read(file), new RegExp(`>${join}</a>\\s*<a class="btn btn--linkedin" href="https://www\\.linkedin\\.com/company/xsom-consulting/" target="_blank" rel="noopener" aria-label="[^"]+"[^>]*><svg class="linkedin-logo"`), file);
   }
   for (const file of ['carrieres.html', 'en/careers.html']) assert.match(read(file), /class="btn btn--linkedin home-cta__linkedin"[^>]*><svg class="linkedin-logo"/, file);
-  // The firm page is the header only: no difference, values, principles or closing call.
+  // The firm page: header, key figures, client logos and team. Still no difference, values,
+  // principles or closing call.
   for (const file of ['cabinet.html', 'en/firm.html']) {
     assert.doesNotMatch(read(file), /stance-title|values-title|principles-title|cta-band/, file);
   }

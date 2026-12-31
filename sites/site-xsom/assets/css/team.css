@@ -1,0 +1,14 @@
+/* Firm page: the team. Two cards of the same shape: a 4:5 portrait, the name, role and
+   keywords beside it, the biography underneath. */
+.team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+.team-card { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--sp-6); align-content: start; }
+.team-card__portrait { align-self: start; overflow: hidden; margin: 0; border-radius: var(--r-lg); }
+.team-card__portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--signal-accent-wash); }
+.team-card .label { margin: 0; }
+.team-card__tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-5) 0 0; padding: 0; list-style: none; }
+.team-card__tags li { padding: var(--sp-1) var(--sp-3); border: var(--signal-border) solid var(--signal-line); border-radius: 999px; color: var(--signal-muted); font-size: var(--fs-xs); }
+.team-card__bio { grid-column: 1 / -1; margin: 0; }
+/* AI-generated portraits are disclosed once, under the cards: quiet, but still readable (AI Act, article 50). */
+.team-note { max-width: none; margin: var(--sp-3) 0 0; color: var(--signal-faint); font-size: var(--fs-label); text-align: right; }
+@media (max-width: 900px) { .team { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .team-card { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: var(--sp-4); } }

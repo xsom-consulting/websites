@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="design-system/tokens.css?v=d3f9c8183253">
 <link rel="stylesheet" href="design-system/components.css?v=58339a992fc9">
 <link rel="stylesheet" href="assets/css/heritage-site.css?v=2ad7933a2a64">
+<link rel="stylesheet" href="assets/css/team.css?v=2939cb94faba">
 <script src="assets/js/signal-preferences-init.js?v=df27c76a85ce"></script>
 </head>
 <body class="heritage-site" data-page="cabinet">
@@ -96,28 +97,80 @@
     </div>
   </section>
 
-  <!-- ===================== ÉQUIPE =====================
-       Section prête à recevoir les portraits et biographies.
-       Retirer l'attribut data-requires-content pour l'activer.
-  -->
-  <section class="section section--light" aria-labelledby="team-title" data-requires-content>
+  <section class="section" aria-labelledby="figures-title">
     <div class="wrap">
-      <div class="sec-head sec-head--center reveal">
-        <p class="eyebrow" data-num="04">L'équipe</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-num="02">Repères</p>
+        <h2 class="t-h2" id="figures-title">Le cabinet en <span class="em">chiffres</span></h2>
+        <hr class="rule">
+      </div>
+      <div class="metrics">
+        <div class="metric reveal">
+          <p class="metric__value">2007</p>
+          <p class="metric__label">année de création du cabinet</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">2,5 M€</p>
+          <p class="metric__label">de chiffre d’affaires sur l’exercice 2026</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">17</p>
+          <p class="metric__label">missions en cours fin 2026</p>
+        </div>
+        <div class="metric reveal">
+          <p class="metric__value">100 %</p>
+          <p class="metric__label">indépendant, sans affiliation à un éditeur ou à un intégrateur</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients section--light" aria-labelledby="clients-title">
+    <div class="wrap">
+      <h2 class="clients__title" id="clients-title">Ils nous font confiance</h2>
+    </div>
+    <div class="clients__viewport">
+      <div class="clients__track">
+        <img src="assets/images/partenaires/LA-POSTE-BANQUE-POSTALE.png" alt="La Banque Postale" height="40" loading="lazy">
+        <img src="assets/images/partenaires/Credit-Agricole-logo.png" alt="Crédit Agricole" height="40" loading="lazy">
+        <img src="assets/images/partenaires/EDF.png" alt="EDF" height="40" loading="lazy">
+        <img src="assets/images/partenaires/logo-siplec_eleclerc_H_RVB_OK.png" alt="Siplec — E.Leclerc" height="40" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-num="03">L’équipe</p>
         <h2 class="t-h2" id="team-title">Les personnes derrière les <span class="em">missions</span></h2>
         <hr class="rule">
       </div>
-      <!-- Gabarit d'une fiche, à dupliquer pour chaque personne :
-      <div class="grid grid-3">
-        <article class="card reveal">
-          <h3 class="t-h3">Prénom Nom</h3>
-          <p class="label" style="margin-bottom:var(- -sp-3)">Fonction</p>
-          <p>Parcours en deux ou trois phrases : domaines d'expertise, secteurs, années
-          d'expérience.</p>
+      <div class="team">
+        <article class="card team-card reveal">
+          <figure class="team-card__portrait">
+            <img src="assets/images/equipe/jean-philippe-talou.webp" width="720" height="900" loading="lazy" alt="Portrait de Jean-Philippe Talou">
+          </figure>
+          <div>
+            <h3 class="t-h3">Jean-Philippe Talou</h3>
+            <p class="label">Dirigeant depuis 2007</p>
+            <ul class="team-card__tags"><li>40 ans de métier</li><li>Banque</li><li>Énergie</li><li>Télécoms</li><li>Services publics</li></ul>
+          </div>
+          <p class="team-card__bio">Il dirige xSOM Consulting depuis sa création. En quarante ans de métier, il a été ingénieur, directeur de projets jusqu’à 7 M€ et directeur technique d’une division de 260 personnes, dans une grande société de services française. Il a travaillé pour la banque, l’énergie, les télécoms et les services publics, en France, outre-mer et en Afrique. Il suit lui-même les clients et les consultants du cabinet.</p>
+        </article>
+        <article class="card team-card reveal">
+          <figure class="team-card__portrait">
+            <img src="assets/images/equipe/julian-talou.webp" width="720" height="900" loading="lazy" alt="Portrait de Julian Talou">
+          </figure>
+          <div>
+            <h3 class="t-h3">Julian Talou</h3>
+            <p class="label">Directeur général</p>
+            <ul class="team-card__tags"><li>École polytechnique</li><li>ENS-PSL</li><li>CEA</li><li>Boston</li><li>Inria Startup Studio</li></ul>
+          </div>
+          <p class="team-card__bio">Ingénieur de l’École polytechnique (IA et neurosciences) et titulaire d’un master de sciences cognitives de l’ENS-PSL. Il a conçu des modèles d’IA au CEA, puis à Boston pour l’industrie pharmaceutique, et fondé une start-up de neurotechnologie accueillie à l’Inria Startup Studio. Il dirige les missions d’IA et de données du cabinet.</p>
         </article>
       </div>
-      -->
-      <div class="grid grid-3"></div>
+      <p class="team-note">Portraits générés par IA</p>
     </div>
   </section>
 
@@ -143,6 +196,8 @@
           <li><a href="expertises#pole-cyber">Télécom &amp; cybersécurité</a></li>
           <li><a href="https://ai.xsom.fr">Intelligence artificielle <span class="nav-out" aria-hidden="true">↗</span></a></li>
           <li><a href="expertises#pole-data">Data science &amp; MLOps</a></li>
+          <li><a href="pilotage-de-programmes">Pilotage de programmes</a></li>
+          <li><a href="ia-pme">IA pour les PME</a></li>
         </ul>
       </div>
 

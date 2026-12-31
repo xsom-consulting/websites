@@ -49,8 +49,18 @@ The following approved exceptions are applied:
   `en/ai-sovereignty`, `IA` and `vision` redirect there, unindexed, and the homepage
   AI-infrastructure card leads to that practice on the expertise page; the AI page's
   films (sovereignty film, AI Studio loop) and their footage were deleted. The cabinet
-  page is reduced to its header (no difference, values, principles or closing call),
-  with a LinkedIn-blue button beside “Nous rejoindre”. Historical note below:
+  page keeps its header (no difference, values, principles or closing call), with a
+  LinkedIn-blue button beside “Nous rejoindre”. Historical note below:
+- Since 2026-12-29 (user request) the cabinet page shows, under its header, four key
+  figures, the client logos already in `assets/images/partenaires` and the team: one card
+  per director (`assets/css/team.css`), with 4:5 portraits of 720 × 900 px cropped to the
+  same scale and eye line (`assets/images/equipe`). Both are AI-generated: one small line
+  under the cards says so (`.team-note`), and a source file's IPTC `DigitalSourceType`
+  is kept.
+- The same day, two pages joined the site, in both languages: `pilotage-de-programmes`
+  (project direction, PMO, security projects) and `ia-pme` (AI and automation for SMEs,
+  with an FAQ repeated word for word in its structured data). They are linked from the
+  footer and described in `llms.txt`.
 - (Former) The AI & sovereignty page stays generalist and hands over to the xSOM AI division
   (https://ai.xsom.fr): its second section fills the screen with the footage
   of that site's opening film (`film/`, `StudioLoop`: silent seamless
@@ -144,6 +154,7 @@ Site-specific implementation:
 - `assets/css/story.css`, `assets/js/story.js`: schemas that draw themselves on arrival (AI &
   sovereignty, careers, homepage marks and closing call to action).
 - `assets/css/film-titles.css`: live titles and film bar shared by the homepage and expertise films.
+- `assets/css/team.css`: team cards of the cabinet page.
 - `assets/css/home-film.css`: homepage composition.
 - `assets/css/expertise-story.css`: expertise composition and diagrams.
 - `assets/js/home-film.js`: shared playback and sound control for home and expertise films.

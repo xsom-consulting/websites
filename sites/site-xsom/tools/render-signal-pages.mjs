@@ -29,10 +29,13 @@ const restore = process.argv.includes('--restore-original-copy');
 const pairs = [
   ['index.html', 'en/index.html'], ['expertises.html', 'en/expertise.html'],
   ['cabinet.html', 'en/firm.html'],
+  ['pilotage-de-programmes.html', 'en/programme-delivery.html'], ['ia-pme.html', 'en/ai-for-smes.html'],
   ['carrieres.html', 'en/careers.html'], ['contact.html', 'en/contact.html'],
   ['mentions-legales.html', 'en/legal-notice.html'], ['cookies.html', 'en/cookies.html'],
 ];
-const read = file => restore ? execFileSync('git', ['show', `a9dfd3c:${file}`], { cwd: root, encoding: 'utf8' }) : fs.readFileSync(path.join(root, file), 'utf8');
+// Pages written after the approved a9dfd3c copy have nothing to restore.
+const addedLater = new Set(['pilotage-de-programmes.html', 'en/programme-delivery.html', 'ia-pme.html', 'en/ai-for-smes.html']);
+const read = file => restore && !addedLater.has(file) ? execFileSync('git', ['show', `a9dfd3c:${file}`], { cwd: root, encoding: 'utf8' }) : fs.readFileSync(path.join(root, file), 'utf8');
 // GitHub Pages serves `expertises.html` at `/expertises` and `index.html` at its folder:
 // every same-site link, canonical, alternate, redirect and sitemap entry uses that clean form.
 const cleanUrl = url => url.replace(/^((?:https:\/\/www\.xsom\.fr)?\/?(?:\.\.\/)*(?:[\w-]+\/)*)([\w-]+)\.html(?=#|$)/,
@@ -230,6 +233,7 @@ function decorate(file, source, pair) {
   const isHome = file === 'index.html' || file === 'en/index.html';
   const isExpertise = file === 'expertises.html' || file === 'en/expertise.html';
   const isStory = ['carrieres.html', 'en/careers.html'].includes(file);
+  const isFirm = ['cabinet.html', 'en/firm.html'].includes(file);
   let html = source;
   // Page-top films other than the homepage's: the marker carries Discover's target.
   const filmName = isExpertise ? 'xsom-expertise' : isStory ? 'xsom-careers' : '';
@@ -284,7 +288,8 @@ function decorate(file, source, pair) {
   const fonts = ['manrope-latin-variable', 'source-sans-3-latin-variable'].map(name => `<link rel="preload" href="${prefix}design-system/assets/${name}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
   const pageStyles = isHome ? [...styles, 'assets/css/home-film-tokens.css', 'assets/css/film-titles.css', 'assets/css/story.css', 'assets/css/home-film.css']
     : isExpertise ? [...styles, 'assets/css/home-film-tokens.css', 'assets/css/film-titles.css', 'assets/css/expertise-story.css']
-    : isStory ? [...styles, 'assets/css/home-film-tokens.css', 'assets/css/film-titles.css', 'assets/css/story.css'] : styles;
+    : isStory ? [...styles, 'assets/css/home-film-tokens.css', 'assets/css/film-titles.css', 'assets/css/story.css']
+    : isFirm ? [...styles, 'assets/css/team.css'] : styles;
   const posterName = isHome ? 'xsom-film' : filmName;
   const posterPreloads = posterName ? ['desktop', 'mobile'].map(variant => `<link rel="preload" as="image" href="${runtimeAsset(`assets/media/${posterName}-${variant}.jpg`, prefix)}" media="(${variant === 'mobile' ? 'max-width: 699px' : 'min-width: 700px'})">`).join('\n') : '';
   html = html.replace('</head>', `${fonts}\n${posterPreloads ? `${posterPreloads}\n` : ''}${pageStyles.map(css => `<link rel="stylesheet" href="${runtimeAsset(css, prefix)}">`).join('\n')}\n<script src="${runtimeAsset('assets/js/signal-preferences-init.js', prefix)}"></script>\n</head>`);
@@ -311,4 +316,4 @@ redirect('en/ai-guard.html', 'index.html');
 for (const file of ['ia-souverainete.html', 'en/ai-sovereignty.html', 'IA.html', 'vision.html', 'en/vision.html']) redirect(file, AI_DIVISION);
 write('en/404.html', decorate('en/404.html', fs.readFileSync(path.join(root, 'en/404.html'), 'utf8')));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(pair => pair.map(file => `<url><loc>https://www.xsom.fr/${file}</loc><xhtml:link rel="alternate" hreflang="fr" href="https://www.xsom.fr/${pair[0]}"/><xhtml:link rel="alternate" hreflang="en" href="https://www.xsom.fr/${pair[1]}"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.xsom.fr/${pair[0]}"/></url>`)).join('\n')}\n</urlset>`);
-console.log(`${restore ? 'Restored original copy and' : 'Preserved current copy and'} rendered heritage design contracts for 16 bilingual pages and legacy redirects.`);
+console.log(`${restore ? 'Restored original copy and' : 'Preserved current copy and'} rendered heritage design contracts for ${pairs.length * 2 + 2} bilingual pages and legacy redirects.`);
